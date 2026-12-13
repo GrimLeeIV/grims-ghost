@@ -67,6 +67,7 @@ namespace GrimsGhost
         public int SystemVolume = 100, MicVolume = 100;
         public List<AudioSource> ExtraAudio = new List<AudioSource>();
         public bool SplitAudio = false;   // also save each source as its own .wav beside the video
+        public MicCleanup MicCleanup = MicCleanup.Off;   // clean-up preset for mics in the mixed track
 
         /// <summary>Every source that should be recorded right now (the two basics plus enabled extras).</summary>
         public List<AudioSource> ActiveAudio()
@@ -176,6 +177,7 @@ namespace GrimsGhost
                 s.OpenInBrowser = B(d, "OpenInBrowser", s.OpenInBrowser);
                 s.TextHotkey = (Keys)I(d, "TextHotkey", (int)s.TextHotkey);
                 s.SplitAudio = B(d, "SplitAudio", s.SplitAudio);
+                s.MicCleanup = E(d, "MicCleanup", s.MicCleanup);
                 s.TextToClipboard = B(d, "TextToClipboard", s.TextToClipboard);
                 s.TextSaveFiles = B(d, "TextSaveFiles", s.TextSaveFiles);
                 s.ShotSaveText = B(d, "ShotSaveText", s.ShotSaveText);
@@ -250,6 +252,7 @@ namespace GrimsGhost
                     "OpenInBrowser=" + OpenInBrowser,
                     "TextHotkey=" + (int)TextHotkey,
                     "SplitAudio=" + SplitAudio,
+                    "MicCleanup=" + MicCleanup,
                     "TextToClipboard=" + TextToClipboard,
                     "TextSaveFiles=" + TextSaveFiles,
                     "ShotSaveText=" + ShotSaveText,

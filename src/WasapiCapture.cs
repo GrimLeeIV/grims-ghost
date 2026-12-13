@@ -82,16 +82,62 @@ namespace GrimsGhost
         }
     }
 
+    /// <summary>How much to clean up microphones in the mixed track (the separate .wav tracks stay untouched).</summary>
+    enum MicCleanup { Off, Light, Voice, Broadcast, NoisyRoom }
+
     /// <summary>ffmpeg filter that applies each source's volume and mixes them into [a] (inputs start at ffmpeg input #1).</summary>
     static class AudioMix
     {
-        public static string Filter(IList<int> volumes)
+        /// <summary>Applied to every microphone / input source when saving. Set from the settings.</summary>
+        public static MicCleanup Mic = MicCleanup.Off;
+
+        public static readonly (MicCleanup Preset, string Name, string Help)[] Presets =
+        {
+            (MicCleanup.Off, "Off", "Exactly as the mic hears it."),
+            (MicCleanup.Light, "Light", "Cuts low rumble and a little steady background hiss. Barely changes your voice."),
+            (MicCleanup.Voice, "Clear voice  (recommended)", "Removes fan hum and hiss, adds a touch of warmth and clarity, evens out loud and quiet bits."),
+            (MicCleanup.Broadcast, "Deep broadcast", "Fuller, radio-style low end, stronger evening-out, softens harsh \"s\" sounds. Best close to the mic."),
+            (MicCleanup.NoisyRoom, "Loud PC / noisy room", "Strongest noise removal, and mutes the background between sentences. Can sound a little processed."),
+        };
+
+        /// <summary>The ffmpeg filter chain for a mic preset, "" for none. Order: rumble cut, denoise, gate, tone, evening-out, ceiling.</summary>
+        public static string Chain(MicCleanup p)
+        {
+            const string limit = "alimiter=limit=0.89:level=0:attack=5:release=50";   // ceiling at -1 dB, no auto-gain
+            switch (p)
+            {
+                case MicCleanup.Light:
+                    return "highpass=f=80,afftdn=nr=10:nf=-50:tn=1," + limit;
+                case MicCleanup.Voice:
+                    return "highpass=f=80,afftdn=nr=14:nf=-45:tn=1,"
+                         + "equalizer=f=200:t=q:w=1:g=2.5,equalizer=f=3500:t=q:w=1.2:g=2,"
+                         + "acompressor=threshold=0.1:ratio=3:attack=10:release=200:makeup=1.6," + limit;
+                case MicCleanup.Broadcast:
+                    return "highpass=f=70,afftdn=nr=14:nf=-45:tn=1,"
+                         + "equalizer=f=150:t=q:w=1:g=4,equalizer=f=450:t=q:w=1.5:g=-2,equalizer=f=3000:t=q:w=1.2:g=2.5,"
+                         + "deesser=i=0.4,acompressor=threshold=0.063:ratio=4:attack=8:release=250:makeup=2," + limit;
+                case MicCleanup.NoisyRoom:
+                    return "highpass=f=100,afftdn=nr=24:nf=-35:tn=1,"
+                         + "agate=threshold=0.015:ratio=4:range=0.1:attack=5:release=300,"
+                         + "equalizer=f=200:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.2:g=2.5,"
+                         + "acompressor=threshold=0.1:ratio=3:attack=10:release=200:makeup=1.6," + limit;
+                default:
+                    return "";
+            }
+        }
+
+        public static string Filter(IList<AudioSource> sources)
         {
             string Vol(int v) => (v / 100.0).ToString("0.###", CultureInfo.InvariantCulture);
-            if (volumes.Count == 1) return $"[1:a]volume={Vol(volumes[0])},apad[a]";
-            var parts = volumes.Select((v, i) => $"[{i + 1}:a]volume={Vol(v)}[s{i}]");
-            string ins = string.Concat(volumes.Select((v, i) => $"[s{i}]"));
-            return string.Join(";", parts) + $";{ins}amix=inputs={volumes.Count}:duration=longest:normalize=0,apad[a]";
+            string Chan(AudioSource s)
+            {
+                string c = s.Kind == AudioKind.Input ? Chain(Mic) : "";
+                return (c.Length > 0 ? c + "," : "") + $"volume={Vol(s.Volume)}";
+            }
+            if (sources.Count == 1) return $"[1:a]{Chan(sources[0])},apad[a]";
+            var parts = sources.Select((s, i) => $"[{i + 1}:a]{Chan(s)}[s{i}]");
+            string ins = string.Concat(sources.Select((s, i) => $"[s{i}]"));
+            return string.Join(";", parts) + $";{ins}amix=inputs={sources.Count}:duration=longest:normalize=0,apad[a]";
         }
     }
 

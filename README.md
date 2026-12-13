@@ -80,6 +80,8 @@ For finer control, **+ Add source…** mixes more sources into the same track. T
 - **Only one app's sound.** For example, just the game or just Spotify. Apps marked ♪ have sound in the Windows mixer right now.
 - **Everything except one app.** For example, everything but Discord. Use this instead of "system sound" when you don't want voice chat in the clip.
 
+**Mic clean-up:** the *Clean-up* dropdown under Microphone tidies up every mic in the video. *Light* cuts rumble and a little hiss. *Clear voice* (recommended) removes fan hum and hiss, adds warmth and clarity, and evens out loud and quiet moments. *Deep broadcast* gives a fuller, radio-style sound. *Loud PC / noisy room* removes the most noise and goes quiet between sentences. **Try it…** records 6 seconds of you and plays it back as recorded and then cleaned up. Separate .wav tracks always stay untouched.
+
 **Separate tracks:** tick *Also save each sound source as its own .wav* and every recording and replay also gets one unmixed 16-bit WAV per source beside it, e.g. `Recording … - Microphone.wav`. They're ready to drop into an editor.
 
 Per-app sources need Windows 10 version 2004 or newer, and the app has to be running when recording starts. Nothing extra is downloaded for any audio feature.

@@ -288,7 +288,7 @@ namespace GrimsGhost
                     if (audio.Count == 0) sb.Append("-map 0:v -c copy ");
                     else
                     {
-                        string filter = AudioMix.Filter(audio.Select(a => a.Volume).ToList());
+                        string filter = AudioMix.Filter(audio.Select(a => a.Src).ToList());
                         sb.Append($"-filter_complex \"{filter}\" -map 0:v -map \"[a]\" -c:v copy -c:a aac -b:a 192k -shortest ");
                     }
                     sb.Append($"-movflags +faststart \"{outPath}\"");

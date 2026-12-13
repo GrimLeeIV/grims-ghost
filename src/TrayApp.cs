@@ -459,7 +459,7 @@ namespace GrimsGhost
             UpdateTray();
         }
 
-        void ApplySoundSettings() { SoundFx.Enabled = s.PlaySounds; SoundFx.Volume = s.SoundVolume; }
+        void ApplySoundSettings() { SoundFx.Enabled = s.PlaySounds; SoundFx.Volume = s.SoundVolume; AudioMix.Mic = s.MicCleanup; }
 
         /// <summary>
         /// Instant replay can lose the screen (some games block capture, a maxed-out GPU, driver resets…) and

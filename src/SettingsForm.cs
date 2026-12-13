@@ -252,7 +252,68 @@ namespace GrimsGhost
 
         // ------------------------------------------------------------------ audio page
 
-        ComboBox cbSysDev, cbMicDev;
+        ComboBox cbSysDev, cbMicDev, cbMicClean;
+        Button btnMicTry;
+        Label lblMicClean;
+        bool micTrying;
+
+        /// <summary>Records 6 s from the chosen mic, then plays it as recorded and with the chosen clean-up.</summary>
+        void TryMicCleanup()
+        {
+            if (micTrying) return;
+            string ff = Ffmpeg.Find(txtFf.Text.Trim());
+            if (ff == null) { MessageBox.Show(this, "ffmpeg is needed for this. Set it on the General tab.", "Grim's Ghost"); return; }
+            var preset = AudioMix.Presets[cbMicClean.SelectedIndex].Preset;
+            string dev = (cbMicDev.SelectedItem as CoreAudio.Endpoint)?.Id ?? "";
+            string dir = Path.Combine(Path.GetTempPath(), "GrimsGhost", "mictest-" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            Directory.CreateDirectory(dir);
+            micTrying = true;
+            void Status(string t) { try { BeginInvoke(new Action(() => btnMicTry.Text = t)); } catch { } }
+
+            Task.Run(() =>
+            {
+                try
+                {
+                    string raw = Path.Combine(dir, "raw.wav"), before = Path.Combine(dir, "before.wav"), after = Path.Combine(dir, "after.wav");
+                    var tap = new AudioTap(new AudioSource { Kind = AudioKind.Input, Device = dev }, new WavFileSink(raw));
+                    tap.Start();
+                    for (int i = 6; i > 0; i--) { Status($"Talk now… {i}"); System.Threading.Thread.Sleep(1000); }
+                    tap.Stop();
+                    if (tap.Error != null || tap.FramesWritten == 0) throw new IOException("The microphone didn't record: " + (tap.Error?.Message ?? "no sound came through."));
+                    Status("Processing…");
+                    string chain = AudioMix.Chain(preset);
+                    RenderMicTest(ff, raw, before, "");
+                    RenderMicTest(ff, raw, after, chain);
+                    Status("▶ As recorded");
+                    using (var sp = new System.Media.SoundPlayer(before)) sp.PlaySync();
+                    System.Threading.Thread.Sleep(400);
+                    Status("▶ Cleaned up");
+                    using (var sp = new System.Media.SoundPlayer(after)) sp.PlaySync();
+                }
+                catch (Exception ex)
+                {
+                    Log.Write("mic test: " + ex.Message);
+                    try { BeginInvoke(new Action(() => MessageBox.Show(this, ex.Message, "Grim's Ghost"))); } catch { }
+                }
+                finally
+                {
+                    micTrying = false;
+                    Status("Try it…");
+                    try { Directory.Delete(dir, true); } catch { }
+                }
+            });
+        }
+
+        static void RenderMicTest(string ff, string input, string output, string chain)
+        {
+            string af = chain.Length > 0 ? $"-af \"{chain}\" " : "";
+            var p = Process.Start(new ProcessStartInfo(ff, $"-hide_banner -nostdin -y -i \"{input}\" {af}-ar 48000 -c:a pcm_s16le \"{output}\"")
+            { UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true });
+            Native.KillWithUs(p);
+            string err = p.StandardError.ReadToEnd();
+            p.WaitForExit();
+            if (p.ExitCode != 0) throw new IOException("ffmpeg couldn't process the test: " + err.Split('\n').LastOrDefault(l => l.Trim().Length > 0));
+        }
         TrackBar tbSysVol, tbMicVol;
         TableLayoutPanel extrasTable;
         List<AudioSource> extras;
@@ -270,6 +331,18 @@ namespace GrimsGhost
             p.Row("", chkMic);
             cbMicDev = DeviceCombo(false, s.MicDevice);
             p.Row("Microphone", cbMicDev, Volume(s.MicVolume, out tbMicVol));
+            cbMicClean = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(340) };
+            foreach (var pr in AudioMix.Presets) cbMicClean.Items.Add(pr.Name);
+            cbMicClean.SelectedIndex = Math.Max(0, Array.FindIndex(AudioMix.Presets, x => x.Preset == s.MicCleanup));
+            btnMicTry = new Button { Text = "Try it…", AutoSize = true };
+            btnMicTry.Click += (a, b) => TryMicCleanup();
+            p.Row("Clean-up", cbMicClean, btnMicTry);
+            lblMicClean = Note("");
+            lblMicClean.MaximumSize = new Size(Px(470), 0);
+            cbMicClean.SelectedIndexChanged += (a, b) => lblMicClean.Text = AudioMix.Presets[cbMicClean.SelectedIndex].Help
+                + "  Applies to every mic in the video; separate .wav tracks stay untouched.";
+            p.Row("", lblMicClean);
+            lblMicClean.Text = AudioMix.Presets[cbMicClean.SelectedIndex].Help + "  Applies to every mic in the video; separate .wav tracks stay untouched.";
             void Sync() { cbSysDev.Enabled = tbSysVol.Enabled = chkSys.Checked; cbMicDev.Enabled = tbMicVol.Enabled = chkMic.Checked; }
             chkSys.CheckedChanged += (a, b) => Sync();
             chkMic.CheckedChanged += (a, b) => Sync();
@@ -597,6 +670,7 @@ namespace GrimsGhost
             r.MicVolume = tbMicVol.Value;
             r.ExtraAudio = extras.Select(a => a.Clone()).ToList();
             r.SplitAudio = chkSplit.Checked;
+            r.MicCleanup = AudioMix.Presets[cbMicClean.SelectedIndex].Preset;
             r.CountdownSeconds = (int)numCountdown.Value;
             r.MaxRecordSeconds = (int)numMax.Value;
             r.Preset = (VideoPreset)cbPreset.SelectedIndex;
