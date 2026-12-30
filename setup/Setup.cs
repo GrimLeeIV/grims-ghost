@@ -30,7 +30,8 @@ namespace GrimsGhostSetup
         }
 
         /// <summary>
-        /// Unattended install for IT: GrimsGhostSetup.exe --quiet [--screenshots-only] [--no-desktop] [--startup] [--no-launch] [--dir "path"]
+        /// Unattended install for IT: GrimsGhostSetup.exe --quiet [--video | --screenshots-only] [--desktop | --no-desktop] [--startup | --no-startup] [--no-launch] [--dir "path"]
+        /// Anything not named keeps what's already installed, or the usual defaults on a first install.
         /// </summary>
         static int Quiet(string[] args)
         {
@@ -39,8 +40,9 @@ namespace GrimsGhostSetup
                 int i = Array.IndexOf(args, "--dir");
                 string dir = i >= 0 && i + 1 < args.Length ? args[i + 1]
                     : InstalledDir() ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", AppName);
+                var c = Choices.FromArgs(args);
                 using (var f = new SetupForm(false))
-                    f.Install(dir, !args.Contains("--screenshots-only"), !args.Contains("--no-desktop"), args.Contains("--startup"));
+                    f.Install(dir, c.Video, c.Desktop, c.Startup);
                 if (!args.Contains("--no-launch")) Process.Start(Path.Combine(dir, "GrimsGhost.exe"));
                 return 0;
             }
@@ -67,7 +69,7 @@ namespace GrimsGhostSetup
         // ---- upgrading from the app's earlier name, "Grim's Gyzer" ----
         public const string OldName = "GrimsGyzer";
         const string OldDisplay = "Grim's Gyzer";
-        const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+        public const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
         public static string OldInstallDir()
         {
@@ -108,6 +110,44 @@ namespace GrimsGhostSetup
 
         public static string StartMenuLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), AppName + ".lnk");
         public static string DesktopLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), AppName + ".lnk");
+    }
+
+    /// <summary>
+    /// The options setup starts from. A first install gets the usual defaults; an update or Modify starts from
+    /// what's installed now, so updating never quietly changes startup, the desktop icon or the features.
+    /// </summary>
+    struct Choices
+    {
+        public bool Video, Desktop, Startup;
+
+        public static Choices Current(bool modify)
+        {
+            // Look at this install, or at one from before the rename when that's all there is.
+            string dir = Program.InstalledDir(), old = Program.OldInstallDir();
+            bool installed = dir != null && File.Exists(Path.Combine(dir, "GrimsGhost.exe"));
+            if (!installed && old != null && File.Exists(Path.Combine(old, Program.OldName + ".exe"))) { dir = old; installed = true; }
+            bool startup;
+            using (var k = Registry.CurrentUser.OpenSubKey(Program.RunKey)) startup = k?.GetValue("GrimsGhost") != null;
+            return Decide(modify || installed,
+                dir != null && File.Exists(Path.Combine(dir, "ffmpeg.exe")),
+                File.Exists(Program.DesktopLink) || Program.OldDesktopIcon(),
+                startup || Program.OldStartupOn());
+        }
+
+        static Choices Decide(bool keep, bool hasFfmpeg, bool hasIcon, bool startsWithWindows) =>
+            new Choices { Video = !keep || hasFfmpeg, Desktop = !keep || hasIcon, Startup = startsWithWindows };
+
+        /// <summary>Quiet mode: the current choices, with any switch on the command line winning.</summary>
+        public static Choices FromArgs(string[] args) => Apply(args, Current(false));
+
+        static Choices Apply(string[] args, Choices c)
+        {
+            bool Pick(string on, string off, bool now) => !args.Contains(off) && (args.Contains(on) || now);
+            c.Video = Pick("--video", "--screenshots-only", c.Video);
+            c.Desktop = Pick("--desktop", "--no-desktop", c.Desktop);
+            c.Startup = Pick("--startup", "--no-startup", c.Startup);
+            return c;
+        }
     }
 
     /// <summary>What this PC already has, and what each feature level needs.</summary>
@@ -188,7 +228,7 @@ namespace GrimsGhostSetup
             string defaultDir = installed ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", Program.AppName);
             existingFfmpeg = Detect.ExistingFfmpeg(installed) ?? Detect.ExistingFfmpeg(Program.OldInstallDir());
             gpu = Detect.Gpu();
-            bool hadFfmpeg = installed != null && File.Exists(Path.Combine(installed, "ffmpeg.exe"));
+            var now = Choices.Current(modify);
 
             var t = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(Px(16), Px(10), Px(16), Px(14)) };
             t.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
@@ -203,9 +243,9 @@ namespace GrimsGhostSetup
             Add(H("Features"));
             fCore = C("Screenshots + browser editor", true); fCore.Enabled = false; Add(fCore);
             Add(N("Always included. Nothing extra to download."));
-            fVideo = C("Video recording", !modify || hadFfmpeg); Add(fVideo);
+            fVideo = C("Video recording", now.Video); Add(fVideo);
             Add(N("Record any area with sound. Needs ffmpeg."));
-            fReplay = C("Instant replay (save the last few seconds)", !modify || hadFfmpeg); Add(fReplay);
+            fReplay = C("Instant replay (save the last few seconds)", now.Video); Add(fReplay);
             Add(N("Light background buffer like ShadowPlay. Needs ffmpeg + a GPU video encoder."));
 
             Add(H("Dependencies  (ticked automatically for the features you pick)"));
@@ -223,8 +263,8 @@ namespace GrimsGhostSetup
             var fl = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(Px(6), Px(3), 0, Px(3)) };
             fl.Controls.Add(folder); fl.Controls.Add(browse);
             Add(fl);
-            oDesktop = C("Desktop shortcut (one-click launcher)", !modify || File.Exists(Program.DesktopLink)); Add(oDesktop);
-            oStartup = C("Start with Windows", (modify && Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run")?.GetValue("GrimsGhost") != null) || Program.OldStartupOn()); Add(oStartup);
+            oDesktop = C("Desktop shortcut (one-click launcher)", now.Desktop); Add(oDesktop);
+            oStartup = C("Start with Windows", now.Startup); Add(oStartup);
             oLaunch = C("Launch Grim's Ghost when done", true); Add(oLaunch);
 
             bar = new ProgressBar { Width = Px(440), Height = Px(14), Visible = false, Margin = new Padding(Px(6), Px(12), 0, 0) };
@@ -294,7 +334,6 @@ namespace GrimsGhostSetup
         {
             Status("Closing Grim's Ghost if it's running…");
             bool upgrading = Program.OldInstallDir() != null;
-            if (upgrading) { startup |= Program.OldStartupOn(); desktop |= Program.OldDesktopIcon(); }
             Program.StopApp();
             Directory.CreateDirectory(dir);
 

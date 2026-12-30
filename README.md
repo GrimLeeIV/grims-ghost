@@ -14,13 +14,15 @@ Download **GrimsGhostSetup.exe** (≈300 KB) from the [Releases](../../releases)
 | + Video recording | ffmpeg | ≈110 MB, or copied if it's already on the PC |
 | + Instant replay | ffmpeg + a GPU video encoder (NVIDIA / AMD / Intel) | same ffmpeg |
 
-ffmpeg is taken from an existing install (winget / PATH) when there is one. Otherwise it's downloaded from gyan.dev and **checked against its published SHA-256 checksum** before use. The installer needs no admin rights. It installs to `%LOCALAPPDATA%\Programs\Grim's Ghost`, adds a Start Menu entry (search "Ghost") and an optional desktop shortcut, and registers in *Apps & features* for uninstalling. To add or remove features later, use Settings → Output & general → *Add or remove features…*, or *Modify* in Apps & features.
+ffmpeg is taken from an existing install (winget / PATH) when there is one. Otherwise it's downloaded from gyan.dev and **checked against its published SHA-256 checksum** before use. The installer needs no admin rights. It installs to `%LOCALAPPDATA%\Programs\Grim's Ghost`, adds a Start Menu entry (search "Ghost") and an optional desktop shortcut, and registers in *Apps & features* for uninstalling. To add or remove features later, use Settings → Output & general → *Add or remove features…*, or *Modify* in Apps & features. To update, run the new installer over the old one: it starts from the features and options you already have, including *Start with Windows*.
 
 Silent install for IT:
 
 ```
-GrimsGhostSetup.exe --quiet [--screenshots-only] [--no-desktop] [--startup] [--no-launch] [--dir "C:\path"]
+GrimsGhostSetup.exe --quiet [--video | --screenshots-only] [--desktop | --no-desktop] [--startup | --no-startup] [--no-launch] [--dir "C:\path"]
 ```
+
+Anything you leave out keeps what's already installed. A first install gets video, a desktop shortcut and no start with Windows.
 
 ## Use
 

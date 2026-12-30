@@ -171,7 +171,7 @@ namespace GrimsGhost
             var s = new Settings();
             try
             {
-                if (!File.Exists(FilePath)) return s;
+                if (!File.Exists(FilePath)) { s.ReadStartup(); return s; }
                 var d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var line in File.ReadAllLines(FilePath))
                 {
@@ -236,12 +236,7 @@ namespace GrimsGhost
                 }
             }
             catch (Exception ex) { Log.Write("settings load: " + ex.Message); }
-            try
-            {
-                using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))
-                    s.StartWithWindows = k?.GetValue("GrimsGhost") != null; // the installer may have set it
-            }
-            catch { }
+            s.ReadStartup();
             s.MigrateOldDefaultFolders();
             return s;
         }
@@ -302,6 +297,17 @@ namespace GrimsGhost
                 File.WriteAllLines(FilePath, lines);
             }
             catch (Exception ex) { Log.Write("settings save: " + ex.Message); }
+        }
+
+        /// <summary>The registry is what counts: the installer sets it too, even before there's a settings file.</summary>
+        void ReadStartup()
+        {
+            try
+            {
+                using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))
+                    StartWithWindows = k?.GetValue("GrimsGhost") != null;
+            }
+            catch { }
         }
 
         public void ApplyStartup()
