@@ -6,7 +6,7 @@ Free and open source (MIT). Made by Grim Lee with Claude.
 
 ## Install
 
-Download **GrimsGhostSetup.exe** (≈240 KB) from the [Releases](../../releases) page and run it. Pick the features you want, and the installer ticks the dependencies each one needs:
+Download **GrimsGhostSetup.exe** (≈300 KB) from the [Releases](../../releases) page and run it. Pick the features you want, and the installer ticks the dependencies each one needs:
 
 | Feature level | Needs | Download |
 |---|---|---|
@@ -31,6 +31,8 @@ GrimsGhostSetup.exe --quiet [--screenshots-only] [--no-desktop] [--startup] [--n
 | Save instant replay | `Ctrl + Shift + 3` |
 | Capture text (area → clipboard) | `Ctrl + Shift + 4` |
 
+Want an area *and* the whole screen on their own keys? Tick *Separate hotkeys for an area and the whole screen* in Settings → Capture. The two capture keys then always select an area, and two more take the whole screen: `Ctrl + Shift + 5` for an image, `Ctrl + Shift + 6` for a video of the display you're working in. Press Backspace in either box to leave it unused.
+
 Left- or right-click the tray icon for the menu: Capture image, Capture text, Record video, Instant replay (on/off), Output folders, Settings, Close. The tray dot turns **green** while instant replay is running and **red** while recording.
 
 For screenshots and capture text, the screen **freezes** the instant you press the hotkey, so pop-up menus, dropdowns and tooltips that would close on your first click are still there to select. Recording selects on the live screen. Either way, the app you're in keeps focus.
@@ -46,7 +48,7 @@ For screenshots and capture text, the screen **freezes** the instant you press t
 
 ## Browser editor
 
-Turn on *Open in my browser after saving* (Settings → Output & general). Screenshots then open in a minimal editor in your default browser:
+Turn on *Open in my browser after saving* (Settings → Capture). Screenshots then open in a minimal editor in your default browser:
 
 - **Toolbar:** select/move, brush, text, image overlays, crop, rotate, read text, and undo/redo. While you use the brush or text tool, an options panel sits beside the toolbar with the colours and that tool's settings.
 - **Text:** pick a font, size, bold/italic and alignment, add an outline, or put a background block behind it (any colour, adjustable opacity). Drag text to move it and click it to edit it. Selected text and image overlays have a round knob to turn them (Shift snaps to 15°) and a corner handle to resize them. `[` and `]` change the size. Drag the toolbar by its dots, and drag its corner handle to reshape it into a column, a row or a grid. **‹** tucks it into the nearest side wall as a slim tab; click the tab to bring it back. The layout is remembered.
@@ -95,7 +97,10 @@ Settings → Video has presets that fill in all the fields. Changing any field s
 | Balanced (default) | H.264 | constant quality 23 | 30 |
 | YouTube upload | AV1 | 16 Mbps VBR | 60 |
 | Twitch | H.264 | 6 Mbps CBR | 60 |
+| Slim | AV1 | constant quality 29 | 60 |
 | Small files | AV1 | constant quality 32 | 30 |
+
+**Slim** is the one for keeping clips small without a visible difference. The quality number means the same thing for every codec, so 29 looks alike in H.264, HEVC and AV1, and AV1 just does it in less space.
 
 The tab also shows whether your GPU can hardware-encode the chosen codec. If it can't, AV1 falls back to H.264, and the app tells you when that happens.
 

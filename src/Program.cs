@@ -49,6 +49,11 @@ namespace GrimsGhost
                         IconFactory.WriteIco(args[1]);
                         return 0;
 
+                    case "--test-settings": // --test-settings folder  (draws the settings tabs to PNGs, nothing appears on screen)
+                        foreach (bool split in new[] { false, true })
+                            using (var f = new SettingsForm(new Settings { SplitHotkeys = split })) f.DrawTabsForTesting(args[1], split);
+                        return 0;
+
                     case "--test-shot":
                     {
                         var s = Settings.Load();

@@ -40,10 +40,23 @@ namespace GrimsGhost
                 ? $"-f lavfi -i ddagrab=output_idx={outputIndex}:framerate={fps}:video_size={r.Width}x{r.Height}:offset_x={r.X - outputBounds.X}:offset_y={r.Y - outputBounds.Y}:draw_mouse=1 "
                 : $"-f gdigrab -framerate {fps} -offset_x {r.X} -offset_y {r.Y} -video_size {r.Width}x{r.Height} -draw_mouse 1 -i desktop ";
 
+        /// <summary>
+        /// The encoder's own number for a quality setting. Ours is the familiar 0-51 scale of H.264 / HEVC; AV1 encoders
+        /// count differently (NVIDIA 0-63, AMD 0-255), so passing it straight through asked for far more quality than
+        /// anyone can see and made AV1 files huge.
+        /// </summary>
+        public static int NativeQuality(int quality, VideoCodec codec, string vendor)
+        {
+            if (codec != VideoCodec.AV1) return quality;
+            if (vendor == "nvenc") return (int)System.Math.Round(quality * 63 / 51.0);
+            if (vendor == "amf") return quality * 5;
+            return quality;
+        }
+
         public static string Video(VideoQuality q, VideoCodec codec, string vendor, bool dda, int gop)
         {
             var sb = new StringBuilder();
-            int b = q.BitrateMbps, s = (int)q.Speed;
+            int b = q.BitrateMbps, s = (int)q.Speed, cq = NativeQuality(q.Quality, codec, vendor);
 
             // Frame format: GPU encoders take Desktop-Duplication frames directly; others need a download.
             if (vendor == "sw") sb.Append(dda ? "-vf hwdownload,format=bgra,format=yuv420p " : "-pix_fmt yuv420p ");
@@ -55,13 +68,13 @@ namespace GrimsGhost
             {
                 case "nvenc":
                     sb.Append(new[] { "-preset p2 ", "-preset p4 ", "-preset p6 " }[s]);
-                    if (q.Rate == RateMode.Quality) sb.Append($"-rc vbr -cq {q.Quality} -b:v 0 ");
+                    if (q.Rate == RateMode.Quality) sb.Append($"-rc vbr -cq {cq} -b:v 0 ");
                     else if (q.Rate == RateMode.VBR) sb.Append($"-rc vbr -b:v {b}M -maxrate {b * 3 / 2}M -bufsize {b * 2}M ");
                     else sb.Append($"-rc cbr -b:v {b}M -maxrate {b}M -bufsize {b * 2}M ");
                     break;
                 case "amf":
                     sb.Append(new[] { "-quality speed ", "-quality balanced ", "-quality quality " }[s]);
-                    if (q.Rate == RateMode.Quality) sb.Append($"-rc cqp -qp_i {q.Quality} -qp_p {q.Quality + 2} ");
+                    if (q.Rate == RateMode.Quality) sb.Append($"-rc cqp -qp_i {cq} -qp_p {NativeQuality(q.Quality + 2, codec, vendor)} ");
                     else if (q.Rate == RateMode.VBR) sb.Append($"-rc vbr_peak -b:v {b}M -maxrate {b * 3 / 2}M ");
                     else sb.Append($"-rc cbr -b:v {b}M ");
                     break;

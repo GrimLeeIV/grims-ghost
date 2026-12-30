@@ -11,8 +11,8 @@ namespace GrimsGhost
 {
     sealed class TrayApp : ApplicationContext
     {
-        const int HotkeyShot = 1, HotkeyRec = 2, HotkeyReplay = 3, HotkeyText = 4;
-        ToolStripMenuItem miText;
+        const int HotkeyShot = 1, HotkeyRec = 2, HotkeyReplay = 3, HotkeyText = 4, HotkeyFullShot = 5, HotkeyFullRec = 6;
+        ToolStripMenuItem miText, miFullShot, miFullRec;
 
         enum RecState { Idle, Countdown, Starting, Recording, Stopping }
 
@@ -51,15 +51,17 @@ namespace GrimsGhost
             iconRec = IconFactory.Make(true);
             iconReplay = IconFactory.Make(false, true);
 
-            miShot = new ToolStripMenuItem("Capture image", null, (a, b) => Later(CaptureImage));
-            miRec = new ToolStripMenuItem("Record video", null, (a, b) => Later(ToggleRecord));
+            miShot = new ToolStripMenuItem("Capture image", null, (a, b) => Later(() => CaptureImage()));
+            miRec = new ToolStripMenuItem("Record video", null, (a, b) => Later(() => ToggleRecord()));
+            miFullShot = new ToolStripMenuItem("Capture whole screen", null, (a, b) => Later(() => CaptureImage(true)));
+            miFullRec = new ToolStripMenuItem("Record whole screen", null, (a, b) => Later(() => ToggleRecord(true)));
             miReplay = new ToolStripMenuItem("Instant replay", null, (a, b) => SetReplay(replay == null, true));
             miText = new ToolStripMenuItem("Capture text", null, (a, b) => Later(CaptureText));
             var miOut = new ToolStripMenuItem("Output folders", null, (a, b) => OpenOutput());
             var miSet = new ToolStripMenuItem("Settings", null, (a, b) => OpenSettings());
             var miClose = new ToolStripMenuItem("Close", null, (a, b) => Quit());
             menu = new ContextMenuStrip { ShowImageMargin = false };
-            menu.Items.AddRange(new ToolStripItem[] { miShot, miText, miRec, miReplay, new ToolStripSeparator(), miOut, miSet, new ToolStripSeparator(), miClose });
+            menu.Items.AddRange(new ToolStripItem[] { miShot, miFullShot, miText, miRec, miFullRec, miReplay, new ToolStripSeparator(), miOut, miSet, new ToolStripSeparator(), miClose });
 
             tray = new NotifyIcon { Icon = iconIdle, Text = "Grim's Ghost", ContextMenuStrip = menu, Visible = true };
             tray.MouseUp += (a, e) => { if (e.Button == MouseButtons.Left) Shell.ShowTrayMenu(tray); };
@@ -72,6 +74,8 @@ namespace GrimsGhost
                 else if (id == HotkeyRec) ToggleRecord();
                 else if (id == HotkeyReplay) SaveReplay();
                 else if (id == HotkeyText) CaptureText();
+                else if (id == HotkeyFullShot) CaptureImage(true);
+                else if (id == HotkeyFullRec) ToggleRecord(true);
             };
             ApplyHotkeys();
             if (s.ReplayEnabled) SetReplay(true, false);
@@ -113,6 +117,15 @@ namespace GrimsGhost
             if (!hotkeys.Register(HotkeyRec, s.RecordHotkey)) failed.Add(Hotkey.Format(s.RecordHotkey));
             if (!hotkeys.Register(HotkeyReplay, s.ReplayHotkey)) failed.Add(Hotkey.Format(s.ReplayHotkey));
             if (!hotkeys.Register(HotkeyText, s.TextHotkey)) failed.Add(Hotkey.Format(s.TextHotkey));
+            void Extra(int id, Keys key, ToolStripMenuItem item)
+            {
+                bool on = s.SplitHotkeys && key != Keys.None;
+                item.Visible = on;
+                item.ShortcutKeyDisplayString = Hotkey.Format(key, "+");
+                if (on && !hotkeys.Register(id, key)) failed.Add(Hotkey.Format(key));
+            }
+            Extra(HotkeyFullShot, s.FullShotHotkey, miFullShot);
+            Extra(HotkeyFullRec, s.FullRecordHotkey, miFullRec);
             miText.ShortcutKeyDisplayString = Hotkey.Format(s.TextHotkey, "+");
             miShot.ShortcutKeyDisplayString = Hotkey.Format(s.CaptureHotkey, "+");
             miRec.ShortcutKeyDisplayString = Hotkey.Format(s.RecordHotkey, "+");
@@ -135,13 +148,14 @@ namespace GrimsGhost
 
         // ------------------------------------------------------------------ screenshots
 
-        void CaptureImage()
+        /// <summary><paramref name="whole"/>: the separate whole-screen hotkey. With separate hotkeys on, the main one always selects.</summary>
+        void CaptureImage(bool whole = false)
         {
             if (selecting) return;
             var now = DateTime.Now;
             try
             {
-                if (s.ScreenshotMode == ShotMode.FullScreen) { FullScreenShot(now); return; }
+                if (whole || (!s.SplitHotkeys && s.ScreenshotMode == ShotMode.FullScreen)) { FullScreenShot(now); return; }
 
                 Bitmap img = null;
                 var rect = SelectRegion("SCREENSHOT", (r, still) => img = Pixels(r, still), freezable: true);
@@ -169,12 +183,17 @@ namespace GrimsGhost
                         SaveImage(b, Output.ImagePath(s, now, $" (Display {n++})"), false, openInBrowser: n == 2);
                     break;
                 case FullMode.FocusedDisplay:
-                    var fg = Native.GetForegroundWindow();
-                    var sc = fg != IntPtr.Zero ? Screen.FromHandle(fg) : Screen.FromPoint(Cursor.Position);
-                    SaveImage(ScreenGrab.Grab(sc.Bounds), Output.ImagePath(s, now, ""), s.CopyToClipboard);
+                    SaveImage(ScreenGrab.Grab(FocusedScreen().Bounds), Output.ImagePath(s, now, ""), s.CopyToClipboard);
                     break;
             }
             SoundFx.Play(SoundFx.Kind.Shutter);
+        }
+
+        /// <summary>The display the user is working in.</summary>
+        static Screen FocusedScreen()
+        {
+            var fg = Native.GetForegroundWindow();
+            return fg != IntPtr.Zero ? Screen.FromHandle(fg) : Screen.FromPoint(Cursor.Position);
         }
 
         // ------------------------------------------------------------------ capture text (OCR straight to clipboard)
@@ -301,7 +320,9 @@ namespace GrimsGhost
 
         // ------------------------------------------------------------------ video
 
-        void ToggleRecord()
+        /// <summary>Starts a recording, or stops the running one (either hotkey stops it). <paramref name="whole"/> records
+        /// the display being worked in without asking for an area.</summary>
+        void ToggleRecord(bool whole = false)
         {
             switch (rec)
             {
@@ -325,7 +346,7 @@ namespace GrimsGhost
             }
 
             Rectangle? rect;
-            try { rect = SelectRegion("RECORD"); }
+            try { rect = whole ? FocusedScreen().Bounds : SelectRegion("RECORD"); }
             catch (Exception ex) { Fail("Selection failed", ex); return; }
             ScreenGrab.TrimMemory();
             if (rect == null) return;
@@ -333,11 +354,10 @@ namespace GrimsGhost
             var r = rect.Value;
             r.Width &= ~1; r.Height &= ~1; // encoders need even sizes
             if (r.Width < 16 || r.Height < 16) return;
-            s.LastRegion = rect.Value;
-            s.Save();
+            if (!whole) { s.LastRegion = rect.Value; s.Save(); }
             recRegion = r;
 
-            frame = new RecordFrame(r, Hotkey.Format(s.RecordHotkey, "+"));
+            frame = new RecordFrame(r, Hotkey.Format(whole && s.FullRecordHotkey != Keys.None ? s.FullRecordHotkey : s.RecordHotkey, "+"));
             frame.Show();
 
             if (s.CountdownSeconds > 0)
@@ -421,6 +441,7 @@ namespace GrimsGhost
                       : replay != null && replayStuck ? "Grim's Ghost — instant replay paused, retrying…"
                       : replay != null ? "Grim's Ghost — instant replay on" : "Grim's Ghost";
             miRec.Text = rec == RecState.Idle ? "Record video" : rec == RecState.Countdown ? "Cancel countdown" : "Stop recording";
+            miFullRec.Enabled = rec == RecState.Idle;
             miReplay.Checked = replay != null;
         }
 

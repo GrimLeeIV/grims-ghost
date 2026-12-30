@@ -19,7 +19,8 @@ namespace GrimsGhost
         ComboBox cbShotMode, cbFullMode;
         CheckBox chkClip;
         HotkeyBox hkShot, hkRec, hkReplay, hkText;
-        CheckBox chkShotText, chkTextClip, chkTextFiles, chkSplit, chkFreeze;
+        CheckBox chkShotText, chkTextClip, chkTextFiles, chkSplit, chkFreeze, chkSplitKeys;
+        HotkeyBox hkFullShot, hkFullRec;
         // video
         CheckBox chkSys, chkMic;
         NumericUpDown numCountdown, numMax, numQuality, numBitrate;
@@ -70,8 +71,6 @@ namespace GrimsGhost
                                "Only the display I'm working in (focused window)");
             cbFullMode.SelectedIndex = (int)s.FullScreenMode;
             pCapture.Row("Whole screen means", cbFullMode);
-            cbShotMode.SelectedIndexChanged += (a, b) => cbFullMode.Enabled = cbShotMode.SelectedIndex == 1;
-            cbFullMode.Enabled = cbShotMode.SelectedIndex == 1;
             chkFreeze = Check("Freeze the screen while I select (catches pop-up menus and tooltips)", s.FreezeScreen);
             pCapture.Row("", chkFreeze);
             pCapture.Row("", Note("Z in the selector switches between frozen and live for that capture. Recording always stays live."));
@@ -79,6 +78,9 @@ namespace GrimsGhost
             pCapture.Row("", chkClip);
             chkShotText = Check("Save a .txt of any text beside each screenshot (makes them searchable)", s.ShotSaveText);
             pCapture.Row("", chkShotText);
+
+            chkBrowser = Check("Open in my browser after saving (images open in the editor, videos play)", s.OpenInBrowser);
+            pCapture.Row("", chkBrowser);
 
             pCapture.Header("Capture text");
             pCapture.Row("", Note("Select an area and its words are read on this PC (Windows' own text recognition)."));
@@ -89,13 +91,33 @@ namespace GrimsGhost
 
             pCapture.Header("Hotkeys");
             hkShot = new HotkeyBox { Value = s.CaptureHotkey, Width = Px(200) };
-            pCapture.Row("Capture image", hkShot, Note("click, then press the keys"));
+            var lblShot = pCapture.Row("Capture image", hkShot, Note("click, then press the keys"));
             hkRec = new HotkeyBox { Value = s.RecordHotkey, Width = Px(200) };
-            pCapture.Row("Record / stop video", hkRec);
+            var lblRec = pCapture.Row("Record / stop video", hkRec);
             hkReplay = new HotkeyBox { Value = s.ReplayHotkey, Width = Px(200) };
             pCapture.Row("Save instant replay", hkReplay);
             hkText = new HotkeyBox { Value = s.TextHotkey, Width = Px(200) };
             pCapture.Row("Capture text", hkText);
+            chkSplitKeys = Check("Separate hotkeys for an area and the whole screen", s.SplitHotkeys);
+            pCapture.Row("", chkSplitKeys);
+            hkFullShot = new HotkeyBox { Value = s.FullShotHotkey, Width = Px(200), Optional = true };
+            var nFullShot = Note("Backspace = not used");
+            var lblFullShot = pCapture.Row("Whole screen image", hkFullShot, nFullShot);
+            hkFullRec = new HotkeyBox { Value = s.FullRecordHotkey, Width = Px(200), Optional = true };
+            var nFullRec = Note("the display I'm working in");
+            var lblFullRec = pCapture.Row("Whole screen video", hkFullRec, nFullRec);
+            void SyncKeys()
+            {
+                bool split = chkSplitKeys.Checked;
+                foreach (var c in new Control[] { lblFullShot, hkFullShot, nFullShot, lblFullRec, hkFullRec, nFullRec }) c.Visible = split;
+                lblShot.Text = split ? "Area image" : "Capture image";
+                lblRec.Text = split ? "Area video" : "Record / stop video";
+                cbShotMode.Enabled = !split;     // the hotkeys decide instead
+                cbFullMode.Enabled = split || cbShotMode.SelectedIndex == 1;
+            }
+            cbShotMode.SelectedIndexChanged += (a, b) => SyncKeys();
+            chkSplitKeys.CheckedChanged += (a, b) => { SyncKeys(); SizeTabs(); };
+            SyncKeys();
 
             // ---------------- Video
             pVideo.Header("Recording");
@@ -105,7 +127,7 @@ namespace GrimsGhost
             pVideo.Row("Maximum length", numMax, Note("seconds  (0 = until I stop it)"));
 
             pVideo.Header("Quality  (also used by instant replay)");
-            cbPreset = Combo("Balanced (default)", "YouTube upload", "Twitch", "Small files", "Custom");
+            cbPreset = Combo("Balanced (default)", "YouTube upload", "Twitch", "Slim (small, still looks great)", "Small files (tiny, softer, 30 fps)", "Custom");
             pVideo.Row("Preset", cbPreset);
             cbCodec = Combo("H.264 (plays everywhere)", "HEVC / H.265 (smaller)", "AV1 (smallest, newest GPUs)");
             pVideo.Row("Codec", cbCodec);
@@ -171,8 +193,6 @@ namespace GrimsGhost
             txtVid = PathBox(s.VideoFolder);
             pOut.Row("Videos", txtVid, Browse(txtVid, true));
             pOut.Row("", Note("Files are sorted into a folder per day and named with the date and time."));
-            chkBrowser = Check("Open in my browser after saving (images open in the editor)", s.OpenInBrowser);
-            pOut.Row("", chkBrowser);
 
             pOut.Header("General");
             chkStartup = Check("Start with Windows", s.StartWithWindows);
@@ -238,7 +258,7 @@ namespace GrimsGhost
             if (q.Rate != RateMode.Quality) mbps = q.BitrateMbps;
             else
             {
-                double bitsPerPixel = q.Codec == VideoCodec.H264 ? 0.08 : q.Codec == VideoCodec.HEVC ? 0.055 : 0.045;
+                double bitsPerPixel = q.Codec == VideoCodec.H264 ? 0.11 : q.Codec == VideoCodec.HEVC ? 0.09 : 0.075;   // measured on 1440p game clips
                 mbps = b.Width * (double)b.Height * q.Fps * bitsPerPixel * Math.Pow(2, (23 - q.Quality) / 6.0) / 1e6;
             }
             int secs = (int)numReplay.Value;
@@ -460,6 +480,25 @@ namespace GrimsGhost
             tabs.Size = new Size(w + Px(40), h + Px(40) + tabs.ItemSize.Height);
         }
 
+        /// <summary>Dev check: draws every tab to a PNG without the window ever appearing on screen.</summary>
+        public void DrawTabsForTesting(string dir, bool splitKeys)
+        {
+            StartPosition = FormStartPosition.Manual; Location = new Point(-20000, -20000); ShowInTaskbar = false;
+            Show();
+            chkSplitKeys.Checked = splitKeys;
+            for (int i = 0; i < tabs.TabPages.Count; i++)
+            {
+                tabs.SelectedIndex = i;
+                for (int n = 0; n < 5; n++) { Application.DoEvents(); System.Threading.Thread.Sleep(20); }
+                using (var b = new Bitmap(Width, Height))
+                {
+                    DrawToBitmap(b, new Rectangle(Point.Empty, Size));
+                    b.Save(Path.Combine(dir, $"tab{i}{(splitKeys ? "-split" : "")}.png"));
+                }
+            }
+            Close();
+        }
+
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
@@ -572,10 +611,11 @@ namespace GrimsGhost
                 row++;
             }
 
-            public void Row(string label, Control c, Control extra = null)
+            public Label Row(string label, Control c, Control extra = null)
             {
+                Label l = null;
                 if (label.Length > 0)
-                    T.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(f.Px(8), f.Px(5), f.Px(12), f.Px(5)) }, 0, row);
+                    T.Controls.Add(l = new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(f.Px(8), f.Px(5), f.Px(12), f.Px(5)) }, 0, row);
                 c.Anchor = AnchorStyles.Left;
                 c.Margin = new Padding(label.Length > 0 ? f.Px(3) : f.Px(8), f.Px(3), f.Px(3), f.Px(3));
                 T.Controls.Add(c, label.Length > 0 ? 1 : 0, row);
@@ -583,6 +623,7 @@ namespace GrimsGhost
                 if (extra != null) { extra.Anchor = AnchorStyles.Left; T.Controls.Add(extra, 2, row); }
                 else if (label.Length > 0) T.SetColumnSpan(c, 2);
                 row++;
+                return l;
             }
         }
 
@@ -636,8 +677,9 @@ namespace GrimsGhost
 
         void SaveAndClose()
         {
-            var keys = new[] { hkShot.Value, hkRec.Value, hkReplay.Value, hkText.Value };
-            if (keys.Distinct().Count() != keys.Length)
+            var keys = new List<Keys> { hkShot.Value, hkRec.Value, hkReplay.Value, hkText.Value };
+            if (chkSplitKeys.Checked) keys.AddRange(new[] { hkFullShot.Value, hkFullRec.Value }.Where(k => k != Keys.None));
+            if (keys.Distinct().Count() != keys.Count)
             {
                 MessageBox.Show(this, "Each hotkey must be different.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -656,6 +698,9 @@ namespace GrimsGhost
             r.CopyToClipboard = chkClip.Checked;
             r.CaptureHotkey = hkShot.Value;
             r.RecordHotkey = hkRec.Value;
+            r.SplitHotkeys = chkSplitKeys.Checked;
+            r.FullShotHotkey = hkFullShot.Value;
+            r.FullRecordHotkey = hkFullRec.Value;
             r.ReplayHotkey = hkReplay.Value;
             r.TextHotkey = hkText.Value;
             r.ShotSaveText = chkShotText.Checked;
@@ -697,6 +742,9 @@ namespace GrimsGhost
         Keys value;
         public Keys Value { get => value; set { this.value = value; Text = Hotkey.Format(value); } }
 
+        /// <summary>Backspace / Delete clears it.</summary>
+        public bool Optional;
+
         public HotkeyBox()
         {
             ReadOnly = true;
@@ -714,6 +762,7 @@ namespace GrimsGhost
             var key = e.KeyCode;
             if (Hotkey.IsModifierKey(key)) { Text = Hotkey.Format(e.Modifiers) + " + …"; return; }
             if (key == Keys.Escape && e.Modifiers == Keys.None) { Text = Hotkey.Format(value); return; }
+            if (Optional && e.Modifiers == Keys.None && (key == Keys.Back || key == Keys.Delete)) { Value = Keys.None; return; }
             bool standalone = (key >= Keys.F1 && key <= Keys.F24) || key == Keys.Snapshot || key == Keys.Pause || key == Keys.Scroll;
             if (e.Modifiers == Keys.None && !standalone) { Text = "Add Ctrl, Shift or Alt"; return; }
             Value = key | e.Modifiers;

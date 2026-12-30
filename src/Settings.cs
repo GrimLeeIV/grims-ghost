@@ -14,7 +14,7 @@ namespace GrimsGhost
     enum VideoCodec { H264, HEVC, AV1 }
     enum RateMode { Quality, VBR, CBR }
     enum EncoderSpeed { Fast, Balanced, Quality }
-    enum VideoPreset { Balanced, YouTube, Twitch, SmallFile, Custom }
+    enum VideoPreset { Balanced, YouTube, Twitch, Slim, SmallFile, Custom }
 
     /// <summary>Encoding settings shared by normal recording and instant replay.</summary>
     sealed class VideoQuality
@@ -37,6 +37,8 @@ namespace GrimsGhost
                 case VideoPreset.YouTube:   return new VideoQuality { Codec = VideoCodec.AV1, Rate = RateMode.VBR, Quality = 23, BitrateMbps = 16, Speed = EncoderSpeed.Quality, Fps = 60 };
                 // Twitch ingest/uploads: H.264, constant 6 Mbps, 60 fps.
                 case VideoPreset.Twitch:    return new VideoQuality { Codec = VideoCodec.H264, Rate = RateMode.CBR, Quality = 23, BitrateMbps = 6, Speed = EncoderSpeed.Quality, Fps = 60 };
+                // As small as it gets before the difference shows: about half the size of quality 23.
+                case VideoPreset.Slim:      return new VideoQuality { Codec = VideoCodec.AV1, Rate = RateMode.Quality, Quality = 29, BitrateMbps = 12, Speed = EncoderSpeed.Balanced, Fps = 60 };
                 case VideoPreset.SmallFile: return new VideoQuality { Codec = VideoCodec.AV1, Rate = RateMode.Quality, Quality = 32, BitrateMbps = 4, Speed = EncoderSpeed.Balanced, Fps = 30 };
                 default: return current.Clone();
             }
@@ -92,6 +94,11 @@ namespace GrimsGhost
 
         public Keys CaptureHotkey = Keys.Control | Keys.Shift | Keys.D1;
         public Keys RecordHotkey = Keys.Control | Keys.Shift | Keys.D2;
+
+        // Optional second pair: with SplitHotkeys on, the two keys above always select an area and these take the whole screen.
+        public bool SplitHotkeys = false;
+        public Keys FullShotHotkey = Keys.Control | Keys.Shift | Keys.D5;     // None = not used
+        public Keys FullRecordHotkey = Keys.Control | Keys.Shift | Keys.D6;
 
         public string ImageFolder = Path.Combine(DefaultRoot, "Images");
         public string VideoFolder = Path.Combine(DefaultRoot, "Videos");
@@ -213,6 +220,9 @@ namespace GrimsGhost
                 s.ReplayHotkey = (Keys)I(d, "ReplayHotkey", (int)s.ReplayHotkey);
                 s.CaptureHotkey = (Keys)I(d, "CaptureHotkey", (int)s.CaptureHotkey);
                 s.RecordHotkey = (Keys)I(d, "RecordHotkey", (int)s.RecordHotkey);
+                s.SplitHotkeys = B(d, "SplitHotkeys", s.SplitHotkeys);
+                s.FullShotHotkey = (Keys)I(d, "FullShotHotkey", (int)s.FullShotHotkey);
+                s.FullRecordHotkey = (Keys)I(d, "FullRecordHotkey", (int)s.FullRecordHotkey);
                 if (d.TryGetValue("ImageFolder", out var v) && v.Length > 0) s.ImageFolder = v;
                 if (d.TryGetValue("VideoFolder", out v) && v.Length > 0) s.VideoFolder = v;
                 s.StartWithWindows = B(d, "StartWithWindows", s.StartWithWindows);
@@ -278,6 +288,9 @@ namespace GrimsGhost
                     "ReplayHotkey=" + (int)ReplayHotkey,
                     "CaptureHotkey=" + (int)CaptureHotkey,
                     "RecordHotkey=" + (int)RecordHotkey,
+                    "SplitHotkeys=" + SplitHotkeys,
+                    "FullShotHotkey=" + (int)FullShotHotkey,
+                    "FullRecordHotkey=" + (int)FullRecordHotkey,
                     "ImageFolder=" + ImageFolder,
                     "VideoFolder=" + VideoFolder,
                     "StartWithWindows=" + StartWithWindows,
