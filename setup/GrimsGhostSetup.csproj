@@ -2,7 +2,8 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net48</TargetFramework>
+    <!-- 4.7.2 is what Windows 10 has had built in since version 1803, so older and LTSC installs work too -->
+    <TargetFramework>net472</TargetFramework>
     <LangVersion>latest</LangVersion>
     <AssemblyName>GrimsGhostSetup</AssemblyName>
     <RootNamespace>GrimsGhostSetup</RootNamespace>
@@ -12,13 +13,15 @@
     <Prefer32Bit>false</Prefer32Bit>
     <DebugType>none</DebugType>
     <Product>Grim's Ghost Setup</Product>
-    <Version>1.71.1</Version>
+    <Version>1.72.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
   <!-- The only payload is the app itself (~100 KB). Dependencies are fetched per feature at install time. -->
   <ItemGroup>
-    <EmbeddedResource Include="..\bin\Release\net48\GrimsGhost.exe" LogicalName="payload.GrimsGhost.exe" />
+    <EmbeddedResource Include="..\bin\Release\$(TargetFramework)\GrimsGhost.exe" LogicalName="payload.GrimsGhost.exe" />
+    <EmbeddedResource Include="..\obj\strings.gz" LogicalName="strings.gz" />
+    <Compile Include="..\src\L.cs;..\src\ShellLink.cs" />
   </ItemGroup>
 
   <ItemGroup>

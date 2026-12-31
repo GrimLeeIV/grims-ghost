@@ -1,0 +1,4773 @@
+Save video as
+zh	视频另存为
+es	Guardar video como
+pt	Salvar vídeo como
+fr	Enregistrer la vidéo sous
+de	Video speichern unter
+it	Salva video con nome
+pl	Zapisz wideo jako
+ru	Сохранить видео как
+tr	Videoyu farklı kaydet
+id	Simpan video sebagai
+ja	動画に名前を付けて保存
+ko	동영상을 다른 이름으로 저장
+
+Save edited image as
+zh	编辑后的图片另存为
+es	Guardar imagen editada como
+pt	Salvar imagem editada como
+fr	Enregistrer l'image modifiée sous
+de	Bearbeitetes Bild speichern unter
+it	Salva immagine modificata con nome
+pl	Zapisz edytowany obraz jako
+ru	Сохранить изменённое изображение как
+tr	Düzenlenen görüntüyü farklı kaydet
+id	Simpan gambar hasil edit sebagai
+ja	編集した画像に名前を付けて保存
+ko	편집한 이미지를 다른 이름으로 저장
+
+Save text as
+zh	文本另存为
+es	Guardar texto como
+pt	Salvar texto como
+fr	Enregistrer le texte sous
+de	Text speichern unter
+it	Salva testo con nome
+pl	Zapisz tekst jako
+ru	Сохранить текст как
+tr	Metni farklı kaydet
+id	Simpan teks sebagai
+ja	テキストに名前を付けて保存
+ko	텍스트를 다른 이름으로 저장
+
+Separate sound tracks saved beside it:
+zh	独立音轨已保存在视频旁边：
+es	Pistas de sonido separadas, guardadas junto al video:
+pt	Faixas de som separadas, salvas junto ao vídeo:
+fr	Pistes audio séparées enregistrées à côté :
+de	Separate Tonspuren daneben gespeichert:
+it	Tracce audio separate salvate accanto:
+pl	Osobne ścieżki dźwiękowe zapisane obok:
+ru	Отдельные звуковые дорожки сохранены рядом:
+tr	Yanına kaydedilen ayrı ses parçaları:
+id	Trek suara terpisah yang disimpan di sebelahnya:
+ja	動画と同じ場所に保存した個別の音声トラック:
+ko	동영상과 함께 저장된 개별 오디오 트랙:
+
+(none)
+zh	（无）
+es	(ninguno)
+pt	(nenhum)
+fr	(aucun)
+de	(keine)
+it	(nessuna)
+pl	(brak)
+ru	(нет)
+tr	(yok)
+id	(tidak ada)
+ja	(なし)
+ko	(없음)
+
+Reading text needs Windows 10 or newer.
+zh	读取文字需要 Windows 10 或更高版本。
+es	Para leer texto se necesita Windows 10 o posterior.
+pt	A leitura de texto requer o Windows 10 ou mais recente.
+fr	La lecture de texte nécessite Windows 10 ou une version ultérieure.
+de	Zum Lesen von Text wird Windows 10 oder neuer benötigt.
+it	Per leggere il testo serve Windows 10 o versioni successive.
+pl	Odczytywanie tekstu wymaga systemu Windows 10 lub nowszego.
+ru	Для распознавания текста нужна Windows 10 или новее.
+tr	Metin okumak için Windows 10 veya daha yenisi gerekir.
+id	Membaca teks memerlukan Windows 10 atau yang lebih baru.
+ja	文字の読み取りには Windows 10 以降が必要です。
+ko	텍스트를 읽으려면 Windows 10 이상이 필요합니다.
+
+Windows has no text-recognition language installed (Settings → Time & Language → Language).
+zh	Windows 尚未安装支持文字识别的语言（设置 → 时间和语言 → 语言）。
+es	Windows no tiene instalado ningún idioma de reconocimiento de texto (Configuración → Hora e idioma → Idioma).
+pt	O Windows não tem nenhum idioma de reconhecimento de texto instalado (Configurações → Hora e idioma → Idioma).
+fr	Aucune langue de reconnaissance de texte n'est installée dans Windows (Paramètres → Heure et langue → Langue).
+de	In Windows ist keine Sprache für die Texterkennung installiert (Einstellungen → Zeit und Sprache → Sprache).
+it	In Windows non è installata alcuna lingua per il riconoscimento del testo (Impostazioni → Data/ora e lingua → Lingua).
+pl	W systemie Windows nie zainstalowano języka rozpoznawania tekstu (Ustawienia → Czas i język → Język).
+ru	В Windows не установлен язык распознавания текста (Параметры → Время и язык → Язык).
+tr	Windows'ta yüklü bir metin tanıma dili yok (Ayarlar → Zaman ve Dil → Dil).
+id	Bahasa pengenalan teks belum terpasang di Windows (Pengaturan → Waktu dan bahasa → Bahasa).
+ja	文字認識に対応した言語が Windows にインストールされていません (設定 → 時刻と言語 → 言語)。
+ko	텍스트 인식을 지원하는 언어가 Windows에 설치되어 있지 않습니다(설정 → 시간 및 언어 → 언어).
+
+{0} isn't supported on this PC, so this was recorded as {1}.
+zh	此电脑不支持 {0}，因此已改用 {1} 录制。
+es	{0} no es compatible con este PC, así que se grabó en {1}.
+pt	Este PC não tem suporte a {0}, então a gravação foi feita em {1}.
+fr	{0} n'est pas pris en charge sur ce PC, l'enregistrement a donc été fait en {1}.
+de	{0} wird auf diesem PC nicht unterstützt, daher wurde in {1} aufgenommen.
+it	{0} non è supportato su questo PC, quindi la registrazione è stata fatta in {1}.
+pl	Ten komputer nie obsługuje {0}, więc nagrano w {1}.
+ru	Этот компьютер не поддерживает {0}, поэтому запись сделана в {1}.
+tr	Bu bilgisayarda {0} desteklenmiyor, bu yüzden kayıt {1} olarak yapıldı.
+id	{0} tidak didukung di PC ini, jadi rekaman dibuat dengan {1}.
+ja	この PC は {0} に対応していないため、{1} で録画しました。
+ko	이 PC에서 지원되지 않는 코덱({0}) 대신 {1} 코덱으로 녹화했습니다.
+
+ffmpeg could not start recording.
+zh	ffmpeg 无法开始录制。
+es	ffmpeg no pudo iniciar la grabación.
+pt	O ffmpeg não conseguiu iniciar a gravação.
+fr	ffmpeg n'a pas pu démarrer l'enregistrement.
+de	ffmpeg konnte die Aufnahme nicht starten.
+it	ffmpeg non è riuscito ad avviare la registrazione.
+pl	ffmpeg nie mógł rozpocząć nagrywania.
+ru	ffmpeg не смог начать запись.
+tr	ffmpeg kaydı başlatamadı.
+id	ffmpeg tidak dapat memulai perekaman.
+ja	ffmpeg で録画を開始できませんでした。
+ko	ffmpeg에서 녹화를 시작할 수 없습니다.
+
+Could not run ffmpeg: {0}
+zh	无法运行 ffmpeg：{0}
+es	No se pudo ejecutar ffmpeg: {0}
+pt	Não foi possível executar o ffmpeg: {0}
+fr	Impossible de lancer ffmpeg : {0}
+de	ffmpeg konnte nicht ausgeführt werden: {0}
+it	Impossibile avviare ffmpeg: {0}
+pl	Nie udało się uruchomić ffmpeg: {0}
+ru	Не удалось запустить ffmpeg: {0}
+tr	ffmpeg çalıştırılamadı: {0}
+id	Tidak dapat menjalankan ffmpeg: {0}
+ja	ffmpeg を実行できませんでした: {0}
+ko	ffmpeg를 실행할 수 없습니다: {0}
+
+The recording produced no video.
+zh	录制没有生成任何视频。
+es	La grabación no generó ningún video.
+pt	A gravação não gerou nenhum vídeo.
+fr	L'enregistrement n'a produit aucune vidéo.
+de	Die Aufnahme hat kein Video ergeben.
+it	La registrazione non ha prodotto alcun video.
+pl	Nagranie nie zawiera obrazu.
+ru	В записи нет видео.
+tr	Kayıtta video oluşmadı.
+id	Perekaman tidak menghasilkan video.
+ja	録画しましたが、動画が作成されませんでした。
+ko	녹화했지만 동영상이 만들어지지 않았습니다.
+
+Couldn't record this sound: {0}.
+zh	无法录制此声音：{0}。
+es	No se pudo grabar este sonido: {0}.
+pt	Não foi possível gravar este som: {0}.
+fr	Impossible d'enregistrer ce son : {0}.
+de	Dieser Ton konnte nicht aufgenommen werden: {0}.
+it	Impossibile registrare questo audio: {0}.
+pl	Nie udało się nagrać tego dźwięku: {0}.
+ru	Не удалось записать этот звук: {0}.
+tr	Bu ses kaydedilemedi: {0}.
+id	Tidak dapat merekam suara ini: {0}.
+ja	この音声を録音できませんでした: {0}。
+ko	이 소리를 녹음할 수 없습니다: {0}.
+
+Finalizing to MP4 failed, the raw recording was kept as .mkv.
+zh	封装为 MP4 失败，原始录像已保留为 .mkv。
+es	No se pudo finalizar el MP4; la grabación original se conservó como .mkv.
+pt	Falha ao finalizar o MP4; a gravação original foi mantida como .mkv.
+fr	La finalisation en MP4 a échoué, l'enregistrement brut a été conservé en .mkv.
+de	Das Fertigstellen als MP4 ist fehlgeschlagen, die Rohaufnahme wurde als .mkv behalten.
+it	Finalizzazione in MP4 non riuscita, la registrazione originale è stata conservata come .mkv.
+pl	Nie udało się utworzyć pliku MP4, surowe nagranie zachowano jako .mkv.
+ru	Не удалось преобразовать в MP4, исходная запись сохранена как .mkv.
+tr	MP4'e dönüştürülemedi, ham kayıt .mkv olarak saklandı.
+id	Gagal menyelesaikan MP4, rekaman mentah disimpan sebagai .mkv.
+ja	MP4 への変換に失敗したため、元の録画を .mkv のまま残しました。
+ko	MP4로 마무리하지 못해 원본 녹화를 .mkv로 보관했습니다.
+
+{0} to stop
+zh	按 {0} 停止
+es	{0} para detener
+pt	{0} para parar
+fr	{0} pour arrêter
+de	{0} zum Stoppen
+it	{0} per fermare
+pl	{0}, aby zatrzymać
+ru	{0} — остановить
+tr	Durdurmak için {0}
+id	{0} untuk berhenti
+ja	{0} で停止
+ko	{0} 눌러 중지
+
+Recording in {0}…    {1} cancels
+zh	{0} 秒后开始录制…    按 {1} 取消
+es	Grabación en {0}…    {1} cancela
+pt	Gravação em {0}…    {1} cancela
+fr	Enregistrement dans {0}…    {1} pour annuler
+de	Aufnahme in {0}…    {1} bricht ab
+it	Registrazione tra {0}…    {1} per annullare
+pl	Nagrywanie za {0}…    {1} anuluje
+ru	Запись через {0}…    {1} — отмена
+tr	Kayda kalan: {0}…    İptal: {1}
+id	Merekam dalam {0}…    {1} membatalkan
+ja	録画開始まで {0}…    {1} でキャンセル
+ko	녹화 시작까지 {0}…    {1} 눌러 취소
+
+Saving…
+zh	正在保存…
+es	Guardando…
+pt	Salvando…
+fr	Enregistrement…
+de	Wird gespeichert…
+it	Salvataggio…
+pl	Zapisywanie…
+ru	Сохранение…
+tr	Kaydediliyor…
+id	Menyimpan…
+ja	保存中…
+ko	저장 중…
+
+Starting…
+zh	正在启动…
+es	Iniciando…
+pt	Iniciando…
+fr	Démarrage…
+de	Wird gestartet…
+it	Avvio…
+pl	Uruchamianie…
+ru	Запуск…
+tr	Başlatılıyor…
+id	Memulai…
+ja	開始中…
+ko	시작 중…
+
+Instant replay couldn't start: {0}
+zh	无法启动即时重放：{0}
+es	No se pudo iniciar la repetición instantánea: {0}
+pt	Não foi possível iniciar o replay instantâneo: {0}
+fr	Le replay instantané n'a pas pu démarrer : {0}
+de	Instant Replay konnte nicht starten: {0}
+it	Impossibile avviare il replay istantaneo: {0}
+pl	Nie udało się uruchomić natychmiastowej powtórki: {0}
+ru	Не удалось запустить мгновенный повтор: {0}
+tr	Anında tekrar başlatılamadı: {0}
+id	Replay instan tidak dapat dimulai: {0}
+ja	インスタントリプレイを開始できませんでした: {0}
+ko	즉시 리플레이를 시작할 수 없습니다: {0}
+
+Instant replay keeps stopping: {0}
+zh	即时重放反复中断：{0}
+es	La repetición instantánea se detiene continuamente: {0}
+pt	O replay instantâneo continua parando: {0}
+fr	Le replay instantané s'arrête sans cesse : {0}
+de	Instant Replay bricht immer wieder ab: {0}
+it	Il replay istantaneo continua a interrompersi: {0}
+pl	Natychmiastowa powtórka ciągle się zatrzymuje: {0}
+ru	Мгновенный повтор постоянно останавливается: {0}
+tr	Anında tekrar sürekli duruyor: {0}
+id	Replay instan terus berhenti: {0}
+ja	インスタントリプレイが繰り返し停止しています: {0}
+ko	즉시 리플레이가 계속 중단됩니다: {0}
+
+{0} s
+zh	{0} 秒
+es	{0} s
+pt	{0} s
+fr	{0} s
+de	{0} s
+it	{0} s
+pl	{0} s
+ru	{0} с
+tr	{0} sn
+id	{0} dtk
+ja	{0} 秒
+ko	{0}초
+
+{0} min
+zh	{0} 分钟
+es	{0} min
+pt	{0} min
+fr	{0} min
+de	{0} min
+it	{0} min
+pl	{0} min
+ru	{0} мин
+tr	{0} dk
+id	{0} mnt
+ja	{0} 分
+ko	{0}분
+
+{0} h
+zh	{0} 小时
+es	{0} h
+pt	{0} h
+fr	{0} h
+de	{0} h
+it	{0} h
+pl	{0} godz.
+ru	{0} ч
+tr	{0} sa
+id	{0} jam
+ja	{0} 時間
+ko	{0}시간
+
+Instant replay hasn't captured anything yet.
+zh	即时重放还没有录到任何内容。
+es	La repetición instantánea aún no ha capturado nada.
+pt	O replay instantâneo ainda não capturou nada.
+fr	Le replay instantané n'a encore rien capturé.
+de	Instant Replay hat noch nichts aufgenommen.
+it	Il replay istantaneo non ha ancora catturato nulla.
+pl	Natychmiastowa powtórka nic jeszcze nie nagrała.
+ru	Мгновенный повтор ещё ничего не записал.
+tr	Anında tekrar henüz bir şey yakalamadı.
+id	Replay instan belum menangkap apa pun.
+ja	インスタントリプレイはまだ何も録画していません。
+ko	즉시 리플레이에 아직 녹화된 내용이 없습니다.
+
+Instant replay hasn't been recording for the last {0}, so there's nothing new to save.
+zh	即时重放在过去 {0}内没有录制，因此没有新内容可保存。
+es	La repetición instantánea no graba desde hace {0}, así que no hay nada nuevo que guardar.
+pt	O replay instantâneo não grava há {0}, então não há nada novo para salvar.
+fr	Le replay instantané n'enregistre plus depuis {0}, il n'y a donc rien de nouveau à sauvegarder.
+de	Instant Replay nimmt seit {0} nicht mehr auf, es gibt also nichts Neues zu speichern.
+it	Il replay istantaneo non registra da {0}, quindi non c'è nulla di nuovo da salvare.
+pl	Natychmiastowa powtórka nie nagrywa już od {0}, więc nie ma nic nowego do zapisania.
+ru	Мгновенный повтор не ведёт запись уже {0}, поэтому сохранять пока нечего.
+tr	Anında tekrar {0} süredir kayıt yapmıyor, bu yüzden kaydedilecek yeni bir şey yok.
+id	Replay instan tidak merekam selama {0} terakhir, jadi tidak ada yang baru untuk disimpan.
+ja	直近の {0} はインスタントリプレイが録画していないため、新しく保存できるものがありません。
+ko	최근 {0} 동안 즉시 리플레이가 녹화되지 않아 새로 저장할 내용이 없습니다.
+
+It's restarting by itself; try again in a few seconds.
+zh	它正在自动重启，请过几秒再试。
+es	Se está reiniciando sola; inténtalo de nuevo en unos segundos.
+pt	Ele está reiniciando sozinho; tente de novo em alguns segundos.
+fr	Il redémarre tout seul ; réessayez dans quelques secondes.
+de	Es startet von selbst neu; versuchen Sie es in ein paar Sekunden noch einmal.
+it	Si sta riavviando da solo; riprova tra qualche secondo.
+pl	Uruchamia się ponownie sama; spróbuj za kilka sekund.
+ru	Он перезапускается сам; попробуйте через несколько секунд.
+tr	Kendiliğinden yeniden başlıyor; birkaç saniye sonra tekrar deneyin.
+id	Sedang dimulai ulang secara otomatis; coba lagi beberapa detik lagi.
+ja	自動で再起動しています。数秒後にもう一度お試しください。
+ko	자동으로 다시 시작하는 중입니다. 몇 초 후 다시 시도해 주세요.
+
+Saving the replay failed.
+zh	保存回放失败。
+es	No se pudo guardar la repetición.
+pt	Falha ao salvar o replay.
+fr	Échec de la sauvegarde du replay.
+de	Das Replay konnte nicht gespeichert werden.
+it	Salvataggio del replay non riuscito.
+pl	Nie udało się zapisać powtórki.
+ru	Не удалось сохранить повтор.
+tr	Tekrar kaydedilemedi.
+id	Gagal menyimpan replay.
+ja	リプレイを保存できませんでした。
+ko	리플레이를 저장하지 못했습니다.
+
+Saving the replay took too long and was cancelled.
+zh	保存回放用时过长，已取消。
+es	La repetición tardó demasiado en guardarse y se canceló.
+pt	O replay demorou demais para ser salvo e foi cancelado.
+fr	La sauvegarde du replay a pris trop de temps et a été annulée.
+de	Das Speichern des Replays hat zu lange gedauert und wurde abgebrochen.
+it	Il salvataggio del replay ha richiesto troppo tempo ed è stato annullato.
+pl	Zapisywanie powtórki trwało zbyt długo i zostało anulowane.
+ru	Сохранение повтора заняло слишком много времени и было отменено.
+tr	Tekrarın kaydedilmesi çok uzun sürdü ve iptal edildi.
+id	Penyimpanan replay terlalu lama sehingga dibatalkan.
+ja	リプレイの保存に時間がかかりすぎたため、中止しました。
+ko	리플레이 저장이 너무 오래 걸려 취소되었습니다.
+
+display
+zh	显示器
+es	monitor
+pt	monitor
+fr	écran
+de	Bildschirm
+it	monitor
+pl	monitor
+ru	монитор
+tr	monitör
+id	monitor
+ja	ディスプレイ
+ko	디스플레이
+
+all
+zh	全部
+es	todos
+pt	todos
+fr	tous
+de	alle
+it	tutti
+pl	wszystkie
+ru	все
+tr	tümü
+id	semua
+ja	すべて
+ko	전체
+
+last area
+zh	上次区域
+es	última área
+pt	última área
+fr	dernière zone
+de	letzter Bereich
+it	ultima area
+pl	ostatni obszar
+ru	прошлая область
+tr	son alan
+id	area terakhir
+ja	前回の範囲
+ko	이전 영역
+
+no snap
+zh	不吸附
+es	sin ajuste
+pt	sem encaixe
+fr	sans aimantation
+de	kein Einrasten
+it	senza aggancio
+pl	bez przyciągania
+ru	без привязки
+tr	yapışma yok
+id	tanpa snap
+ja	スナップなし
+ko	맞춤 끄기
+
+live
+zh	实时
+es	en vivo
+pt	ao vivo
+fr	en direct
+de	live
+it	live
+pl	na żywo
+ru	вживую
+tr	canlı
+id	langsung
+ja	ライブ
+ko	실시간
+
+freeze
+zh	定格
+es	congelar
+pt	congelar
+fr	figer
+de	einfrieren
+it	congela
+pl	zamroź
+ru	стоп-кадр
+tr	dondur
+id	bekukan
+ja	静止
+ko	화면 정지
+
+cancel
+zh	取消
+es	cancelar
+pt	cancelar
+fr	annuler
+de	abbrechen
+it	annulla
+pl	anuluj
+ru	отмена
+tr	iptal
+id	batal
+ja	キャンセル
+ko	취소
+
+Grim's Ghost — Settings
+zh	Grim's Ghost — 设置
+es	Grim's Ghost — Configuración
+pt	Grim's Ghost — Configurações
+fr	Grim's Ghost — Paramètres
+de	Grim's Ghost — Einstellungen
+it	Grim's Ghost — Impostazioni
+pl	Grim's Ghost — Ustawienia
+ru	Grim's Ghost — Настройки
+tr	Grim's Ghost — Ayarlar
+id	Grim's Ghost — Pengaturan
+ja	Grim's Ghost — 設定
+ko	Grim's Ghost — 설정
+
+Capture
+zh	截图
+es	Captura
+pt	Captura
+fr	Capture
+de	Screenshot
+it	Cattura
+pl	Przechwytywanie
+ru	Захват
+tr	Yakalama
+id	Tangkapan
+ja	キャプチャ
+ko	캡처
+
+Video
+zh	视频
+es	Video
+pt	Vídeo
+fr	Vidéo
+de	Video
+it	Video
+pl	Wideo
+ru	Видео
+tr	Video
+id	Video
+ja	動画
+ko	비디오
+
+Audio
+zh	音频
+es	Audio
+pt	Áudio
+fr	Audio
+de	Audio
+it	Audio
+pl	Dźwięk
+ru	Звук
+tr	Ses
+id	Audio
+ja	音声
+ko	오디오
+
+Instant replay
+zh	即时重放
+es	Repetición instantánea
+pt	Replay instantâneo
+fr	Replay instantané
+de	Instant Replay
+it	Replay istantaneo
+pl	Natychmiastowa powtórka
+ru	Мгновенный повтор
+tr	Anında tekrar
+id	Replay instan
+ja	インスタントリプレイ
+ko	즉시 리플레이
+
+Output & general
+zh	输出和常规
+es	Salida y general
+pt	Saída e geral
+fr	Sortie et général
+de	Ausgabe und Allgemeines
+it	Output e generale
+pl	Zapis i ogólne
+ru	Сохранение и общие
+tr	Çıktı ve genel
+id	Output dan umum
+ja	出力と全般
+ko	출력 및 일반
+
+Screenshots
+zh	屏幕截图
+es	Capturas de pantalla
+pt	Capturas de tela
+fr	Captures d'écran
+de	Screenshots
+it	Screenshot
+pl	Zrzuty ekranu
+ru	Скриншоты
+tr	Ekran görüntüleri
+id	Tangkapan layar
+ja	スクリーンショット
+ko	스크린샷
+
+Let me select an area
+zh	让我选择区域
+es	Permite seleccionar un área
+pt	Permite selecionar uma área
+fr	Me laisser sélectionner une zone
+de	einen Bereich auswählen lassen
+it	fa selezionare un'area
+pl	Pozwala zaznaczyć obszar
+ru	Выделить область вручную
+tr	Alan seçmemi sağlasın
+id	Memilih area dulu
+ja	範囲を選択する
+ko	영역 직접 선택
+
+Grab the whole screen instantly
+zh	立即截取整个屏幕
+es	Captura toda la pantalla al instante
+pt	Captura a tela inteira na hora
+fr	Capturer tout l'écran immédiatement
+de	sofort den ganzen Bildschirm aufnehmen
+it	cattura subito tutto lo schermo
+pl	Od razu przechwytuje cały ekran
+ru	Сразу снять весь экран
+tr	Tüm ekranı hemen yakalasın
+id	Langsung menangkap seluruh layar
+ja	画面全体をすぐに撮影する
+ko	전체 화면 바로 캡처
+
+Capture hotkey does
+zh	按截图快捷键时
+es	El atajo de captura
+pt	O atalho de captura
+fr	Action du raccourci de capture
+de	Screenshot-Hotkey soll
+it	La scorciatoia di cattura
+pl	Skrót przechwytywania
+ru	По клавишам захвата
+tr	Yakalama kısayolu
+id	Fungsi tombol tangkapan
+ja	キャプチャホットキーの動作
+ko	캡처 단축키 동작
+
+All displays stitched into one image (like PrintScreen)
+zh	所有显示器拼成一张图片（类似 PrintScreen）
+es	Todos los monitores unidos en una sola imagen (como ImprPant)
+pt	Todos os monitores reunidos em uma só imagem (como o PrintScreen)
+fr	Tous les écrans réunis en une seule image (comme Impr. écran)
+de	Alle Bildschirme zu einem Bild zusammengefügt (wie die Druck-Taste)
+it	Tutti i monitor uniti in un'unica immagine (come Stamp)
+pl	Wszystkie monitory połączone w jeden obraz (jak PrintScreen)
+ru	Все мониторы в одном изображении (как PrintScreen)
+tr	Tüm monitörler tek görüntüde birleşik (PrintScreen gibi)
+id	Semua monitor digabung dalam satu gambar (seperti PrintScreen)
+ja	すべてのディスプレイを 1 枚の画像にまとめる (PrintScreen と同じ)
+ko	모든 디스플레이를 한 이미지로 합치기(PrintScreen처럼)
+
+Each display saved as its own image
+zh	每个显示器各存为一张图片
+es	Cada monitor guardado en su propia imagen
+pt	Cada monitor salvo em sua própria imagem
+fr	Chaque écran enregistré dans sa propre image
+de	Jeder Bildschirm als eigenes Bild gespeichert
+it	Ogni monitor salvato in un'immagine separata
+pl	Każdy monitor zapisany jako osobny obraz
+ru	Каждый монитор отдельным изображением
+tr	Her monitör ayrı bir görüntü olarak
+id	Setiap monitor disimpan sebagai gambar sendiri
+ja	ディスプレイごとに別の画像として保存
+ko	디스플레이마다 별도 이미지로 저장
+
+Only the display I'm working in (focused window)
+zh	仅我正在使用的显示器（当前活动窗口）
+es	Solo el monitor en el que trabajo (ventana activa)
+pt	Só o monitor em que estou trabalhando (janela ativa)
+fr	Uniquement l'écran que j'utilise (fenêtre active)
+de	Nur der Bildschirm, auf dem ich arbeite (aktives Fenster)
+it	Solo il monitor che sto usando (finestra attiva)
+pl	Tylko monitor, na którym pracuję (aktywne okno)
+ru	Только монитор, на котором я работаю (активное окно)
+tr	Yalnızca çalıştığım monitör (etkin pencere)
+id	Hanya monitor yang sedang saya pakai (jendela aktif)
+ja	作業中のディスプレイのみ (アクティブウィンドウ)
+ko	작업 중인 디스플레이만(활성 창 기준)
+
+Whole screen means
+zh	“整个屏幕”是指
+es	Toda la pantalla significa
+pt	Tela inteira significa
+fr	« Tout l'écran » signifie
+de	Ganzer Bildschirm heißt
+it	Tutto lo schermo significa
+pl	Cały ekran to
+ru	Весь экран — это
+tr	Tüm ekran şunu kapsar
+id	Seluruh layar berarti
+ja	「画面全体」の対象
+ko	전체 화면의 범위
+
+Freeze the screen while I select (catches pop-up menus and tooltips)
+zh	选择时定格画面（可截取弹出菜单和工具提示）
+es	Congelar la pantalla mientras selecciono (capta menús emergentes e información sobre herramientas)
+pt	Congelar a tela enquanto seleciono (captura menus pop-up e dicas de ferramentas)
+fr	Figer l'écran pendant la sélection (capture les menus contextuels et les info-bulles)
+de	Bildschirm beim Auswählen einfrieren (erfasst auch Popup-Menüs und QuickInfos)
+it	Congela lo schermo durante la selezione (cattura menu a comparsa e descrizioni comandi)
+pl	Zamrażaj ekran podczas zaznaczania (pozwala uchwycić menu podręczne i dymki)
+ru	Замораживать экран при выделении (чтобы поймать всплывающие меню и подсказки)
+tr	Seçim yaparken ekranı dondur (açılır menüleri ve ipuçlarını yakalar)
+id	Bekukan layar saat saya memilih (menangkap menu pop-up dan tooltip)
+ja	選択中は画面を静止する (ポップアップメニューやツールヒントも撮影可能)
+ko	선택하는 동안 화면 정지(팝업 메뉴와 도구 설명도 캡처 가능)
+
+Z in the selector switches between frozen and live for that capture. Recording always stays live.
+zh	选择区域时按 Z 可在定格与实时画面之间切换，仅对本次截图有效。录制始终使用实时画面。
+es	Z en el selector alterna entre imagen congelada y en vivo para esa captura. La grabación siempre es en vivo.
+pt	Z no seletor alterna entre congelado e ao vivo naquela captura. A gravação é sempre ao vivo.
+fr	Pendant la sélection, Z bascule entre image figée et direct pour cette capture. L'enregistrement vidéo reste toujours en direct.
+de	Z wechselt beim Auswählen für diesen Screenshot zwischen eingefroren und live. Videoaufnahmen bleiben immer live.
+it	Durante la selezione, Z alterna tra immagine congelata e live per quella cattura. La registrazione video resta sempre live.
+pl	Klawisz Z podczas zaznaczania przełącza między obrazem zamrożonym a na żywo dla danego zrzutu. Nagrywanie zawsze odbywa się na żywo.
+ru	Клавиша Z при выделении переключает стоп-кадр и живой экран для этого снимка. Видео всегда пишется вживую.
+tr	Seçim sırasında Z tuşu, o yakalama için donmuş ve canlı görüntü arasında geçiş yapar. Video kaydı her zaman canlıdır.
+id	Z di pemilih beralih antara beku dan langsung untuk tangkapan itu. Perekaman selalu langsung.
+ja	選択中に Z を押すと、そのキャプチャだけ静止画面とライブ画面を切り替えられます。録画は常にライブです。
+ko	선택 중 Z 키를 누르면 해당 캡처에서만 정지 화면과 실시간 화면이 전환됩니다. 녹화는 항상 실시간입니다.
+
+Also copy screenshots to the clipboard
+zh	同时将截图复制到剪贴板
+es	Copiar también las capturas al portapapeles
+pt	Copiar também as capturas para a área de transferência
+fr	Copier aussi les captures dans le Presse-papiers
+de	Screenshots auch in die Zwischenablage kopieren
+it	Copia gli screenshot anche negli Appunti
+pl	Kopiuj też zrzuty ekranu do schowka
+ru	Также копировать скриншоты в буфер обмена
+tr	Ekran görüntülerini panoya da kopyala
+id	Salin juga tangkapan layar ke clipboard
+ja	スクリーンショットをクリップボードにもコピーする
+ko	스크린샷을 클립보드에도 복사
+
+Save a .txt of any text beside each screenshot (makes them searchable)
+zh	在每张截图旁保存含其中文字的 .txt（便于搜索）
+es	Guardar un .txt con el texto de cada captura junto a ella (permite buscarlas)
+pt	Salvar um .txt com o texto de cada captura junto dela (facilita a busca)
+fr	Enregistrer le texte de chaque capture dans un .txt à côté (pour pouvoir la rechercher)
+de	Zu jedem Screenshot den enthaltenen Text als .txt speichern (macht ihn durchsuchbar)
+it	Salva un .txt con l'eventuale testo accanto a ogni screenshot (per poterlo cercare)
+pl	Zapisuj tekst z każdego zrzutu w pliku .txt obok niego (ułatwia wyszukiwanie)
+ru	Сохранять текст со скриншота в .txt рядом с ним (удобно для поиска)
+tr	Her ekran görüntüsündeki metni yanına .txt olarak kaydet (aramayı kolaylaştırır)
+id	Simpan .txt berisi teks di sebelah setiap tangkapan layar (agar mudah dicari)
+ja	スクリーンショット内の文字を .txt で一緒に保存する (検索できるようになります)
+ko	스크린샷 속 텍스트를 .txt로 함께 저장(검색할 수 있음)
+
+Open in my browser after saving (images open in the editor, videos play)
+zh	保存后在浏览器中打开（图片在编辑器中打开，视频直接播放）
+es	Abrir en mi navegador después de guardar (las imágenes se abren en el editor, los videos se reproducen)
+pt	Abrir no meu navegador depois de salvar (imagens abrem no editor, vídeos são reproduzidos)
+fr	Ouvrir dans mon navigateur après l'enregistrement (images dans l'éditeur, vidéos en lecture)
+de	Nach dem Speichern im Browser öffnen (Bilder im Editor, Videos zum Abspielen)
+it	Apri nel browser dopo il salvataggio (immagini nell'editor, video in riproduzione)
+pl	Po zapisaniu otwieraj w przeglądarce (obrazy w edytorze, filmy w odtwarzaczu)
+ru	Открывать в браузере после сохранения (изображения — в редакторе, видео — в плеере)
+tr	Kaydettikten sonra tarayıcımda aç (görüntüler düzenleyicide açılır, videolar oynatılır)
+id	Buka di browser setelah menyimpan (gambar terbuka di editor, video diputar)
+ja	保存後にブラウザーで開く (画像はエディターで表示、動画は再生)
+ko	저장 후 브라우저에서 열기(이미지는 편집기에서 열고 동영상은 재생)
+
+Capture text
+zh	提取文字
+es	Capturar texto
+pt	Capturar texto
+fr	Capturer du texte
+de	Text erfassen
+it	Cattura testo
+pl	Przechwyć tekst
+ru	Захватить текст
+tr	Metin yakala
+id	Tangkap teks
+ja	文字を読み取り
+ko	텍스트 캡처
+
+Select an area and its words are read on this PC (Windows' own text recognition).
+zh	选择一个区域，即可在本机读取其中的文字（使用 Windows 自带的文字识别）。
+es	Selecciona un área y sus palabras se leen en este PC (con el reconocimiento de texto de Windows).
+pt	Selecione uma área e as palavras dela são lidas neste PC (pelo reconhecimento de texto do Windows).
+fr	Sélectionnez une zone : ses mots sont lus sur ce PC (reconnaissance de texte de Windows).
+de	Wählen Sie einen Bereich aus und sein Text wird auf diesem PC gelesen (Windows-eigene Texterkennung).
+it	Seleziona un'area e le sue parole vengono lette su questo PC (riconoscimento del testo di Windows).
+pl	Zaznacz obszar, a jego tekst zostanie odczytany na tym komputerze (przez wbudowane w Windows rozpoznawanie tekstu).
+ru	Выделите область, и текст в ней будет распознан на этом компьютере (средствами самой Windows).
+tr	Bir alan seçin, içindeki yazılar bu bilgisayarda okunsun (Windows'un kendi metin tanımasıyla).
+id	Pilih area dan kata-katanya dibaca di PC ini (dengan pengenalan teks bawaan Windows).
+ja	範囲を選択すると、中の文字をこの PC 上で読み取ります (Windows 標準の文字認識)。
+ko	영역을 선택하면 그 안의 글자를 이 PC에서 읽습니다(Windows 기본 텍스트 인식).
+
+Copy the text to the clipboard
+zh	将文字复制到剪贴板
+es	Copiar el texto al portapapeles
+pt	Copiar o texto para a área de transferência
+fr	Copier le texte dans le Presse-papiers
+de	Text in die Zwischenablage kopieren
+it	Copia il testo negli Appunti
+pl	Kopiuj tekst do schowka
+ru	Копировать текст в буфер обмена
+tr	Metni panoya kopyala
+id	Salin teks ke clipboard
+ja	テキストをクリップボードにコピーする
+ko	텍스트를 클립보드에 복사
+
+Also keep the image, with a .txt of its text beside it
+zh	同时保留图片，并在旁边保存含其文字的 .txt
+es	Conservar también la imagen, con un .txt de su texto al lado
+pt	Manter também a imagem, com um .txt do texto ao lado
+fr	Conserver aussi l'image, avec son texte dans un .txt à côté
+de	Auch das Bild behalten, mit seinem Text als .txt daneben
+it	Conserva anche l'immagine, con accanto un .txt del suo testo
+pl	Zachowuj też obraz, a obok niego plik .txt z tekstem
+ru	Сохранять и изображение, а рядом .txt с его текстом
+tr	Görüntüyü de sakla, metnini yanına .txt olarak kaydet
+id	Simpan juga gambarnya, dengan .txt berisi teksnya di sebelahnya
+ja	画像も残し、その文字を .txt で一緒に保存する
+ko	이미지도 보관하고 텍스트를 .txt로 함께 저장
+
+Hotkeys
+zh	快捷键
+es	Atajos de teclado
+pt	Teclas de atalho
+fr	Raccourcis
+de	Hotkeys
+it	Scorciatoie
+pl	Skróty klawiszowe
+ru	Горячие клавиши
+tr	Kısayol tuşları
+id	Tombol pintas
+ja	ホットキー
+ko	단축키
+
+Capture image
+zh	截取图片
+es	Capturar imagen
+pt	Capturar imagem
+fr	Capturer une image
+de	Screenshot aufnehmen
+it	Cattura immagine
+pl	Przechwyć obraz
+ru	Сделать скриншот
+tr	Görüntü yakala
+id	Tangkap gambar
+ja	画像をキャプチャ
+ko	이미지 캡처
+
+click, then press the keys
+zh	点击后按下按键
+es	haz clic y pulsa las teclas
+pt	clique e pressione as teclas
+fr	cliquez, puis appuyez sur les touches
+de	klicken, dann die Tasten drücken
+it	fai clic, poi premi i tasti
+pl	kliknij, a potem naciśnij klawisze
+ru	щёлкните и нажмите клавиши
+tr	tıklayın, sonra tuşlara basın
+id	klik, lalu tekan tombolnya
+ja	クリックしてキーを押す
+ko	클릭한 후 키를 누르세요
+
+Record / stop video
+zh	开始/停止录制视频
+es	Grabar / detener video
+pt	Gravar / parar vídeo
+fr	Démarrer / arrêter la vidéo
+de	Video aufnehmen / stoppen
+it	Registra / ferma video
+pl	Nagraj / zatrzymaj wideo
+ru	Записать / остановить видео
+tr	Video kaydet / durdur
+id	Rekam / hentikan video
+ja	録画の開始/停止
+ko	동영상 녹화/중지
+
+Save instant replay
+zh	保存即时重放
+es	Guardar repetición instantánea
+pt	Salvar replay instantâneo
+fr	Sauvegarder le replay
+de	Instant Replay speichern
+it	Salva replay istantaneo
+pl	Zapisz powtórkę
+ru	Сохранить повтор
+tr	Anında tekrarı kaydet
+id	Simpan replay instan
+ja	インスタントリプレイを保存
+ko	즉시 리플레이 저장
+
+Separate hotkeys for an area and the whole screen
+zh	为区域和整个屏幕分别设置快捷键
+es	Atajos separados para un área y toda la pantalla
+pt	Atalhos separados para uma área e a tela inteira
+fr	Raccourcis distincts pour une zone et pour tout l'écran
+de	Getrennte Hotkeys für Bereich und ganzen Bildschirm
+it	Scorciatoie separate per un'area e per tutto lo schermo
+pl	Osobne skróty dla obszaru i całego ekranu
+ru	Разные клавиши для области и всего экрана
+tr	Alan ve tüm ekran için ayrı kısayollar
+id	Tombol pintas terpisah untuk area dan seluruh layar
+ja	範囲と画面全体でホットキーを分ける
+ko	영역과 전체 화면에 별도 단축키 사용
+
+Backspace = not used
+zh	Backspace = 不使用
+es	Backspace = sin usar
+pt	Backspace = não usado
+fr	Backspace = non utilisé
+de	Backspace = nicht belegt
+it	Backspace = non usata
+pl	Backspace = nieużywany
+ru	Backspace = не используется
+tr	Backspace = kullanılmıyor
+id	Backspace = tidak dipakai
+ja	Backspace = 使用しない
+ko	Backspace = 사용 안 함
+
+Whole screen image
+zh	整个屏幕截图
+es	Imagen de toda la pantalla
+pt	Imagem da tela inteira
+fr	Image de tout l'écran
+de	Bild: ganzer Bildschirm
+it	Immagine di tutto lo schermo
+pl	Obraz całego ekranu
+ru	Скриншот всего экрана
+tr	Tüm ekran görüntüsü
+id	Gambar seluruh layar
+ja	画面全体の画像
+ko	전체 화면 이미지
+
+the display I'm working in
+zh	我正在使用的显示器
+es	el monitor en el que trabajo
+pt	o monitor em que estou trabalhando
+fr	l'écran que j'utilise
+de	der Bildschirm, auf dem ich arbeite
+it	il monitor che sto usando
+pl	monitor, na którym pracuję
+ru	монитор, на котором я работаю
+tr	çalıştığım monitör
+id	monitor yang sedang saya pakai
+ja	作業中のディスプレイ
+ko	작업 중인 디스플레이
+
+Whole screen video
+zh	整个屏幕录像
+es	Video de toda la pantalla
+pt	Vídeo da tela inteira
+fr	Vidéo de tout l'écran
+de	Video: ganzer Bildschirm
+it	Video di tutto lo schermo
+pl	Wideo całego ekranu
+ru	Видео всего экрана
+tr	Tüm ekran videosu
+id	Video seluruh layar
+ja	画面全体の動画
+ko	전체 화면 동영상
+
+Area image
+zh	区域截图
+es	Imagen de un área
+pt	Imagem de uma área
+fr	Image d'une zone
+de	Bild: Bereich
+it	Immagine di un'area
+pl	Obraz obszaru
+ru	Скриншот области
+tr	Alan görüntüsü
+id	Gambar area
+ja	範囲の画像
+ko	영역 이미지
+
+Area video
+zh	区域录像
+es	Video de un área
+pt	Vídeo de uma área
+fr	Vidéo d'une zone
+de	Video: Bereich
+it	Video di un'area
+pl	Wideo obszaru
+ru	Видео области
+tr	Alan videosu
+id	Video area
+ja	範囲の動画
+ko	영역 동영상
+
+Recording
+zh	录制
+es	Grabación
+pt	Gravação
+fr	Enregistrement
+de	Aufnahme
+it	Registrazione
+pl	Nagrywanie
+ru	Запись
+tr	Kayıt
+id	Perekaman
+ja	録画
+ko	녹화
+
+Countdown before recording
+zh	录制前倒计时
+es	Cuenta atrás antes de grabar
+pt	Contagem regressiva antes de gravar
+fr	Compte à rebours avant l'enregistrement
+de	Countdown vor der Aufnahme
+it	Conto alla rovescia prima di registrare
+pl	Odliczanie przed nagraniem
+ru	Отсчёт перед записью
+tr	Kayıt öncesi geri sayım
+id	Hitung mundur sebelum merekam
+ja	録画前のカウントダウン
+ko	녹화 전 카운트다운
+
+seconds
+zh	秒
+es	segundos
+pt	segundos
+fr	secondes
+de	Sekunden
+it	secondi
+pl	s
+ru	сек.
+tr	saniye
+id	detik
+ja	秒
+ko	초
+
+Maximum length
+zh	最长时长
+es	Duración máxima
+pt	Duração máxima
+fr	Durée maximale
+de	Maximale Länge
+it	Durata massima
+pl	Maksymalna długość
+ru	Максимальная длина
+tr	En uzun süre
+id	Durasi maksimum
+ja	最大の長さ
+ko	최대 길이
+
+seconds  (0 = until I stop it)
+zh	秒  （0 = 直到我停止）
+es	segundos  (0 = hasta que la detenga)
+pt	segundos  (0 = até eu parar)
+fr	secondes  (0 = jusqu'à ce que je l'arrête)
+de	Sekunden  (0 = bis ich stoppe)
+it	secondi  (0 = finché non la fermo)
+pl	s  (0 = do ręcznego zatrzymania)
+ru	сек.  (0 = пока не остановлю)
+tr	saniye  (0 = ben durdurana kadar)
+id	detik  (0 = sampai saya hentikan)
+ja	秒  (0 = 停止するまで)
+ko	초  (0 = 중지할 때까지)
+
+Quality  (also used by instant replay)
+zh	画质  （也用于即时重放）
+es	Calidad  (también para la repetición instantánea)
+pt	Qualidade  (também usada pelo replay instantâneo)
+fr	Qualité  (sert aussi au replay instantané)
+de	Qualität  (gilt auch für Instant Replay)
+it	Qualità  (usata anche dal replay istantaneo)
+pl	Jakość  (także dla natychmiastowej powtórki)
+ru	Качество  (и для мгновенного повтора)
+tr	Kalite  (anında tekrar da bunu kullanır)
+id	Kualitas  (juga dipakai replay instan)
+ja	画質  (インスタントリプレイにも使用)
+ko	화질  (즉시 리플레이에도 사용)
+
+Balanced (default)
+zh	均衡（默认）
+es	Equilibrado (predeterminado)
+pt	Equilibrada (padrão)
+fr	Équilibré (par défaut)
+de	Ausgewogen (Standard)
+it	Bilanciato (predefinito)
+pl	Zrównoważona (domyślna)
+ru	Сбалансированное (по умолчанию)
+tr	Dengeli (varsayılan)
+id	Seimbang (default)
+ja	バランス (既定)
+ko	균형(기본값)
+
+YouTube upload
+zh	YouTube 上传
+es	Subir a YouTube
+pt	Envio para o YouTube
+fr	Mise en ligne sur YouTube
+de	YouTube-Upload
+it	Caricamento su YouTube
+pl	Na YouTube
+ru	Для YouTube
+tr	YouTube için
+id	Unggahan YouTube
+ja	YouTube アップロード用
+ko	YouTube 업로드
+
+Slim (small, still looks great)
+zh	精简（文件小，画质依然出色）
+es	Compacto (pequeño, se sigue viendo genial)
+pt	Compacta (arquivos pequenos e ainda bonitos)
+fr	Compact (léger, toujours très beau)
+de	Kompakt (klein, sieht trotzdem super aus)
+it	Compatto (piccolo, sempre ottimo)
+pl	Lekka (mały plik, nadal świetny obraz)
+ru	Компактное (малый размер, отличный вид)
+tr	Hafif (küçük ama hâlâ harika görünür)
+id	Ringkas (kecil, tetap bagus)
+ja	スリム (小さくても高画質)
+ko	슬림(작아도 뛰어난 화질)
+
+Small files (tiny, softer, 30 fps)
+zh	小文件（极小，画面较柔，30 fps）
+es	Archivos pequeños (mínimos, menos nítidos, 30 fps)
+pt	Arquivos pequenos (mínimos, menos nítidos, 30 fps)
+fr	Petits fichiers (minuscules, moins nets, 30 fps)
+de	Kleine Dateien (winzig, weniger scharf, 30 fps)
+it	File piccoli (minuscoli, meno nitidi, 30 fps)
+pl	Małe pliki (maleńkie, mniej ostre, 30 kl./s)
+ru	Маленькие файлы (крошечные, менее чёткие, 30 кадр/с)
+tr	Küçük dosyalar (minik, daha yumuşak, 30 fps)
+id	File kecil (sangat kecil, kurang tajam, 30 fps)
+ja	小さいファイル (極小、やや甘い画質、30 fps)
+ko	작은 파일(아주 작음, 다소 흐림, 30 fps)
+
+Custom
+zh	自定义
+es	Personalizado
+pt	Personalizada
+fr	Personnalisé
+de	Benutzerdefiniert
+it	Personalizzato
+pl	Własny
+ru	Свой
+tr	Özel
+id	Kustom
+ja	カスタム
+ko	사용자 지정
+
+Preset
+zh	预设
+es	Preajuste
+pt	Predefinição
+fr	Préréglage
+de	Voreinstellung
+it	Preset
+pl	Profil
+ru	Профиль
+tr	Ön ayar
+id	Preset
+ja	プリセット
+ko	프리셋
+
+H.264 (plays everywhere)
+zh	H.264（兼容所有设备）
+es	H.264 (se reproduce en todas partes)
+pt	H.264 (roda em qualquer lugar)
+fr	H.264 (lisible partout)
+de	H.264 (läuft überall)
+it	H.264 (si riproduce ovunque)
+pl	H.264 (działa wszędzie)
+ru	H.264 (воспроизводится везде)
+tr	H.264 (her yerde oynatılır)
+id	H.264 (bisa diputar di mana saja)
+ja	H.264 (どこでも再生可能)
+ko	H.264(어디서나 재생)
+
+HEVC / H.265 (smaller)
+zh	HEVC / H.265（更小）
+es	HEVC / H.265 (más pequeño)
+pt	HEVC / H.265 (menor)
+fr	HEVC / H.265 (plus léger)
+de	HEVC / H.265 (kleiner)
+it	HEVC / H.265 (più piccolo)
+pl	HEVC / H.265 (mniejsze pliki)
+ru	HEVC / H.265 (меньше размер)
+tr	HEVC / H.265 (daha küçük)
+id	HEVC / H.265 (lebih kecil)
+ja	HEVC / H.265 (より小さい)
+ko	HEVC / H.265(더 작음)
+
+AV1 (smallest, newest GPUs)
+zh	AV1（最小，需较新的 GPU）
+es	AV1 (el más pequeño, GPU recientes)
+pt	AV1 (o menor, GPUs recentes)
+fr	AV1 (le plus léger, GPU récents)
+de	AV1 (am kleinsten, neueste GPUs)
+it	AV1 (il più piccolo, GPU recenti)
+pl	AV1 (najmniejsze pliki, najnowsze GPU)
+ru	AV1 (самый малый размер, новейшие видеокарты)
+tr	AV1 (en küçük, en yeni GPU'lar)
+id	AV1 (terkecil, GPU terbaru)
+ja	AV1 (最小、最新の GPU 向け)
+ko	AV1(가장 작음, 최신 GPU)
+
+Codec
+zh	编解码器
+es	Códec
+pt	Codec
+fr	Codec
+de	Codec
+it	Codec
+pl	Kodek
+ru	Кодек
+tr	Kodek
+id	Codec
+ja	コーデック
+ko	코덱
+
+Constant quality
+zh	恒定质量
+es	Calidad constante
+pt	Qualidade constante
+fr	Qualité constante
+de	Konstante Qualität
+it	Qualità costante
+pl	Stała jakość
+ru	Постоянное качество
+tr	Sabit kalite
+id	Kualitas konstan
+ja	固定品質
+ko	고정 품질
+
+Target bitrate (VBR)
+zh	目标比特率 (VBR)
+es	Tasa de bits objetivo (VBR)
+pt	Taxa de bits alvo (VBR)
+fr	Débit cible (VBR)
+de	Zielbitrate (VBR)
+it	Bitrate desiderato (VBR)
+pl	Docelowa przepływność (VBR)
+ru	Целевой битрейт (VBR)
+tr	Hedef bit hızı (VBR)
+id	Bitrate target (VBR)
+ja	目標ビットレート (VBR)
+ko	목표 비트레이트(VBR)
+
+Constant bitrate (CBR)
+zh	恒定比特率 (CBR)
+es	Tasa de bits constante (CBR)
+pt	Taxa de bits constante (CBR)
+fr	Débit constant (CBR)
+de	Konstante Bitrate (CBR)
+it	Bitrate costante (CBR)
+pl	Stała przepływność (CBR)
+ru	Постоянный битрейт (CBR)
+tr	Sabit bit hızı (CBR)
+id	Bitrate konstan (CBR)
+ja	固定ビットレート (CBR)
+ko	고정 비트레이트(CBR)
+
+Rate control
+zh	码率控制
+es	Control de tasa
+pt	Controle de taxa
+fr	Contrôle du débit
+de	Bitratensteuerung
+it	Controllo bitrate
+pl	Kontrola przepływności
+ru	Управление битрейтом
+tr	Bit hızı denetimi
+id	Kontrol bitrate
+ja	レート制御
+ko	비트레이트 제어
+
+Quality
+zh	质量
+es	Calidad
+pt	Qualidade
+fr	Qualité
+de	Qualität
+it	Qualità
+pl	Jakość
+ru	Качество
+tr	Kalite
+id	Kualitas
+ja	品質
+ko	품질
+
+lower = better & bigger  (18–30 typical)
+zh	越低 = 画质越好，文件越大  （通常为 18–30）
+es	menor = mejor y más pesado  (18–30 es lo habitual)
+pt	menor = melhor e mais pesado  (18–30 é o comum)
+fr	plus bas = meilleur et plus lourd  (18–30 en général)
+de	niedriger = besser und größer  (üblich: 18–30)
+it	più basso = migliore e più grande  (di solito 18–30)
+pl	mniej = lepszy obraz i większy plik  (zwykle 18–30)
+ru	меньше = лучше качество и больше файл  (обычно 18–30)
+tr	düşük = daha iyi ve daha büyük  (genelde 18–30)
+id	makin rendah = makin bagus dan besar  (umumnya 18–30)
+ja	低いほど高画質でサイズ大  (通常 18–30)
+ko	낮을수록 화질이 좋고 파일이 커짐  (보통 18–30)
+
+Bitrate
+zh	比特率
+es	Tasa de bits
+pt	Taxa de bits
+fr	Débit
+de	Bitrate
+it	Bitrate
+pl	Przepływność
+ru	Битрейт
+tr	Bit hızı
+id	Bitrate
+ja	ビットレート
+ko	비트레이트
+
+Frame rate
+zh	帧率
+es	Fotogramas
+pt	Taxa de quadros
+fr	Fréquence d'images
+de	Bildrate
+it	Frequenza fotogrammi
+pl	Klatki na sekundę
+ru	Частота кадров
+tr	Kare hızı
+id	Frame rate
+ja	フレームレート
+ko	프레임 속도
+
+fps
+zh	fps
+es	fps
+pt	fps
+fr	fps
+de	fps
+it	fps
+pl	kl./s
+ru	кадр/с
+tr	fps
+id	fps
+ja	fps
+ko	fps
+
+Fast (lightest)
+zh	快速（占用最低）
+es	Rápida (la más ligera)
+pt	Rápida (a mais leve)
+fr	Rapide (le plus léger)
+de	Schnell (geringste Last)
+it	Veloce (il più leggero)
+pl	Szybko (najmniejsze obciążenie)
+ru	Быстро (минимум нагрузки)
+tr	Hızlı (en hafif)
+id	Cepat (paling ringan)
+ja	高速 (最も軽い)
+ko	빠름(가장 가벼움)
+
+Balanced
+zh	均衡
+es	Equilibrada
+pt	Equilibrada
+fr	Équilibré
+de	Ausgewogen
+it	Bilanciato
+pl	Zrównoważona
+ru	Сбалансированно
+tr	Dengeli
+id	Seimbang
+ja	バランス
+ko	균형
+
+Best quality
+zh	最佳质量
+es	Mejor calidad
+pt	Melhor qualidade
+fr	Meilleure qualité
+de	Beste Qualität
+it	Qualità migliore
+pl	Najlepsza jakość
+ru	Лучшее качество
+tr	En iyi kalite
+id	Kualitas terbaik
+ja	最高品質
+ko	최고 품질
+
+Encoder speed
+zh	编码速度
+es	Velocidad del codificador
+pt	Velocidade do codificador
+fr	Vitesse d'encodage
+de	Encoder-Tempo
+it	Velocità codificatore
+pl	Szybkość kodowania
+ru	Скорость кодирования
+tr	Kodlama hızı
+id	Kecepatan encoder
+ja	エンコード速度
+ko	인코더 속도
+
+Keeps the last few seconds of a display recording quietly in the background (GPU-encoded, so it's much lighter than a full recording). Press the save hotkey to keep them.
+zh	在后台静默保留显示器最近几秒的录像（由 GPU 编码，占用远低于完整录制）。按下保存快捷键即可留存。
+es	Mantiene los últimos segundos de un monitor grabándose discretamente en segundo plano (codificados por la GPU, por lo que consume mucho menos que una grabación completa). Pulsa el atajo de guardado para conservarlos.
+pt	Mantém os últimos segundos de um monitor sendo gravados discretamente em segundo plano (codificados pela GPU, por isso é bem mais leve que uma gravação completa). Pressione o atalho de salvar para guardá-los.
+fr	Garde en permanence les dernières secondes d'un écran, discrètement en arrière-plan (encodage par le GPU, donc bien plus léger qu'un enregistrement complet). Appuyez sur le raccourci de sauvegarde pour les conserver.
+de	Nimmt die letzten Sekunden eines Bildschirms unauffällig im Hintergrund auf (per GPU codiert, belastet den PC also viel weniger als eine volle Aufnahme). Drücken Sie den Speicher-Hotkey, um sie zu behalten.
+it	Continua a registrare in background gli ultimi secondi di un monitor (codifica via GPU, quindi molto più leggera di una registrazione completa). Premi la scorciatoia di salvataggio per conservarli.
+pl	Po cichu nagrywa w tle ostatnie sekundy z wybranego monitora (kodowanie na GPU, więc obciąża komputer dużo mniej niż pełne nagrywanie). Naciśnij skrót zapisu, aby je zachować.
+ru	Незаметно записывает в фоне последние секунды с выбранного монитора (кодирует видеокарта, поэтому нагрузка намного меньше, чем при обычной записи). Нажмите клавиши сохранения, чтобы их сохранить.
+tr	Bir monitörün son birkaç saniyesini arka planda sessizce kaydeder (GPU ile kodlanır, bu yüzden normal kayıttan çok daha hafiftir). Saklamak için kaydetme kısayoluna basın.
+id	Terus merekam beberapa detik terakhir dari satu monitor di latar belakang (dikodekan GPU, jadi jauh lebih ringan daripada perekaman penuh). Tekan tombol pintas simpan untuk menyimpannya.
+ja	ディスプレイの直近の数秒を、バックグラウンドで静かに録画し続けます (GPU でエンコードするため、通常の録画よりずっと軽量です)。保存用のホットキーを押すと残せます。
+ko	디스플레이의 최근 몇 초를 백그라운드에서 조용히 녹화해 둡니다(GPU로 인코딩하므로 일반 녹화보다 훨씬 가볍습니다). 저장 단축키를 누르면 보관됩니다.
+
+Instant replay on
+zh	开启即时重放
+es	Repetición instantánea activada
+pt	Replay instantâneo ativado
+fr	Replay instantané activé
+de	Instant Replay an
+it	Replay istantaneo attivo
+pl	Włącz natychmiastową powtórkę
+ru	Включить мгновенный повтор
+tr	Anında tekrar açık
+id	Replay instan aktif
+ja	インスタントリプレイを有効にする
+ko	즉시 리플레이 켜기
+
+Keep the last
+zh	保留最近
+es	Conservar los últimos
+pt	Manter os últimos
+fr	Garder les dernières
+de	Behalten: die letzten
+it	Conserva gli ultimi
+pl	Zachowuj ostatnie
+ru	Хранить последние
+tr	Saklanacak süre: son
+id	Pertahankan
+ja	保存する長さ
+ko	저장할 길이
+
+seconds  (5 – {0}, 30 is plenty for most clips)
+zh	秒  （5 – {0}，大多数片段 30 就足够）
+es	segundos  (5 – {0}; 30 bastan para la mayoría de los clips)
+pt	segundos  (5 – {0}; 30 bastam para a maioria dos clipes)
+fr	secondes  (5 – {0}, 30 suffisent pour la plupart des clips)
+de	Sekunden  (5 – {0}, 30 reichen für die meisten Clips)
+it	secondi  (5 – {0}, 30 bastano per quasi tutte le clip)
+pl	s  (5 – {0}, na większość klipów wystarczy 30)
+ru	сек.  (5 – {0}, для большинства клипов хватит 30)
+tr	saniye  (5 – {0}, çoğu klip için 30 yeterli)
+id	detik terakhir  (5 – {0}, 30 cukup untuk kebanyakan klip)
+ja	秒  (5 – {0}、ほとんどのクリップは 30 で十分)
+ko	초  (5 – {0}, 대부분의 클립은 30이면 충분)
+
+Display
+zh	显示器
+es	Monitor
+pt	Monitor
+fr	Écran
+de	Bildschirm
+it	Monitor
+pl	Monitor
+ru	Монитор
+tr	Monitör
+id	Monitor
+ja	ディスプレイ
+ko	디스플레이
+
+Cost
+zh	占用
+es	Consumo
+pt	Consumo
+fr	Coût
+de	Bedarf
+it	Costo
+pl	Zużycie
+ru	Расход
+tr	Kullanım
+id	Pemakaian
+ja	使用量
+ko	사용량
+
+Sound follows the Audio tab. The save hotkey is on the Capture tab.\nReplays are saved with your videos.
+zh	声音沿用“音频”选项卡的设置。保存快捷键在“截图”选项卡中。\n回放与视频保存在一起。
+es	El sonido se toma de la pestaña Audio. El atajo de guardado está en la pestaña Captura.\nLas repeticiones se guardan con tus videos.
+pt	O som segue a guia Áudio. O atalho de salvar fica na guia Captura.\nOs replays são salvos com seus vídeos.
+fr	Le son suit l'onglet Audio. Le raccourci de sauvegarde se trouve dans l'onglet Capture.\nLes replays sont enregistrés avec vos vidéos.
+de	Der Ton richtet sich nach dem Tab Audio. Der Speicher-Hotkey ist im Tab Screenshot.\nReplays werden bei Ihren Videos gespeichert.
+it	L'audio segue la scheda Audio. La scorciatoia di salvataggio è nella scheda Cattura.\nI replay vengono salvati insieme ai tuoi video.
+pl	Dźwięk zależy od ustawień na karcie Dźwięk. Skrót zapisu znajdziesz na karcie Przechwytywanie.\nPowtórki są zapisywane razem z filmami.
+ru	Звук настраивается на вкладке «Звук». Клавиши сохранения — на вкладке «Захват».\nПовторы сохраняются вместе с видео.
+tr	Ses, Ses sekmesindeki ayarlara uyar. Kaydetme kısayolu Yakalama sekmesindedir.\nTekrarlar videolarınızla birlikte kaydedilir.
+id	Suara mengikuti tab Audio. Tombol pintas simpan ada di tab Tangkapan.\nReplay disimpan bersama video Anda.
+ja	音声は [音声] タブの設定に従います。保存用のホットキーは [キャプチャ] タブにあります。\nリプレイは動画と同じ場所に保存されます。
+ko	소리는 오디오 탭의 설정을 따릅니다. 저장 단축키는 캡처 탭에 있습니다.\n리플레이는 동영상과 같은 곳에 저장됩니다.
+
+Output folders
+zh	输出文件夹
+es	Carpetas de salida
+pt	Pastas de saída
+fr	Dossiers de sortie
+de	Ausgabeordner
+it	Cartelle di output
+pl	Foldery zapisu
+ru	Папки для сохранения
+tr	Çıktı klasörleri
+id	Folder output
+ja	出力フォルダー
+ko	출력 폴더
+
+Images
+zh	图片
+es	Imágenes
+pt	Imagens
+fr	Images
+de	Bilder
+it	Immagini
+pl	Obrazy
+ru	Изображения
+tr	Görüntüler
+id	Gambar
+ja	画像
+ko	이미지
+
+Videos
+zh	视频
+es	Videos
+pt	Vídeos
+fr	Vidéos
+de	Videos
+it	Video
+pl	Filmy
+ru	Видео
+tr	Videolar
+id	Video
+ja	動画
+ko	동영상
+
+Files are sorted into a folder per day and named with the date and time.
+zh	文件按日期分文件夹存放，并以日期和时间命名。
+es	Los archivos se ordenan en una carpeta por día y llevan la fecha y la hora en el nombre.
+pt	Os arquivos são organizados em uma pasta por dia e nomeados com a data e a hora.
+fr	Les fichiers sont classés dans un dossier par jour et nommés avec la date et l'heure.
+de	Dateien werden in einen Ordner pro Tag einsortiert und nach Datum und Uhrzeit benannt.
+it	I file vengono ordinati in una cartella per ogni giorno e nominati con data e ora.
+pl	Pliki trafiają do osobnych folderów na każdy dzień, a w nazwie mają datę i godzinę.
+ru	Файлы раскладываются по папкам на каждый день, в имени — дата и время.
+tr	Dosyalar her gün için ayrı bir klasöre konur, tarih ve saatle adlandırılır.
+id	File dikelompokkan dalam folder per hari dan dinamai dengan tanggal dan waktu.
+ja	ファイルは日ごとのフォルダーに分けられ、日付と時刻の名前が付きます。
+ko	파일은 날짜별 폴더에 정리되며 날짜와 시간으로 이름이 지정됩니다.
+
+General
+zh	常规
+es	General
+pt	Geral
+fr	Général
+de	Allgemein
+it	Generale
+pl	Ogólne
+ru	Общие
+tr	Genel
+id	Umum
+ja	全般
+ko	일반
+
+Same as Windows
+zh	与 Windows 相同
+es	Igual que Windows
+pt	Igual ao Windows
+fr	Comme Windows
+de	Wie Windows
+it	Come Windows
+pl	Taki jak w Windows
+ru	Как в Windows
+tr	Windows ile aynı
+id	Sama dengan Windows
+ja	Windows と同じ
+ko	Windows와 동일
+
+Language
+zh	语言
+es	Idioma
+pt	Idioma
+fr	Langue
+de	Sprache
+it	Lingua
+pl	Język
+ru	Язык
+tr	Dil
+id	Bahasa
+ja	言語
+ko	언어
+
+Start with Windows
+zh	随 Windows 启动
+es	Iniciar con Windows
+pt	Iniciar com o Windows
+fr	Démarrer avec Windows
+de	Mit Windows starten
+it	Avvia con Windows
+pl	Uruchamiaj z systemem Windows
+ru	Запускать вместе с Windows
+tr	Windows ile başlat
+id	Mulai bersama Windows
+ja	Windows と同時に起動
+ko	Windows 시작 시 실행
+
+Play soft sounds for screenshots, recordings and replays  (replays use the record chimes)
+zh	为截图、录制和回放播放轻柔提示音  （回放使用录制提示音）
+es	Reproducir sonidos suaves en capturas, grabaciones y repeticiones  (las repeticiones usan los de grabación)
+pt	Tocar sons suaves em capturas, gravações e replays  (os replays usam os sons de gravação)
+fr	Jouer des sons discrets pour les captures, enregistrements et replays  (les replays utilisent les sons d'enregistrement)
+de	Leise Töne bei Screenshots, Aufnahmen und Replays abspielen  (Replays nutzen die Aufnahmetöne)
+it	Riproduci suoni discreti per screenshot, registrazioni e replay  (i replay usano i suoni di registrazione)
+pl	Odtwarzaj ciche dźwięki przy zrzutach, nagraniach i powtórkach  (powtórki używają dźwięków nagrywania)
+ru	Тихие звуки при скриншотах, записи и повторах  (для повторов — сигналы записи)
+tr	Ekran görüntüsü, kayıt ve tekrarlarda hafif sesler çal  (tekrarlar kayıt seslerini kullanır)
+id	Putar suara lembut untuk tangkapan layar, rekaman, dan replay  (replay memakai suara rekaman)
+ja	スクリーンショット、録画、リプレイで控えめな音を鳴らす  (リプレイは録画と同じ音)
+ko	스크린샷, 녹화, 리플레이에 부드러운 소리 재생  (리플레이는 녹화 알림음 사용)
+
+Sound volume
+zh	音量
+es	Volumen del sonido
+pt	Volume do som
+fr	Volume des sons
+de	Lautstärke der Töne
+it	Volume dei suoni
+pl	Głośność dźwięków
+ru	Громкость звуков
+tr	Ses düzeyi
+id	Volume suara
+ja	音量
+ko	소리 크기
+
+ffmpeg.exe (video)
+zh	ffmpeg.exe（视频）
+es	ffmpeg.exe (video)
+pt	ffmpeg.exe (vídeo)
+fr	ffmpeg.exe (vidéo)
+de	ffmpeg.exe (Video)
+it	ffmpeg.exe (video)
+pl	ffmpeg.exe (wideo)
+ru	ffmpeg.exe (видео)
+tr	ffmpeg.exe (video)
+id	ffmpeg.exe (video)
+ja	ffmpeg.exe (動画)
+ko	ffmpeg.exe(동영상)
+
+Add or remove features…
+zh	添加或删除功能…
+es	Agregar o quitar funciones…
+pt	Adicionar ou remover recursos…
+fr	Ajouter ou supprimer des fonctionnalités…
+de	Funktionen hinzufügen oder entfernen…
+it	Aggiungi o rimuovi funzionalità…
+pl	Dodaj lub usuń funkcje…
+ru	Добавить или удалить компоненты…
+tr	Özellik ekle veya kaldır…
+id	Tambah atau hapus fitur…
+ja	機能の追加と削除…
+ko	기능 추가 또는 제거…
+
+available after installing with GrimsGhostSetup.exe
+zh	使用 GrimsGhostSetup.exe 安装后可用
+es	disponible después de instalar con GrimsGhostSetup.exe
+pt	disponível após instalar com o GrimsGhostSetup.exe
+fr	disponible après installation avec GrimsGhostSetup.exe
+de	verfügbar nach der Installation mit GrimsGhostSetup.exe
+it	disponibile dopo l'installazione con GrimsGhostSetup.exe
+pl	dostępne po instalacji za pomocą GrimsGhostSetup.exe
+ru	доступно после установки через GrimsGhostSetup.exe
+tr	GrimsGhostSetup.exe ile kurduktan sonra kullanılabilir
+id	tersedia setelah memasang dengan GrimsGhostSetup.exe
+ja	GrimsGhostSetup.exe でインストールすると利用できます
+ko	GrimsGhostSetup.exe로 설치하면 사용할 수 있습니다
+
+Save
+zh	保存
+es	Guardar
+pt	Salvar
+fr	Enregistrer
+de	Speichern
+it	Salva
+pl	Zapisz
+ru	Сохранить
+tr	Kaydet
+id	Simpan
+ja	保存
+ko	저장
+
+Cancel
+zh	取消
+es	Cancelar
+pt	Cancelar
+fr	Annuler
+de	Abbrechen
+it	Annulla
+pl	Anuluj
+ru	Отмена
+tr	İptal
+id	Batal
+ja	キャンセル
+ko	취소
+
+about {0:0} MB of temporary disk space ({1:0.#} Mbps) and {2:0} MB of RAM for sound.
+zh	约 {0:0} MB 临时磁盘空间（{1:0.#} Mbps），声音另占 {2:0} MB 内存。
+es	unos {0:0} MB de espacio temporal en disco ({1:0.#} Mbps) y {2:0} MB de RAM para el sonido.
+pt	cerca de {0:0} MB de espaço temporário em disco ({1:0.#} Mbps) e {2:0} MB de RAM para o som.
+fr	environ {0:0} Mo d'espace disque temporaire ({1:0.#} Mbit/s) et {2:0} Mo de RAM pour le son.
+de	etwa {0:0} MB temporärer Speicherplatz ({1:0.#} Mbit/s) und {2:0} MB RAM für den Ton.
+it	circa {0:0} MB di spazio temporaneo su disco ({1:0.#} Mbps) e {2:0} MB di RAM per l'audio.
+pl	około {0:0} MB tymczasowego miejsca na dysku ({1:0.#} Mb/s) i {2:0} MB pamięci RAM na dźwięk.
+ru	около {0:0} МБ временного места на диске ({1:0.#} Мбит/с) и {2:0} МБ ОЗУ для звука.
+tr	yaklaşık {0:0} MB geçici disk alanı ({1:0.#} Mbps) ve ses için {2:0} MB RAM.
+id	sekitar {0:0} MB ruang disk sementara ({1:0.#} Mbps) dan {2:0} MB RAM untuk suara.
+ja	約 {0:0} MB の一時ディスク領域 ({1:0.#} Mbps) と、音声用に {2:0} MB の RAM。
+ko	임시 디스크 공간 약 {0:0} MB({1:0.#} Mbps), 소리용 RAM {2:0} MB.
+
+about {0:0} MB of temporary disk space ({1:0.#} Mbps).
+zh	约 {0:0} MB 临时磁盘空间（{1:0.#} Mbps）。
+es	unos {0:0} MB de espacio temporal en disco ({1:0.#} Mbps).
+pt	cerca de {0:0} MB de espaço temporário em disco ({1:0.#} Mbps).
+fr	environ {0:0} Mo d'espace disque temporaire ({1:0.#} Mbit/s).
+de	etwa {0:0} MB temporärer Speicherplatz ({1:0.#} Mbit/s).
+it	circa {0:0} MB di spazio temporaneo su disco ({1:0.#} Mbps).
+pl	około {0:0} MB tymczasowego miejsca na dysku ({1:0.#} Mb/s).
+ru	около {0:0} МБ временного места на диске ({1:0.#} Мбит/с).
+tr	yaklaşık {0:0} MB geçici disk alanı ({1:0.#} Mbps).
+id	sekitar {0:0} MB ruang disk sementara ({1:0.#} Mbps).
+ja	約 {0:0} MB の一時ディスク領域 ({1:0.#} Mbps)。
+ko	임시 디스크 공간 약 {0:0} MB({1:0.#} Mbps).
+
+Saving takes a few seconds; longer buffers just take a little longer.
+zh	保存需要几秒钟；保留时间越长，用时会稍长一些。
+es	Guardar tarda unos segundos; con más duración, solo un poco más.
+pt	Salvar leva alguns segundos; com durações maiores, só um pouco mais.
+fr	La sauvegarde prend quelques secondes, un peu plus si la durée gardée est longue.
+de	Das Speichern dauert ein paar Sekunden; bei längeren Puffern nur etwas mehr.
+it	Il salvataggio richiede qualche secondo; con durate maggiori ci vuole solo un po' di più.
+pl	Zapisywanie trwa kilka sekund; przy dłuższym buforze tylko trochę dłużej.
+ru	Сохранение занимает несколько секунд; с длинным буфером — чуть дольше.
+tr	Kaydetmek birkaç saniye sürer; daha uzun arabellekler biraz daha uzun sürer.
+id	Menyimpan perlu beberapa detik; durasi lebih panjang hanya sedikit lebih lama.
+ja	保存には数秒かかります。長くすると、その分だけ少し時間が延びます。
+ko	저장에는 몇 초가 걸리며, 길이가 길수록 조금 더 걸립니다.
+
+ffmpeg is needed for this. Set it on the Output & general tab.
+zh	此功能需要 ffmpeg。请在“输出和常规”选项卡中设置。
+es	Esto necesita ffmpeg. Configúralo en la pestaña Salida y general.
+pt	Isto requer o ffmpeg. Configure-o na guia Saída e geral.
+fr	ffmpeg est nécessaire pour cela. Indiquez-le dans l'onglet Sortie et général.
+de	Dafür wird ffmpeg benötigt. Legen Sie es im Tab Ausgabe und Allgemeines fest.
+it	Per questo serve ffmpeg. Impostalo nella scheda Output e generale.
+pl	Do tego potrzebny jest ffmpeg. Wskaż go na karcie Zapis i ogólne.
+ru	Для этого нужен ffmpeg. Укажите его на вкладке «Сохранение и общие».
+tr	Bunun için ffmpeg gerekir. Çıktı ve genel sekmesinden ayarlayın.
+id	Ini memerlukan ffmpeg. Atur di tab Output dan umum.
+ja	これには ffmpeg が必要です。[出力と全般] タブで設定してください。
+ko	이 기능에는 ffmpeg가 필요합니다. 출력 및 일반 탭에서 설정하세요.
+
+Talk now… {0}
+zh	请讲话… {0}
+es	Habla ahora… {0}
+pt	Fale agora… {0}
+fr	Parlez maintenant… {0}
+de	Jetzt sprechen… {0}
+it	Parla ora… {0}
+pl	Mów teraz… {0}
+ru	Говорите… {0}
+tr	Şimdi konuşun… {0}
+id	Bicaralah sekarang… {0}
+ja	話してください… {0}
+ko	말씀해 보세요… {0}
+
+The microphone didn't record: {0}
+zh	麦克风未能录音：{0}
+es	El micrófono no grabó: {0}
+pt	O microfone não gravou: {0}
+fr	Le microphone n'a rien enregistré : {0}
+de	Das Mikrofon hat nichts aufgenommen: {0}
+it	Il microfono non ha registrato: {0}
+pl	Mikrofon nic nie nagrał: {0}
+ru	Микрофон ничего не записал: {0}
+tr	Mikrofon kayıt yapmadı: {0}
+id	Mikrofon tidak merekam: {0}
+ja	マイクを録音できませんでした: {0}
+ko	마이크를 녹음하지 못했습니다: {0}
+
+no sound came through.
+zh	没有收到声音。
+es	no llegó ningún sonido.
+pt	nenhum som foi recebido.
+fr	aucun son n'a été reçu.
+de	es kam kein Ton an.
+it	non è arrivato alcun suono.
+pl	nie dotarł żaden dźwięk.
+ru	звук не поступал.
+tr	hiç ses gelmedi.
+id	tidak ada suara yang masuk.
+ja	音声が入ってきませんでした。
+ko	소리가 들어오지 않았습니다.
+
+Processing…
+zh	正在处理…
+es	Procesando…
+pt	Processando…
+fr	Traitement…
+de	Wird verarbeitet…
+it	Elaborazione…
+pl	Przetwarzanie…
+ru	Обработка…
+tr	İşleniyor…
+id	Memproses…
+ja	処理中…
+ko	처리 중…
+
+As recorded
+zh	原始录音
+es	Original
+pt	Original
+fr	Tel qu'enregistré
+de	Wie aufgenommen
+it	Come registrato
+pl	Bez zmian
+ru	Как записано
+tr	Kaydedildiği gibi
+id	Rekaman asli
+ja	録音したまま
+ko	원본 녹음
+
+Cleaned up
+zh	降噪后
+es	Limpio
+pt	Limpo
+fr	Nettoyé
+de	Aufbereitet
+it	Ripulito
+pl	Po oczyszczeniu
+ru	После очистки
+tr	Temizlenmiş
+id	Sudah dibersihkan
+ja	ノイズ除去後
+ko	노이즈 제거 후
+
+Try it…
+zh	试一试…
+es	Probar…
+pt	Testar…
+fr	Essayer…
+de	Testen…
+it	Prova…
+pl	Wypróbuj…
+ru	Проверить…
+tr	Deneyin…
+id	Coba…
+ja	試してみる…
+ko	테스트…
+
+ffmpeg couldn't process the test:
+zh	ffmpeg 无法处理测试录音：
+es	ffmpeg no pudo procesar la prueba:
+pt	O ffmpeg não conseguiu processar o teste:
+fr	ffmpeg n'a pas pu traiter le test :
+de	ffmpeg konnte den Test nicht verarbeiten:
+it	ffmpeg non è riuscito a elaborare la prova:
+pl	ffmpeg nie mógł przetworzyć testu:
+ru	ffmpeg не смог обработать пробную запись:
+tr	ffmpeg deneme kaydını işleyemedi:
+id	ffmpeg tidak dapat memproses tes:
+ja	ffmpeg でテスト録音を処理できませんでした:
+ko	ffmpeg에서 테스트 녹음을 처리할 수 없습니다:
+
+Basics
+zh	基本
+es	Básico
+pt	Básico
+fr	Essentiel
+de	Grundlagen
+it	Base
+pl	Podstawowe
+ru	Основное
+tr	Temel
+id	Dasar
+ja	基本
+ko	기본
+
+Record system sound (what you hear)
+zh	录制系统声音（你听到的声音）
+es	Grabar el sonido del sistema (lo que oyes)
+pt	Gravar o som do sistema (o que você ouve)
+fr	Enregistrer le son du système (ce que vous entendez)
+de	Systemton aufnehmen (was Sie hören)
+it	Registra l'audio di sistema (ciò che senti)
+pl	Nagrywaj dźwięk systemowy (to, co słyszysz)
+ru	Записывать системный звук (то, что вы слышите)
+tr	Sistem sesini kaydet (duyduğunuz ses)
+id	Rekam suara sistem (yang Anda dengar)
+ja	システム音声を録音する (聞こえている音)
+ko	시스템 소리 녹음(들리는 소리)
+
+Speaker
+zh	扬声器
+es	Altavoz
+pt	Alto-falante
+fr	Haut-parleur
+de	Lautsprecher
+it	Altoparlante
+pl	Głośnik
+ru	Динамики
+tr	Hoparlör
+id	Speaker
+ja	スピーカー
+ko	스피커
+
+Record microphone
+zh	录制麦克风
+es	Grabar el micrófono
+pt	Gravar o microfone
+fr	Enregistrer le microphone
+de	Mikrofon aufnehmen
+it	Registra il microfono
+pl	Nagrywaj mikrofon
+ru	Записывать микрофон
+tr	Mikrofonu kaydet
+id	Rekam mikrofon
+ja	マイクを録音する
+ko	마이크 녹음
+
+Microphone
+zh	麦克风
+es	Micrófono
+pt	Microfone
+fr	Microphone
+de	Mikrofon
+it	Microfono
+pl	Mikrofon
+ru	Микрофон
+tr	Mikrofon
+id	Mikrofon
+ja	マイク
+ko	마이크
+
+Clean-up
+zh	降噪
+es	Limpieza
+pt	Limpeza
+fr	Nettoyage
+de	Aufbereitung
+it	Pulizia
+pl	Oczyszczanie
+ru	Очистка
+tr	Temizleme
+id	Pembersihan
+ja	ノイズ除去
+ko	노이즈 제거
+
+Applies to every mic in the video; separate .wav tracks stay untouched.
+zh	应用于视频中的所有麦克风；独立的 .wav 音轨保持不变。
+es	Se aplica a todos los micrófonos del video; las pistas .wav separadas no se modifican.
+pt	Vale para todos os microfones do vídeo; as faixas .wav separadas não são alteradas.
+fr	S'applique à tous les micros de la vidéo ; les pistes .wav séparées ne sont pas modifiées.
+de	Gilt für jedes Mikrofon im Video; separate .wav-Spuren bleiben unverändert.
+it	Si applica a tutti i microfoni del video; le tracce .wav separate restano intatte.
+pl	Dotyczy każdego mikrofonu w filmie; osobne ścieżki .wav pozostają bez zmian.
+ru	Применяется ко всем микрофонам в видео; отдельные дорожки .wav не меняются.
+tr	Videodaki tüm mikrofonlara uygulanır; ayrı .wav parçaları olduğu gibi kalır.
+id	Berlaku untuk semua mikrofon di video; trek .wav terpisah tidak diubah.
+ja	動画内のすべてのマイクに適用されます。個別の .wav トラックは元のままです。
+ko	동영상의 모든 마이크에 적용됩니다. 개별 .wav 트랙은 원본 그대로 유지됩니다.
+
+Extra sources  (optional, mixed into the same track)
+zh	其他音源  （可选，混入同一音轨）
+es	Fuentes adicionales  (opcional, mezcladas en la misma pista)
+pt	Fontes extras  (opcional, mixadas na mesma faixa)
+fr	Sources supplémentaires  (facultatif, mixées dans la même piste)
+de	Zusätzliche Quellen  (optional, in dieselbe Spur gemischt)
+it	Sorgenti aggiuntive  (facoltative, unite nella stessa traccia)
+pl	Dodatkowe źródła  (opcjonalne, miksowane do tej samej ścieżki)
+ru	Дополнительные источники  (необязательно, сводятся в ту же дорожку)
+tr	Ek kaynaklar  (isteğe bağlı, aynı parçaya karıştırılır)
+id	Sumber tambahan  (opsional, dicampur ke trek yang sama)
+ja	追加の音源  (任意、同じトラックにミックス)
+ko	추가 소스  (선택 사항, 같은 트랙에 믹스)
+
+Add source…
+zh	添加音源…
+es	Agregar fuente…
+pt	Adicionar fonte…
+fr	Ajouter une source…
+de	Quelle hinzufügen…
+it	Aggiungi sorgente…
+pl	Dodaj źródło…
+ru	Добавить источник…
+tr	Kaynak ekle…
+id	Tambah sumber…
+ja	音源を追加…
+ko	소스 추가…
+
+Another speaker or mic, a single app, or everything except an app.
+zh	其他扬声器或麦克风、单个应用，或除某个应用外的所有声音。
+es	Otro altavoz o micrófono, una sola aplicación o todo excepto una aplicación.
+pt	Outro alto-falante ou microfone, um único aplicativo ou tudo exceto um aplicativo.
+fr	Un autre haut-parleur ou micro, une seule application, ou tout sauf une application.
+de	Ein weiterer Lautsprecher oder ein Mikrofon, eine einzelne App oder alles außer einer App.
+it	Un altro altoparlante o microfono, una singola app, o tutto tranne un'app.
+pl	Inny głośnik lub mikrofon, jedna aplikacja albo wszystko oprócz wybranej aplikacji.
+ru	Другие динамики или микрофон, одно приложение или всё, кроме одного приложения.
+tr	Başka bir hoparlör veya mikrofon, tek bir uygulama ya da bir uygulama dışındaki her şey.
+id	Speaker atau mikrofon lain, satu aplikasi, atau semuanya kecuali satu aplikasi.
+ja	別のスピーカーやマイク、特定のアプリだけ、または特定のアプリ以外のすべて。
+ko	다른 스피커나 마이크, 특정 앱 하나 또는 특정 앱을 제외한 모든 소리.
+
+Per-app sound needs Windows 10 version 2004 or newer.
+zh	按应用录音需要 Windows 10 版本 2004 或更高版本。
+es	El sonido por aplicación necesita Windows 10 versión 2004 o posterior.
+pt	O som por aplicativo requer o Windows 10 versão 2004 ou mais recente.
+fr	Le son par application nécessite Windows 10 version 2004 ou ultérieure.
+de	Ton pro App benötigt Windows 10 Version 2004 oder neuer.
+it	L'audio per singola app richiede Windows 10 versione 2004 o successiva.
+pl	Dźwięk pojedynczych aplikacji wymaga systemu Windows 10 w wersji 2004 lub nowszej.
+ru	Для записи звука отдельных приложений нужна Windows 10 версии 2004 или новее.
+tr	Uygulama bazında ses için Windows 10 sürüm 2004 veya daha yenisi gerekir.
+id	Suara per aplikasi memerlukan Windows 10 versi 2004 atau yang lebih baru.
+ja	アプリごとの録音には Windows 10 バージョン 2004 以降が必要です。
+ko	앱별 소리 녹음에는 Windows 10 버전 2004 이상이 필요합니다.
+
+Separate tracks
+zh	独立音轨
+es	Pistas separadas
+pt	Faixas separadas
+fr	Pistes séparées
+de	Separate Spuren
+it	Tracce separate
+pl	Osobne ścieżki
+ru	Отдельные дорожки
+tr	Ayrı parçalar
+id	Trek terpisah
+ja	個別トラック
+ko	개별 트랙
+
+Also save each sound source as its own .wav beside the video
+zh	同时将每个音源单独保存为视频旁的 .wav
+es	Guardar también cada fuente de sonido en su propio .wav junto al video
+pt	Salvar também cada fonte de som em seu próprio .wav junto ao vídeo
+fr	Enregistrer aussi chaque source audio dans son propre .wav à côté de la vidéo
+de	Jede Tonquelle zusätzlich als eigene .wav neben dem Video speichern
+it	Salva anche ogni sorgente audio come file .wav a parte accanto al video
+pl	Zapisuj też każde źródło dźwięku jako osobny plik .wav obok filmu
+ru	Сохранять каждый источник звука в отдельный .wav рядом с видео
+tr	Her ses kaynağını videonun yanına ayrı bir .wav olarak da kaydet
+id	Simpan juga setiap sumber suara sebagai .wav sendiri di sebelah video
+ja	音源ごとの .wav も動画と同じ場所に保存する
+ko	각 소리 소스를 별도 .wav로 동영상과 함께 저장
+
+For editing: e.g. "Recording … - Microphone.wav". Unmixed and at full level, for recordings and replays.
+zh	便于后期剪辑，例如 "Recording … - Microphone.wav"。未混音、原始音量，适用于录制和回放。
+es	Para editar: p. ej., "Recording … - Microphone.wav". Sin mezclar y a volumen completo, en grabaciones y repeticiones.
+pt	Para edição: ex.: "Recording … - Microphone.wav". Sem mixagem e em volume total, em gravações e replays.
+fr	Pour le montage : p. ex. « Recording … - Microphone.wav ». Non mixées et à plein volume, pour les enregistrements et les replays.
+de	Für den Schnitt: z. B. "Recording … - Microphone.wav". Ungemischt und mit vollem Pegel, für Aufnahmen und Replays.
+it	Per il montaggio: ad es. "Recording … - Microphone.wav". Non mixate e a pieno volume, per registrazioni e replay.
+pl	Do montażu: np. "Recording … - Microphone.wav". Niezmiksowane i z pełną głośnością, dla nagrań i powtórek.
+ru	Для монтажа: например, "Recording … - Microphone.wav". Без сведения и на полной громкости, для записей и повторов.
+tr	Kurgu için: örn. "Recording … - Microphone.wav". Kayıtlar ve tekrarlar için, karıştırılmamış ve tam düzeyde.
+id	Untuk pengeditan: mis. "Recording … - Microphone.wav". Tanpa dicampur dan pada level penuh, untuk rekaman dan replay.
+ja	編集用です。例: "Recording … - Microphone.wav"。ミックスなし、元の音量のままで、録画とリプレイの両方に対応します。
+ko	편집용입니다. 예: "Recording … - Microphone.wav". 믹스하지 않은 원래 음량으로 녹화와 리플레이 모두에 저장됩니다.
+
+Windows default
+zh	Windows 默认
+es	Predeterminado de Windows
+pt	Padrão do Windows
+fr	Par défaut dans Windows
+de	Windows-Standard
+it	Predefinito di Windows
+pl	Domyślne Windows
+ru	По умолчанию в Windows
+tr	Windows varsayılanı
+id	Default Windows
+ja	Windows の既定
+ko	Windows 기본값
+
+None yet.
+zh	暂无。
+es	Ninguna todavía.
+pt	Nenhuma ainda.
+fr	Aucune pour l'instant.
+de	Noch keine.
+it	Ancora nessuna.
+pl	Jeszcze brak.
+ru	Пока ничего нет.
+tr	Henüz yok.
+id	Belum ada.
+ja	まだありません。
+ko	아직 없습니다.
+
+Remove
+zh	移除
+es	Quitar
+pt	Remover
+fr	Supprimer
+de	Entfernen
+it	Rimuovi
+pl	Usuń
+ru	Удалить
+tr	Kaldır
+id	Hapus
+ja	削除
+ko	제거
+
+Another speaker / output
+zh	其他扬声器/输出
+es	Otro altavoz / salida
+pt	Outro alto-falante / saída
+fr	Autre haut-parleur / sortie
+de	Weiterer Lautsprecher / Ausgang
+it	Altro altoparlante / uscita
+pl	Inny głośnik / wyjście
+ru	Другие динамики / выход
+tr	Başka bir hoparlör / çıkış
+id	Speaker / output lain
+ja	別のスピーカー/出力
+ko	다른 스피커/출력
+
+Another microphone / input
+zh	其他麦克风/输入
+es	Otro micrófono / entrada
+pt	Outro microfone / entrada
+fr	Autre microphone / entrée
+de	Weiteres Mikrofon / Eingang
+it	Altro microfono / ingresso
+pl	Inny mikrofon / wejście
+ru	Другой микрофон / вход
+tr	Başka bir mikrofon / giriş
+id	Mikrofon / input lain
+ja	別のマイク/入力
+ko	다른 마이크/입력
+
+Only one app's sound
+zh	仅某个应用的声音
+es	Solo el sonido de una aplicación
+pt	Só o som de um aplicativo
+fr	Le son d'une seule application
+de	Nur der Ton einer App
+it	Solo l'audio di un'app
+pl	Dźwięk tylko jednej aplikacji
+ru	Звук только одного приложения
+tr	Yalnızca bir uygulamanın sesi
+id	Hanya suara satu aplikasi
+ja	特定のアプリの音だけ
+ko	특정 앱의 소리만
+
+Everything except one app
+zh	除某个应用外的所有声音
+es	Todo excepto una aplicación
+pt	Tudo exceto um aplicativo
+fr	Tout sauf une application
+de	Alles außer einer App
+it	Tutto tranne un'app
+pl	Wszystko oprócz jednej aplikacji
+ru	Всё, кроме одного приложения
+tr	Bir uygulama dışındaki her şey
+id	Semuanya kecuali satu aplikasi
+ja	特定のアプリ以外のすべて
+ko	특정 앱을 제외한 모든 소리
+
+has sound in the volume mixer right now
+zh	当前在音量合成器中有声音
+es	tiene sonido en el mezclador de volumen ahora mismo
+pt	tem som no mixer de volume agora
+fr	émet du son en ce moment dans le mélangeur de volume
+de	gibt gerade Ton im Lautstärkemixer aus
+it	sta emettendo audio nel mixer del volume in questo momento
+pl	ma teraz dźwięk w mikserze głośności
+ru	сейчас есть в микшере громкости
+tr	şu anda ses karıştırıcısında sesi var
+id	sedang bersuara di mixer volume
+ja	現在、音量ミキサーで音が出ているアプリ
+ko	현재 볼륨 믹서에서 소리가 나는 앱
+
+Display {0}
+zh	显示器 {0}
+es	Monitor {0}
+pt	Monitor {0}
+fr	Écran {0}
+de	Bildschirm {0}
+it	Monitor {0}
+pl	Monitor {0}
+ru	Монитор {0}
+tr	Monitör {0}
+id	Monitor {0}
+ja	ディスプレイ {0}
+ko	디스플레이 {0}
+
+main
+zh	主显示器
+es	principal
+pt	principal
+fr	principal
+de	Hauptbildschirm
+it	principale
+pl	główny
+ru	основной
+tr	ana
+id	utama
+ja	メイン
+ko	주 디스플레이
+
+ffmpeg not found, so video is unavailable (see Output & general).
+zh	未找到 ffmpeg，因此无法使用视频功能（请查看“输出和常规”）。
+es	No se encontró ffmpeg, así que el video no está disponible (consulta Salida y general).
+pt	ffmpeg não encontrado, então o vídeo não está disponível (veja Saída e geral).
+fr	ffmpeg introuvable, la vidéo n'est donc pas disponible (voir Sortie et général).
+de	ffmpeg nicht gefunden, daher ist Video nicht verfügbar (siehe Ausgabe und Allgemeines).
+it	ffmpeg non trovato, quindi il video non è disponibile (vedi Output e generale).
+pl	Nie znaleziono ffmpeg, więc wideo jest niedostępne (zobacz Zapis i ogólne).
+ru	ffmpeg не найден, поэтому видео недоступно (см. «Сохранение и общие»).
+tr	ffmpeg bulunamadı, bu yüzden video kullanılamıyor (Çıktı ve genel sekmesine bakın).
+id	ffmpeg tidak ditemukan, jadi video tidak tersedia (lihat Output dan umum).
+ja	ffmpeg が見つからないため、動画は利用できません ([出力と全般] を確認してください)。
+ko	ffmpeg를 찾을 수 없어 동영상을 사용할 수 없습니다(출력 및 일반 참조).
+
+Checking your GPU…
+zh	正在检测 GPU…
+es	Comprobando tu GPU…
+pt	Verificando sua GPU…
+fr	Vérification de votre GPU…
+de	GPU wird geprüft…
+it	Controllo della GPU…
+pl	Sprawdzanie GPU…
+ru	Проверка видеокарты…
+tr	GPU denetleniyor…
+id	Memeriksa GPU Anda…
+ja	GPU を確認中…
+ko	GPU 확인 중…
+
+Hardware {0} encoding available ({1})
+zh	可使用 {0} 硬件编码 ({1})
+es	Codificación {0} por hardware disponible ({1})
+pt	Codificação {0} por hardware disponível ({1})
+fr	Encodage {0} matériel disponible ({1})
+de	Hardware-Codierung für {0} verfügbar ({1})
+it	Codifica hardware {0} disponibile ({1})
+pl	Dostępne sprzętowe kodowanie {0} ({1})
+ru	Доступно аппаратное кодирование {0} ({1})
+tr	Donanımsal {0} kodlama kullanılabilir ({1})
+id	Encoding hardware {0} tersedia ({1})
+ja	{0} のハードウェアエンコードを利用できます ({1})
+ko	{0} 하드웨어 인코딩 사용 가능({1})
+
+No hardware AV1 on this PC, so H.264 will be used instead
+zh	此电脑不支持 AV1 硬件编码，将改用 H.264
+es	Este PC no tiene AV1 por hardware, así que se usará H.264
+pt	Este PC não tem AV1 por hardware, então o H.264 será usado
+fr	Pas d'AV1 matériel sur ce PC, H.264 sera utilisé à la place
+de	Kein Hardware-AV1 auf diesem PC, stattdessen wird H.264 verwendet
+it	Nessun AV1 hardware su questo PC, verrà usato H.264
+pl	Brak sprzętowego AV1 na tym komputerze, zamiast niego zostanie użyty H.264
+ru	На этом компьютере нет аппаратного AV1, поэтому будет использован H.264
+tr	Bu bilgisayarda donanımsal AV1 yok, onun yerine H.264 kullanılacak
+id	PC ini tidak memiliki AV1 hardware, jadi H.264 yang akan dipakai
+ja	この PC は AV1 のハードウェアエンコードに非対応のため、H.264 を使用します
+ko	이 PC는 AV1 하드웨어 인코딩을 지원하지 않아 H.264를 사용합니다
+
+No hardware {0} encoder found, so the CPU will be used (heavier)
+zh	未找到 {0} 硬件编码器，将使用 CPU（占用较高）
+es	No se encontró un codificador {0} por hardware, así que se usará la CPU (consume más)
+pt	Nenhum codificador {0} por hardware encontrado, então a CPU será usada (mais pesado)
+fr	Aucun encodeur {0} matériel trouvé, le processeur sera utilisé (plus lourd)
+de	Kein Hardware-Encoder für {0} gefunden, daher wird die CPU verwendet (höhere Last)
+it	Nessun codificatore hardware {0} trovato, verrà usata la CPU (più pesante)
+pl	Nie znaleziono sprzętowego kodera {0}, więc użyty będzie procesor (większe obciążenie)
+ru	Аппаратный кодировщик {0} не найден, поэтому кодировать будет процессор (нагрузка выше)
+tr	Donanımsal {0} kodlayıcı bulunamadı, bu yüzden CPU kullanılacak (daha ağır)
+id	Encoder hardware {0} tidak ditemukan, jadi CPU yang akan dipakai (lebih berat)
+ja	{0} のハードウェアエンコーダーがないため、CPU を使用します (負荷が高くなります)
+ko	{0} 하드웨어 인코더가 없어 CPU를 사용합니다(부하가 더 큼)
+
+Browse…
+zh	浏览…
+es	Examinar…
+pt	Procurar…
+fr	Parcourir…
+de	Durchsuchen…
+it	Sfoglia…
+pl	Przeglądaj…
+ru	Обзор…
+tr	Gözat…
+id	Telusuri…
+ja	参照…
+ko	찾아보기…
+
+Using: {0}
+zh	正在使用：{0}
+es	En uso: {0}
+pt	Em uso: {0}
+fr	Utilisé : {0}
+de	Verwendet: {0}
+it	In uso: {0}
+pl	W użyciu: {0}
+ru	Используется: {0}
+tr	Kullanılan: {0}
+id	Memakai: {0}
+ja	使用中: {0}
+ko	사용 중: {0}
+
+Not found. Video and instant replay need it (use "Add or remove features").
+zh	未找到。视频和即时重放需要它（请使用“添加或删除功能”）。
+es	No encontrado. El video y la repetición instantánea lo necesitan (usa "Agregar o quitar funciones").
+pt	Não encontrado. O vídeo e o replay instantâneo precisam dele (use "Adicionar ou remover recursos").
+fr	Introuvable. La vidéo et le replay instantané en ont besoin (utilisez « Ajouter ou supprimer des fonctionnalités »).
+de	Nicht gefunden. Video und Instant Replay benötigen es (siehe "Funktionen hinzufügen oder entfernen").
+it	Non trovato. Serve per video e replay istantaneo (usa "Aggiungi o rimuovi funzionalità").
+pl	Nie znaleziono. Wymagany do wideo i natychmiastowej powtórki (użyj opcji "Dodaj lub usuń funkcje").
+ru	Не найден. Нужен для видео и мгновенного повтора (нажмите «Добавить или удалить компоненты»).
+tr	Bulunamadı. Video ve anında tekrar için gerekir ("Özellik ekle veya kaldır" seçeneğini kullanın).
+id	Tidak ditemukan. Video dan replay instan memerlukannya (gunakan "Tambah atau hapus fitur").
+ja	見つかりません。動画とインスタントリプレイに必要です ([機能の追加と削除] から追加できます)。
+ko	찾을 수 없습니다. 동영상과 즉시 리플레이에 필요합니다("기능 추가 또는 제거" 사용).
+
+Each hotkey must be different.
+zh	各个快捷键不能相同。
+es	Cada atajo debe ser diferente.
+pt	Cada atalho deve ser diferente.
+fr	Chaque raccourci doit être différent.
+de	Jeder Hotkey darf nur einmal vorkommen.
+it	Ogni scorciatoia deve essere diversa.
+pl	Każdy skrót musi być inny.
+ru	Все сочетания клавиш должны быть разными.
+tr	Her kısayol farklı olmalı.
+id	Setiap tombol pintas harus berbeda.
+ja	ホットキーはそれぞれ別のものにしてください。
+ko	단축키는 서로 달라야 합니다.
+
+That output folder can't be used:
+zh	无法使用该输出文件夹：
+es	No se puede usar esa carpeta de salida:
+pt	Não é possível usar essa pasta de saída:
+fr	Ce dossier de sortie ne peut pas être utilisé :
+de	Dieser Ausgabeordner kann nicht verwendet werden:
+it	Impossibile usare questa cartella di output:
+pl	Nie można użyć tego folderu zapisu:
+ru	Эту папку нельзя использовать для сохранения:
+tr	Bu çıktı klasörü kullanılamıyor:
+id	Folder output itu tidak dapat dipakai:
+ja	この出力フォルダーは使用できません:
+ko	이 출력 폴더는 사용할 수 없습니다:
+
+Add Ctrl, Shift or Alt
+zh	请加上 Ctrl、Shift 或 Alt
+es	Agrega Ctrl, Shift o Alt
+pt	Adicione Ctrl, Shift ou Alt
+fr	Ajoutez Ctrl, Shift ou Alt
+de	Ctrl, Shift oder Alt hinzufügen
+it	Aggiungi Ctrl, Shift o Alt
+pl	Dodaj Ctrl, Shift lub Alt
+ru	Добавьте Ctrl, Shift или Alt
+tr	Ctrl, Shift veya Alt ekleyin
+id	Tambahkan Ctrl, Shift, atau Alt
+ja	Ctrl、Shift、Alt のいずれかを追加
+ko	Ctrl, Shift 또는 Alt 추가
+
+Screenshot
+zh	截图
+es	Captura
+pt	Captura
+fr	Capture d'écran
+de	Screenshot
+it	Screenshot
+pl	Zrzut ekranu
+ru	Скриншот
+tr	Ekran görüntüsü
+id	Tangkapan layar
+ja	スクリーンショット
+ko	스크린샷
+
+Start
+zh	开始
+es	Inicio
+pt	Início
+fr	Début
+de	Start
+it	Avvio
+pl	Start
+ru	Старт
+tr	Başlangıç
+id	Mulai
+ja	開始
+ko	시작
+
+Saved
+zh	已保存
+es	Guardado
+pt	Salvo
+fr	Enregistré
+de	Gespeichert
+it	Salvato
+pl	Zapisano
+ru	Сохранено
+tr	Kaydedildi
+id	Tersimpan
+ja	保存完了
+ko	저장됨
+
+Private screenshots and screen recording
+zh	注重隐私的截图和录屏工具
+es	Capturas y grabación de pantalla privadas
+pt	Capturas e gravação de tela com privacidade
+fr	Captures d'écran et enregistrement vidéo privés
+de	Private Screenshots und Bildschirmaufnahmen
+it	Screenshot e registrazione dello schermo privati
+pl	Prywatne zrzuty ekranu i nagrywanie
+ru	Приватные скриншоты и запись экрана
+tr	Gizliliğe saygılı ekran görüntüsü ve ekran kaydı
+id	Tangkapan dan perekaman layar yang privat
+ja	プライバシーを守るスクリーンショットと画面録画
+ko	개인 정보를 지키는 스크린샷 및 화면 녹화
+
+Grim's Ghost is running
+zh	Grim's Ghost 正在运行
+es	Grim's Ghost está en ejecución
+pt	O Grim's Ghost está em execução
+fr	Grim's Ghost est en cours d'exécution
+de	Grim's Ghost läuft
+it	Grim's Ghost è in esecuzione
+pl	Grim's Ghost działa
+ru	Grim's Ghost запущен
+tr	Grim's Ghost çalışıyor
+id	Grim's Ghost sedang berjalan
+ja	Grim's Ghost は実行中です
+ko	Grim's Ghost가 실행 중입니다
+
+{0} screenshot  ·  {1} record.  Click the tray icon for the menu.
+zh	{0} 截图  ·  {1} 录制。  点击托盘图标打开菜单。
+es	{0}: captura  ·  {1}: grabar.  Haz clic en el icono de la bandeja para ver el menú.
+pt	{0}: captura  ·  {1}: gravar.  Clique no ícone da bandeja para ver o menu.
+fr	{0} : capture  ·  {1} : vidéo.  Cliquez sur l'icône de la zone de notification pour ouvrir le menu.
+de	{0} Screenshot  ·  {1} Aufnahme.  Klicken Sie für das Menü auf das Symbol im Infobereich.
+it	{0} screenshot  ·  {1} registrazione.  Fai clic sull'icona nell'area di notifica per il menu.
+pl	{0} zrzut ekranu  ·  {1} nagrywanie.  Kliknij ikonę w zasobniku, aby otworzyć menu.
+ru	{0} — скриншот  ·  {1} — запись.  Щёлкните значок в трее, чтобы открыть меню.
+tr	{0} ekran görüntüsü  ·  {1} kayıt.  Menü için tepsi simgesine tıklayın.
+id	{0}: tangkapan layar  ·  {1}: rekam.  Klik ikon tray untuk membuka menu.
+ja	{0} でスクリーンショット  ·  {1} で録画。  トレイアイコンをクリックするとメニューが開きます。
+ko	{0} 스크린샷  ·  {1} 녹화.  트레이 아이콘을 클릭하면 메뉴가 열립니다.
+
+Capture whole screen
+zh	截取整个屏幕
+es	Capturar toda la pantalla
+pt	Capturar a tela inteira
+fr	Capturer tout l'écran
+de	Screenshot vom ganzen Bildschirm
+it	Cattura tutto lo schermo
+pl	Przechwyć cały ekran
+ru	Снять весь экран
+tr	Tüm ekranı yakala
+id	Tangkap seluruh layar
+ja	画面全体をキャプチャ
+ko	전체 화면 캡처
+
+Record whole screen
+zh	录制整个屏幕
+es	Grabar toda la pantalla
+pt	Gravar a tela inteira
+fr	Filmer tout l'écran
+de	Ganzen Bildschirm aufnehmen
+it	Registra tutto lo schermo
+pl	Nagraj cały ekran
+ru	Записать весь экран
+tr	Tüm ekranı kaydet
+id	Rekam seluruh layar
+ja	画面全体を録画
+ko	전체 화면 녹화
+
+Settings
+zh	设置
+es	Configuración
+pt	Configurações
+fr	Paramètres
+de	Einstellungen
+it	Impostazioni
+pl	Ustawienia
+ru	Настройки
+tr	Ayarlar
+id	Pengaturan
+ja	設定
+ko	설정
+
+Close
+zh	关闭
+es	Cerrar
+pt	Fechar
+fr	Fermer
+de	Schließen
+it	Chiudi
+pl	Zamknij
+ru	Закрыть
+tr	Kapat
+id	Tutup
+ja	閉じる
+ko	닫기
+
+save: {0}
+zh	保存：{0}
+es	guardar: {0}
+pt	salvar: {0}
+fr	sauvegarder : {0}
+de	speichern: {0}
+it	salva: {0}
+pl	zapis: {0}
+ru	сохранить: {0}
+tr	kaydet: {0}
+id	simpan: {0}
+ja	保存: {0}
+ko	저장: {0}
+
+Hotkey already in use
+zh	快捷键已被占用
+es	Atajo ya en uso
+pt	Atalho já em uso
+fr	Raccourci déjà utilisé
+de	Hotkey bereits belegt
+it	Scorciatoia già in uso
+pl	Skrót jest już zajęty
+ru	Сочетание клавиш уже занято
+tr	Kısayol zaten kullanılıyor
+id	Tombol pintas sudah dipakai
+ja	ホットキーは既に使用されています
+ko	이미 사용 중인 단축키
+
+{0} is taken by another app. Pick a different one in Settings.
+zh	{0} 已被其他应用占用。请在“设置”中换一个。
+es	Otra aplicación ya usa {0}. Elige otro en Configuración.
+pt	Outro aplicativo já usa {0}. Escolha outro em Configurações.
+fr	{0} est pris par une autre application. Choisissez-en un autre dans Paramètres.
+de	{0} wird von einer anderen App verwendet. Wählen Sie in den Einstellungen einen anderen Hotkey.
+it	{0} è usata da un'altra app. Scegline una diversa in Impostazioni.
+pl	Skrótu {0} używa inna aplikacja. Wybierz inny w Ustawieniach.
+ru	{0} использует другое приложение. Выберите другое сочетание в настройках.
+tr	{0} başka bir uygulama tarafından kullanılıyor. Ayarlar'dan farklı bir kısayol seçin.
+id	{0} sudah dipakai aplikasi lain. Pilih yang lain di Pengaturan.
+ja	{0} は別のアプリが使用しています。[設定] で別のキーを選んでください。
+ko	다른 앱에서 {0} 단축키를 사용 중입니다. 설정에서 다른 단축키를 선택하세요.
+
+Screenshot failed
+zh	截图失败
+es	No se pudo hacer la captura
+pt	Falha na captura de tela
+fr	Échec de la capture d'écran
+de	Screenshot fehlgeschlagen
+it	Screenshot non riuscito
+pl	Zrzut ekranu nie powiódł się
+ru	Не удалось сделать скриншот
+tr	Ekran görüntüsü alınamadı
+id	Tangkapan layar gagal
+ja	スクリーンショットに失敗しました
+ko	스크린샷 실패
+
+Text capture failed
+zh	提取文字失败
+es	No se pudo capturar el texto
+pt	Falha na captura de texto
+fr	Échec de la capture de texte
+de	Texterfassung fehlgeschlagen
+it	Cattura del testo non riuscita
+pl	Nie udało się przechwycić tekstu
+ru	Не удалось захватить текст
+tr	Metin yakalanamadı
+id	Gagal menangkap teks
+ja	文字の読み取りに失敗しました
+ko	텍스트 캡처 실패
+
+Couldn't read text
+zh	无法读取文字
+es	No se pudo leer el texto
+pt	Não foi possível ler o texto
+fr	Impossible de lire le texte
+de	Text konnte nicht gelesen werden
+it	Impossibile leggere il testo
+pl	Nie udało się odczytać tekstu
+ru	Не удалось распознать текст
+tr	Metin okunamadı
+id	Tidak dapat membaca teks
+ja	文字を読み取れませんでした
+ko	텍스트를 읽을 수 없음
+
+No text found
+zh	未找到文字
+es	No se encontró texto
+pt	Nenhum texto encontrado
+fr	Aucun texte trouvé
+de	Kein Text gefunden
+it	Nessun testo trovato
+pl	Nie znaleziono tekstu
+ru	Текст не найден
+tr	Metin bulunamadı
+id	Teks tidak ditemukan
+ja	文字が見つかりません
+ko	텍스트를 찾을 수 없음
+
+Try a slightly bigger area, or zoom in on small text first.
+zh	请选择稍大一些的区域，或先放大较小的文字。
+es	Prueba con un área un poco mayor o amplía antes el texto pequeño.
+pt	Tente uma área um pouco maior ou amplie antes o texto pequeno.
+fr	Essayez une zone un peu plus grande, ou zoomez d'abord sur le petit texte.
+de	Versuchen Sie einen etwas größeren Bereich oder zoomen Sie kleinen Text zuerst heran.
+it	Prova con un'area un po' più grande, o prima ingrandisci il testo piccolo.
+pl	Spróbuj zaznaczyć nieco większy obszar albo najpierw powiększ drobny tekst.
+ru	Выделите область чуть больше или сначала увеличьте мелкий текст.
+tr	Biraz daha büyük bir alan seçin veya önce küçük metni yakınlaştırın.
+id	Coba area yang sedikit lebih besar, atau perbesar dulu teks yang kecil.
+ja	もう少し広い範囲を選ぶか、小さな文字は先に拡大してみてください。
+ko	영역을 조금 더 넓게 선택하거나 작은 글자는 먼저 확대해 보세요.
+
+Could not save screenshot
+zh	无法保存截图
+es	No se pudo guardar la captura
+pt	Não foi possível salvar a captura
+fr	Impossible d'enregistrer la capture d'écran
+de	Screenshot konnte nicht gespeichert werden
+it	Impossibile salvare lo screenshot
+pl	Nie udało się zapisać zrzutu ekranu
+ru	Не удалось сохранить скриншот
+tr	Ekran görüntüsü kaydedilemedi
+id	Tidak dapat menyimpan tangkapan layar
+ja	スクリーンショットを保存できませんでした
+ko	스크린샷을 저장할 수 없음
+
+ffmpeg.exe not found
+zh	未找到 ffmpeg.exe
+es	No se encontró ffmpeg.exe
+pt	ffmpeg.exe não encontrado
+fr	ffmpeg.exe introuvable
+de	ffmpeg.exe nicht gefunden
+it	ffmpeg.exe non trovato
+pl	Nie znaleziono ffmpeg.exe
+ru	ffmpeg.exe не найден
+tr	ffmpeg.exe bulunamadı
+id	ffmpeg.exe tidak ditemukan
+ja	ffmpeg.exe が見つかりません
+ko	ffmpeg.exe를 찾을 수 없음
+
+Video recording needs ffmpeg. Put ffmpeg.exe next to GrimsGhost.exe, or set its path in Settings.
+zh	录制视频需要 ffmpeg。请将 ffmpeg.exe 放在 GrimsGhost.exe 旁边，或在“设置”中指定其路径。
+es	Para grabar video se necesita ffmpeg. Coloca ffmpeg.exe junto a GrimsGhost.exe o indica su ruta en Configuración.
+pt	A gravação de vídeo requer o ffmpeg. Coloque o ffmpeg.exe junto ao GrimsGhost.exe ou defina o caminho em Configurações.
+fr	L'enregistrement vidéo nécessite ffmpeg. Placez ffmpeg.exe à côté de GrimsGhost.exe ou indiquez son chemin dans Paramètres.
+de	Für Videoaufnahmen wird ffmpeg benötigt. Legen Sie ffmpeg.exe neben GrimsGhost.exe ab oder geben Sie den Pfad in den Einstellungen an.
+it	Per registrare video serve ffmpeg. Metti ffmpeg.exe accanto a GrimsGhost.exe o indica il suo percorso in Impostazioni.
+pl	Nagrywanie wideo wymaga ffmpeg. Umieść ffmpeg.exe obok GrimsGhost.exe albo podaj ścieżkę do niego w Ustawieniach.
+ru	Для записи видео нужен ffmpeg. Положите ffmpeg.exe рядом с GrimsGhost.exe или укажите путь к нему в настройках.
+tr	Video kaydı için ffmpeg gerekir. ffmpeg.exe dosyasını GrimsGhost.exe dosyasının yanına koyun veya yolunu Ayarlar'dan belirtin.
+id	Perekaman video memerlukan ffmpeg. Letakkan ffmpeg.exe di sebelah GrimsGhost.exe, atau atur lokasinya di Pengaturan.
+ja	録画には ffmpeg が必要です。ffmpeg.exe を GrimsGhost.exe と同じ場所に置くか、[設定] でパスを指定してください。
+ko	동영상 녹화에는 ffmpeg가 필요합니다. ffmpeg.exe를 GrimsGhost.exe와 같은 폴더에 넣거나 설정에서 경로를 지정하세요.
+
+Selection failed
+zh	选择失败
+es	No se pudo seleccionar
+pt	Falha na seleção
+fr	Échec de la sélection
+de	Auswahl fehlgeschlagen
+it	Selezione non riuscita
+pl	Nie udało się zaznaczyć obszaru
+ru	Не удалось выделить область
+tr	Seçim yapılamadı
+id	Pemilihan gagal
+ja	選択に失敗しました
+ko	선택 실패
+
+Recording saved, with a note
+zh	录像已保存，但请注意
+es	Grabación guardada, con un aviso
+pt	Gravação salva, com um aviso
+fr	Vidéo enregistrée, avec une remarque
+de	Aufnahme gespeichert, mit Hinweis
+it	Registrazione salvata, con una nota
+pl	Nagranie zapisane, z uwagą
+ru	Запись сохранена, но есть замечание
+tr	Kayıt kaydedildi, bir not var
+id	Rekaman tersimpan, dengan catatan
+ja	録画を保存しました (お知らせあり)
+ko	녹화 저장됨(참고 사항 있음)
+
+Recording failed
+zh	录制失败
+es	No se pudo grabar
+pt	Falha na gravação
+fr	Échec de l'enregistrement
+de	Aufnahme fehlgeschlagen
+it	Registrazione non riuscita
+pl	Nagrywanie nie powiodło się
+ru	Не удалось выполнить запись
+tr	Kayıt başarısız oldu
+id	Perekaman gagal
+ja	録画に失敗しました
+ko	녹화 실패
+
+Grim's Ghost — recording
+zh	Grim's Ghost — 正在录制
+es	Grim's Ghost — grabando
+pt	Grim's Ghost — gravando
+fr	Grim's Ghost — enregistrement en cours
+de	Grim's Ghost — Aufnahme läuft
+it	Grim's Ghost — registrazione in corso
+pl	Grim's Ghost — nagrywanie
+ru	Grim's Ghost — идёт запись
+tr	Grim's Ghost — kaydediyor
+id	Grim's Ghost — merekam
+ja	Grim's Ghost — 録画中
+ko	Grim's Ghost — 녹화 중
+
+Grim's Ghost — instant replay paused, retrying…
+zh	Grim's Ghost — 即时重放已暂停，正在重试…
+es	Grim's Ghost — repetición en pausa, reintentando…
+pt	Grim's Ghost — replay pausado, tentando de novo…
+fr	Grim's Ghost — replay instantané en pause, nouvel essai…
+de	Grim's Ghost — Instant Replay pausiert, neuer Versuch…
+it	Grim's Ghost — replay istantaneo in pausa, riprovo…
+pl	Grim's Ghost — powtórka wstrzymana, ponawianie…
+ru	Grim's Ghost — повтор приостановлен, пробуем снова…
+tr	Grim's Ghost — anında tekrar durdu, yeniden deneniyor…
+id	Grim's Ghost — replay instan dijeda, mencoba lagi…
+ja	Grim's Ghost — インスタントリプレイ一時停止、再試行中…
+ko	Grim's Ghost — 즉시 리플레이 일시 중지됨, 재시도 중…
+
+Grim's Ghost — instant replay on
+zh	Grim's Ghost — 即时重放已开启
+es	Grim's Ghost — repetición instantánea activada
+pt	Grim's Ghost — replay instantâneo ativado
+fr	Grim's Ghost — replay instantané activé
+de	Grim's Ghost — Instant Replay an
+it	Grim's Ghost — replay istantaneo attivo
+pl	Grim's Ghost — natychmiastowa powtórka włączona
+ru	Grim's Ghost — мгновенный повтор включён
+tr	Grim's Ghost — anında tekrar açık
+id	Grim's Ghost — replay instan aktif
+ja	Grim's Ghost — インスタントリプレイ オン
+ko	Grim's Ghost — 즉시 리플레이 켜짐
+
+Record video
+zh	录制视频
+es	Grabar video
+pt	Gravar vídeo
+fr	Enregistrer une vidéo
+de	Video aufnehmen
+it	Registra video
+pl	Nagraj wideo
+ru	Записать видео
+tr	Video kaydet
+id	Rekam video
+ja	動画を録画
+ko	동영상 녹화
+
+Cancel countdown
+zh	取消倒计时
+es	Cancelar cuenta atrás
+pt	Cancelar contagem
+fr	Annuler le compte à rebours
+de	Countdown abbrechen
+it	Annulla conto alla rovescia
+pl	Anuluj odliczanie
+ru	Отменить отсчёт
+tr	Geri sayımı iptal et
+id	Batalkan hitung mundur
+ja	カウントダウンをキャンセル
+ko	카운트다운 취소
+
+Stop recording
+zh	停止录制
+es	Detener grabación
+pt	Parar gravação
+fr	Arrêter l'enregistrement
+de	Aufnahme stoppen
+it	Ferma registrazione
+pl	Zatrzymaj nagrywanie
+ru	Остановить запись
+tr	Kaydı durdur
+id	Hentikan perekaman
+ja	録画を停止
+ko	녹화 중지
+
+Instant replay needs ffmpeg
+zh	即时重放需要 ffmpeg
+es	La repetición instantánea necesita ffmpeg
+pt	O replay instantâneo requer o ffmpeg
+fr	Le replay instantané nécessite ffmpeg
+de	Instant Replay benötigt ffmpeg
+it	Il replay istantaneo richiede ffmpeg
+pl	Natychmiastowa powtórka wymaga ffmpeg
+ru	Для мгновенного повтора нужен ffmpeg
+tr	Anında tekrar için ffmpeg gerekir
+id	Replay instan memerlukan ffmpeg
+ja	インスタントリプレイには ffmpeg が必要です
+ko	즉시 리플레이에는 ffmpeg가 필요합니다
+
+Add it with Settings → Output & general → Add or remove features.
+zh	请通过“设置 → 输出和常规 → 添加或删除功能”添加。
+es	Agrégalo en Configuración → Salida y general → Agregar o quitar funciones.
+pt	Adicione-o em Configurações → Saída e geral → Adicionar ou remover recursos.
+fr	Ajoutez-le via Paramètres → Sortie et général → Ajouter ou supprimer des fonctionnalités.
+de	Installieren Sie es über Einstellungen → Ausgabe und Allgemeines → Funktionen hinzufügen oder entfernen.
+it	Aggiungilo da Impostazioni → Output e generale → Aggiungi o rimuovi funzionalità.
+pl	Dodaj go: Ustawienia → Zapis i ogólne → Dodaj lub usuń funkcje.
+ru	Добавьте его: Настройки → Сохранение и общие → Добавить или удалить компоненты.
+tr	Şuradan ekleyin: Ayarlar → Çıktı ve genel → Özellik ekle veya kaldır.
+id	Tambahkan lewat Pengaturan → Output dan umum → Tambah atau hapus fitur.
+ja	[設定] → [出力と全般] → [機能の追加と削除] から追加してください。
+ko	설정 → 출력 및 일반 → 기능 추가 또는 제거에서 추가하세요.
+
+Instant replay paused
+zh	即时重放已暂停
+es	Repetición instantánea en pausa
+pt	Replay instantâneo pausado
+fr	Replay instantané en pause
+de	Instant Replay pausiert
+it	Replay istantaneo in pausa
+pl	Natychmiastowa powtórka wstrzymana
+ru	Мгновенный повтор приостановлен
+tr	Anında tekrar duraklatıldı
+id	Replay instan dijeda
+ja	インスタントリプレイ一時停止中
+ko	즉시 리플레이 일시 중지됨
+
+It hasn't had new video for a minute and keeps retrying by itself. Some games block screen capture while they run.
+zh	已有一分钟没有收到新画面，正在自动重试。有些游戏在运行时会阻止屏幕捕获。
+es	Lleva un minuto sin recibir video nuevo y sigue reintentándolo sola. Algunos juegos bloquean la captura de pantalla mientras se ejecutan.
+pt	Está há um minuto sem receber vídeo novo e continua tentando sozinho. Alguns jogos bloqueiam a captura de tela enquanto estão abertos.
+fr	Il ne reçoit plus d'images depuis une minute et réessaie tout seul. Certains jeux bloquent la capture d'écran lorsqu'ils sont lancés.
+de	Seit einer Minute kam kein neues Video an; es wird automatisch weiter versucht. Manche Spiele blockieren die Bildschirmaufnahme, während sie laufen.
+it	Non riceve nuove immagini da un minuto e continua a riprovare da solo. Alcuni giochi bloccano la cattura dello schermo mentre sono in esecuzione.
+pl	Od minuty nie dostaje nowego obrazu i sama ponawia próby. Niektóre gry blokują przechwytywanie ekranu, gdy są uruchomione.
+ru	Уже минуту нет нового видео; попытки продолжаются автоматически. Некоторые игры блокируют захват экрана, пока запущены.
+tr	Bir dakikadır yeni video gelmedi, kendiliğinden yeniden deniyor. Bazı oyunlar çalışırken ekran yakalamayı engeller.
+id	Tidak ada video baru selama satu menit dan replay terus mencoba lagi sendiri. Beberapa game memblokir tangkapan layar saat berjalan.
+ja	1 分間新しい映像が届いていないため、自動で再試行を続けています。ゲームによっては、実行中の画面キャプチャがブロックされます。
+ko	1분 동안 새 화면이 들어오지 않아 자동으로 계속 재시도하고 있습니다. 일부 게임은 실행 중에 화면 캡처를 차단합니다.
+
+Instant replay is off
+zh	即时重放已关闭
+es	La repetición instantánea está desactivada
+pt	O replay instantâneo está desativado
+fr	Le replay instantané est désactivé
+de	Instant Replay ist aus
+it	Il replay istantaneo è disattivato
+pl	Natychmiastowa powtórka jest wyłączona
+ru	Мгновенный повтор выключен
+tr	Anında tekrar kapalı
+id	Replay instan nonaktif
+ja	インスタントリプレイはオフです
+ko	즉시 리플레이가 꺼져 있습니다
+
+Turn it on from the tray menu, then this hotkey saves the last {0} seconds.
+zh	请从托盘菜单开启，之后按此快捷键即可保存最近 {0} 秒。
+es	Actívala en el menú de la bandeja; después, este atajo guardará los últimos {0} segundos.
+pt	Ative-o no menu da bandeja; depois, este atalho salva os últimos {0} segundos.
+fr	Activez-le depuis le menu de l'icône de notification ; ce raccourci sauvegardera alors les {0} dernières secondes.
+de	Schalten Sie es im Menü des Infobereich-Symbols ein, dann speichert dieser Hotkey die letzten {0} Sekunden.
+it	Attivalo dal menu dell'icona nell'area di notifica, poi questa scorciatoia salverà gli ultimi {0} secondi.
+pl	Włącz ją w menu w zasobniku, a ten skrót będzie zapisywać ostatnie {0} s.
+ru	Включите его в меню в трее, и это сочетание будет сохранять последние {0} с.
+tr	Tepsi menüsünden açın; ardından bu kısayol son {0} saniyeyi kaydeder.
+id	Aktifkan dari menu tray, lalu tombol pintas ini akan menyimpan {0} detik terakhir.
+ja	トレイメニューでオンにすると、このホットキーで直近の {0} 秒を保存できます。
+ko	트레이 메뉴에서 켜면 이 단축키로 최근 {0}초를 저장할 수 있습니다.
+
+Still saving the last replay
+zh	仍在保存上一个回放
+es	Aún se está guardando la última repetición
+pt	Ainda salvando o último replay
+fr	Sauvegarde du dernier replay encore en cours
+de	Das letzte Replay wird noch gespeichert
+it	Salvataggio dell'ultimo replay ancora in corso
+pl	Poprzednia powtórka wciąż się zapisuje
+ru	Прошлый повтор ещё сохраняется
+tr	Son tekrar hâlâ kaydediliyor
+id	Replay terakhir masih disimpan
+ja	前のリプレイをまだ保存中です
+ko	이전 리플레이를 아직 저장하는 중
+
+You'll hear the chime when it's done.
+zh	完成后会响起提示音。
+es	Oirás el sonido cuando termine.
+pt	Você ouvirá o som quando terminar.
+fr	Vous entendrez un son quand ce sera terminé.
+de	Sie hören einen Ton, wenn es fertig ist.
+it	Sentirai un suono quando avrà finito.
+pl	Gdy będzie gotowa, usłyszysz dźwięk.
+ru	Когда всё будет готово, прозвучит сигнал.
+tr	Bitince uyarı sesini duyacaksınız.
+id	Anda akan mendengar bunyi saat selesai.
+ja	完了するとチャイムが鳴ります。
+ko	완료되면 알림음이 울립니다.
+
+Grim's Ghost — saving replay…
+zh	Grim's Ghost — 正在保存回放…
+es	Grim's Ghost — guardando repetición…
+pt	Grim's Ghost — salvando replay…
+fr	Grim's Ghost — sauvegarde du replay…
+de	Grim's Ghost — Replay wird gespeichert…
+it	Grim's Ghost — salvataggio replay…
+pl	Grim's Ghost — zapisywanie powtórki…
+ru	Grim's Ghost — сохранение повтора…
+tr	Grim's Ghost — tekrar kaydediliyor…
+id	Grim's Ghost — menyimpan replay…
+ja	Grim's Ghost — リプレイを保存中…
+ko	Grim's Ghost — 리플레이 저장 중…
+
+Saving replay…
+zh	正在保存回放…
+es	Guardando repetición…
+pt	Salvando replay…
+fr	Sauvegarde du replay…
+de	Replay wird gespeichert…
+it	Salvataggio replay…
+pl	Zapisywanie powtórki…
+ru	Сохранение повтора…
+tr	Tekrar kaydediliyor…
+id	Menyimpan replay…
+ja	リプレイを保存中…
+ko	리플레이 저장 중…
+
+Writing the last {0} seconds. You'll hear a chime when it's ready.
+zh	正在写入最近 {0} 秒。完成后会响起提示音。
+es	Guardando los últimos {0} segundos. Oirás un sonido cuando esté lista.
+pt	Gravando os últimos {0} segundos no disco. Você ouvirá um som quando estiver pronto.
+fr	Écriture des {0} dernières secondes. Vous entendrez un son quand ce sera prêt.
+de	Die letzten {0} Sekunden werden geschrieben. Sie hören einen Ton, wenn es fertig ist.
+it	Scrittura degli ultimi {0} secondi. Sentirai un suono quando sarà pronto.
+pl	Zapisywanie ostatnich {0} s. Gdy powtórka będzie gotowa, usłyszysz dźwięk.
+ru	Записываем последние {0} с. Когда всё будет готово, прозвучит сигнал.
+tr	Son {0} saniye kaydediliyor. Hazır olunca bir uyarı sesi duyacaksınız.
+id	Menulis {0} detik terakhir. Anda akan mendengar bunyi saat siap.
+ja	直近の {0} 秒を書き込んでいます。完了するとチャイムが鳴ります。
+ko	최근 {0}초를 저장하고 있습니다. 완료되면 알림음이 울립니다.
+
+Couldn't save replay
+zh	无法保存回放
+es	No se pudo guardar la repetición
+pt	Não foi possível salvar o replay
+fr	Impossible de sauvegarder le replay
+de	Replay konnte nicht gespeichert werden
+it	Impossibile salvare il replay
+pl	Nie udało się zapisać powtórki
+ru	Не удалось сохранить повтор
+tr	Tekrar kaydedilemedi
+id	Tidak dapat menyimpan replay
+ja	リプレイを保存できませんでした
+ko	리플레이를 저장할 수 없음
+
+Replay saved, with a note
+zh	回放已保存，但请注意
+es	Repetición guardada, con un aviso
+pt	Replay salvo, com um aviso
+fr	Replay sauvegardé, avec une remarque
+de	Replay gespeichert, mit Hinweis
+it	Replay salvato, con una nota
+pl	Powtórka zapisana, z uwagą
+ru	Повтор сохранён, но есть замечание
+tr	Tekrar kaydedildi, bir not var
+id	Replay tersimpan, dengan catatan
+ja	リプレイを保存しました (お知らせあり)
+ko	리플레이 저장됨(참고 사항 있음)
+
+Replay saved
+zh	回放已保存
+es	Repetición guardada
+pt	Replay salvo
+fr	Replay sauvegardé
+de	Replay gespeichert
+it	Replay salvato
+pl	Powtórka zapisana
+ru	Повтор сохранён
+tr	Tekrar kaydedildi
+id	Replay tersimpan
+ja	リプレイを保存しました
+ko	리플레이 저장됨
+
+Could not open output folder
+zh	无法打开输出文件夹
+es	No se pudo abrir la carpeta de salida
+pt	Não foi possível abrir a pasta de saída
+fr	Impossible d'ouvrir le dossier de sortie
+de	Ausgabeordner konnte nicht geöffnet werden
+it	Impossibile aprire la cartella di output
+pl	Nie udało się otworzyć folderu zapisu
+ru	Не удалось открыть папку для сохранения
+tr	Çıktı klasörü açılamadı
+id	Tidak dapat membuka folder output
+ja	出力フォルダーを開けませんでした
+ko	출력 폴더를 열 수 없음
+
+System sound
+zh	系统声音
+es	Sonido del sistema
+pt	Som do sistema
+fr	Son du système
+de	Systemton
+it	Audio di sistema
+pl	Dźwięk systemowy
+ru	Системный звук
+tr	Sistem sesi
+id	Suara sistem
+ja	システム音声
+ko	시스템 소리
+
+Output: {0}
+zh	输出：{0}
+es	Salida: {0}
+pt	Saída: {0}
+fr	Sortie : {0}
+de	Ausgang: {0}
+it	Uscita: {0}
+pl	Wyjście: {0}
+ru	Выход: {0}
+tr	Çıkış: {0}
+id	Output: {0}
+ja	出力: {0}
+ko	출력: {0}
+
+Input: {0}
+zh	输入：{0}
+es	Entrada: {0}
+pt	Entrada: {0}
+fr	Entrée : {0}
+de	Eingang: {0}
+it	Ingresso: {0}
+pl	Wejście: {0}
+ru	Вход: {0}
+tr	Giriş: {0}
+id	Input: {0}
+ja	入力: {0}
+ko	입력: {0}
+
+App: {0}
+zh	应用：{0}
+es	Aplicación: {0}
+pt	Aplicativo: {0}
+fr	Application : {0}
+de	App: {0}
+it	App: {0}
+pl	Aplikacja: {0}
+ru	Приложение: {0}
+tr	Uygulama: {0}
+id	Aplikasi: {0}
+ja	アプリ: {0}
+ko	앱: {0}
+
+Everything except {0}
+zh	除 {0} 外的所有声音
+es	Todo excepto {0}
+pt	Tudo exceto {0}
+fr	Tout sauf {0}
+de	Alles außer {0}
+it	Tutto tranne {0}
+pl	Wszystko oprócz: {0}
+ru	Всё, кроме {0}
+tr	Şunun dışındaki her şey: {0}
+id	Semuanya kecuali {0}
+ja	{0} 以外のすべて
+ko	모든 소리(제외: {0})
+
+{0} isn't running
+zh	{0} 未在运行
+es	{0} no se está ejecutando
+pt	{0} não está em execução
+fr	{0} n'est pas en cours d'exécution
+de	{0} läuft nicht
+it	{0} non è in esecuzione
+pl	Aplikacja {0} nie jest uruchomiona
+ru	Приложение {0} не запущено
+tr	{0} çalışmıyor
+id	{0} tidak sedang berjalan
+ja	{0} は実行されていません
+ko	실행 중이 아님: {0}
+
+Off
+zh	关闭
+es	Desactivada
+pt	Desativada
+fr	Désactivé
+de	Aus
+it	Disattivata
+pl	Wyłączone
+ru	Выкл.
+tr	Kapalı
+id	Nonaktif
+ja	オフ
+ko	끄기
+
+Exactly as the mic hears it.
+zh	保留麦克风收到的原声。
+es	Tal como lo oye el micrófono.
+pt	Exatamente como o microfone ouve.
+fr	Exactement ce que le micro entend.
+de	Genau so, wie das Mikrofon es hört.
+it	Esattamente come sente il microfono.
+pl	Dokładnie tak, jak słyszy mikrofon.
+ru	Ровно так, как слышит микрофон.
+tr	Mikrofon nasıl duyuyorsa öyle.
+id	Persis seperti yang didengar mikrofon.
+ja	マイクが拾った音そのままです。
+ko	마이크에 들리는 그대로입니다.
+
+Light
+zh	轻度
+es	Ligera
+pt	Leve
+fr	Léger
+de	Leicht
+it	Leggera
+pl	Lekkie
+ru	Лёгкая
+tr	Hafif
+id	Ringan
+ja	弱め
+ko	약하게
+
+Cuts low rumble and a little steady background hiss. Barely changes your voice.
+zh	减少低频隆隆声和少许持续的背景嘶声，几乎不改变你的声音。
+es	Reduce los ruidos graves y un poco del siseo constante de fondo. Apenas cambia tu voz.
+pt	Corta ruídos graves e um pouco do chiado constante de fundo. Quase não altera sua voz.
+fr	Coupe les grondements graves et un peu du souffle de fond constant. Change à peine votre voix.
+de	Entfernt tiefes Rumpeln und etwas gleichmäßiges Hintergrundrauschen. Verändert Ihre Stimme kaum.
+it	Taglia i rimbombi bassi e un po' del fruscio di fondo costante. Cambia appena la tua voce.
+pl	Usuwa niskie dudnienie i odrobinę stałego szumu tła. Prawie nie zmienia głosu.
+ru	Убирает низкий гул и немного ровного фонового шума. Голос почти не меняется.
+tr	Alçak uğultuyu ve sabit arka plan hışırtısının bir kısmını keser. Sesinizi neredeyse hiç değiştirmez.
+id	Mengurangi gemuruh rendah dan sedikit desis latar yang konstan. Hampir tidak mengubah suara Anda.
+ja	低いゴロゴロ音と、一定の背景ノイズを少し抑えます。声はほとんど変わりません。
+ko	낮은 웅웅거림과 일정한 배경 잡음을 살짝 줄입니다. 목소리는 거의 바뀌지 않습니다.
+
+Clear voice  (recommended)
+zh	清晰人声  （推荐）
+es	Voz clara  (recomendada)
+pt	Voz clara  (recomendada)
+fr	Voix claire  (recommandé)
+de	Klare Stimme  (empfohlen)
+it	Voce chiara  (consigliata)
+pl	Czysty głos  (zalecane)
+ru	Чистый голос  (рекомендуется)
+tr	Net ses  (önerilen)
+id	Suara jernih  (disarankan)
+ja	クリアな声  (推奨)
+ko	선명한 목소리  (권장)
+
+Removes fan hum and hiss, adds a touch of warmth and clarity, evens out loud and quiet bits.
+zh	去除风扇嗡嗡声和嘶声，略增温暖感和清晰度，并平衡音量大小。
+es	Elimina el zumbido de ventiladores y el siseo, añade un toque de calidez y claridad, y nivela el volumen.
+pt	Remove o zumbido de ventoinhas e o chiado, dá um toque de calor e clareza e nivela o volume.
+fr	Supprime le bruit de ventilateur et le souffle, ajoute un peu de chaleur et de clarté, équilibre les passages forts et faibles.
+de	Entfernt Lüfterbrummen und Rauschen, sorgt für etwas mehr Wärme und Klarheit, gleicht laute und leise Stellen aus.
+it	Rimuove ronzio delle ventole e fruscio, aggiunge un tocco di calore e chiarezza, uniforma le parti forti e deboli.
+pl	Usuwa szum i buczenie wentylatorów, dodaje nieco ciepła i wyrazistości, wyrównuje głośne i ciche fragmenty.
+ru	Убирает гул вентиляторов и шипение, добавляет немного теплоты и чёткости, выравнивает громкие и тихие места.
+tr	Fan uğultusunu ve hışırtıyı giderir, biraz sıcaklık ve netlik katar, yüksek ve alçak bölümleri dengeler.
+id	Menghilangkan dengung kipas dan desis, menambah sedikit kehangatan dan kejernihan, serta meratakan bagian keras dan pelan.
+ja	ファンの音やヒスノイズを取り除き、温かみと明瞭さを少し加え、音量の大小をならします。
+ko	팬 소음과 잡음을 없애고, 따뜻함과 선명함을 살짝 더하며, 크고 작은 소리를 고르게 맞춥니다.
+
+Deep broadcast
+zh	浑厚播音
+es	Locución profunda
+pt	Locução grave
+fr	Voix radio profonde
+de	Tiefe Radiostimme
+it	Voce radiofonica profonda
+pl	Głęboki głos radiowy
+ru	Глубокий дикторский голос
+tr	Derin yayın sesi
+id	Suara berat ala siaran
+ja	深みのある放送風
+ko	중후한 방송 톤
+
+Fuller, radio-style low end, stronger evening-out, softens harsh "s" sounds. Best close to the mic.
+zh	电台风格的饱满低音，更强的音量平衡，并柔化刺耳的齿音。靠近麦克风时效果最佳。
+es	Graves más llenos, estilo radio, nivelación más intensa y "s" más suaves. Ideal cerca del micrófono.
+pt	Graves mais encorpados, estilo rádio, nivelamento mais forte e sons de "s" mais suaves. Ideal perto do microfone.
+fr	Des graves plus pleins, façon radio, un volume plus égalisé et des « s » adoucis. Idéal près du micro.
+de	Vollere Tiefen wie im Radio, stärkerer Lautstärkeausgleich, mildert scharfe "s"-Laute. Am besten nah am Mikrofon.
+it	Bassi più pieni in stile radio, volume più uniforme, "s" aspre ammorbidite. Ideale vicino al microfono.
+pl	Pełniejsze, radiowe basy, mocniejsze wyrównanie głośności, łagodniejsze ostre "s". Najlepiej mówić blisko mikrofonu.
+ru	Насыщенные низы, как на радио, более сильное выравнивание громкости, смягчение резких «с». Лучше говорить близко к микрофону.
+tr	Daha dolgun, radyo tarzı baslar, daha güçlü dengeleme, sert "s" seslerini yumuşatır. Mikrofona yakınken en iyi sonucu verir.
+id	Nada rendah lebih penuh ala radio, perataan lebih kuat, bunyi "s" yang tajam diperhalus. Terbaik dekat mikrofon.
+ja	ラジオ風の豊かな低音で、音量をより強くならし、耳障りなサ行の音を和らげます。マイクに近いほど効果的です。
+ko	라디오처럼 풍부한 저음에 음량을 더 고르게 맞추고, 거친 "ㅅ" 소리를 부드럽게 합니다. 마이크에 가까울수록 좋습니다.
+
+Loud PC / noisy room
+zh	电脑噪音大/环境嘈杂
+es	PC ruidoso / sala con ruido
+pt	PC barulhento / ambiente ruidoso
+fr	PC bruyant / pièce bruyante
+de	Lauter PC / lauter Raum
+it	PC rumoroso / stanza rumorosa
+pl	Głośny komputer / hałaśliwy pokój
+ru	Шумный ПК / шумная комната
+tr	Gürültülü bilgisayar / oda
+id	PC berisik / ruangan bising
+ja	PC の音が大きい/騒がしい部屋
+ko	시끄러운 PC/소음이 많은 방
+
+Strongest noise removal, and mutes the background between sentences. Can sound a little processed.
+zh	降噪效果最强，并在语句间隙静音背景。声音可能略有处理痕迹。
+es	La máxima eliminación de ruido; además silencia el fondo entre frases. Puede sonar algo procesada.
+pt	A remoção de ruído mais forte; também silencia o fundo entre as frases. Pode soar um pouco processada.
+fr	Réduction de bruit maximale, et coupe le fond sonore entre les phrases. Peut sonner un peu artificiel.
+de	Stärkste Rauschentfernung, schaltet zudem den Hintergrund zwischen Sätzen stumm. Kann etwas künstlich klingen.
+it	Massima rimozione del rumore, e silenzia il sottofondo tra una frase e l'altra. Può suonare un po' artificiale.
+pl	Najsilniejsze usuwanie szumu, wycisza też tło między zdaniami. Głos może brzmieć nieco sztucznie.
+ru	Самое сильное шумоподавление, заглушает фон между фразами. Голос может звучать немного неестественно.
+tr	En güçlü gürültü giderme; cümle aralarında arka planı susturur. Ses biraz işlenmiş gelebilir.
+id	Penghilangan derau terkuat, dan latar dibisukan di antara kalimat. Suara bisa terdengar sedikit kurang alami.
+ja	最も強力なノイズ除去で、話の合間は背景音を消します。少し加工した感じの声になることがあります。
+ko	가장 강력한 노이즈 제거로, 말 사이의 배경 소리도 없앱니다. 다소 가공된 느낌이 날 수 있습니다.
+
+No hardware video encoder found: video will use the CPU
+zh	未找到硬件视频编码器：视频将使用 CPU 编码
+es	No se encontró un codificador de video por hardware: el video usará la CPU
+pt	Nenhum codificador de vídeo por hardware encontrado: o vídeo usará a CPU
+fr	Aucun encodeur vidéo matériel trouvé : la vidéo utilisera le processeur
+de	Kein Hardware-Video-Encoder gefunden: Video nutzt die CPU
+it	Nessun codificatore video hardware trovato: il video userà la CPU
+pl	Nie znaleziono sprzętowego kodera wideo: użyty zostanie procesor
+ru	Аппаратный видеокодировщик не найден: видео будет кодировать процессор
+tr	Donanımsal video kodlayıcı bulunamadı: video için CPU kullanılacak
+id	Encoder video hardware tidak ditemukan: video akan memakai CPU
+ja	ハードウェアビデオエンコーダーがないため、動画には CPU を使用します
+ko	하드웨어 비디오 인코더가 없어 동영상에 CPU를 사용합니다
+
+Grim's Ghost: add or remove features
+zh	Grim's Ghost：添加或删除功能
+es	Grim's Ghost: agregar o quitar funciones
+pt	Grim's Ghost: adicionar ou remover recursos
+fr	Grim's Ghost : ajouter ou supprimer des fonctionnalités
+de	Grim's Ghost: Funktionen hinzufügen oder entfernen
+it	Grim's Ghost: aggiungi o rimuovi funzionalità
+pl	Grim's Ghost: dodaj lub usuń funkcje
+ru	Grim's Ghost: добавить или удалить компоненты
+tr	Grim's Ghost: özellik ekle veya kaldır
+id	Grim's Ghost: tambah atau hapus fitur
+ja	Grim's Ghost: 機能の追加と削除
+ko	Grim's Ghost: 기능 추가 또는 제거
+
+Install Grim's Ghost
+zh	安装 Grim's Ghost
+es	Instalar Grim's Ghost
+pt	Instalar o Grim's Ghost
+fr	Installer Grim's Ghost
+de	Grim's Ghost installieren
+it	Installa Grim's Ghost
+pl	Zainstaluj Grim's Ghost
+ru	Установка Grim's Ghost
+tr	Grim's Ghost'u yükle
+id	Pasang Grim's Ghost
+ja	Grim's Ghost のインストール
+ko	Grim's Ghost 설치
+
+Features
+zh	功能
+es	Funciones
+pt	Recursos
+fr	Fonctionnalités
+de	Funktionen
+it	Funzionalità
+pl	Funkcje
+ru	Компоненты
+tr	Özellikler
+id	Fitur
+ja	機能
+ko	기능
+
+Screenshots + browser editor
+zh	截图 + 浏览器编辑器
+es	Capturas de pantalla + editor en el navegador
+pt	Capturas de tela + editor no navegador
+fr	Captures d'écran + éditeur dans le navigateur
+de	Screenshots + Editor im Browser
+it	Screenshot + editor nel browser
+pl	Zrzuty ekranu + edytor w przeglądarce
+ru	Скриншоты + редактор в браузере
+tr	Ekran görüntüleri + tarayıcıda düzenleyici
+id	Tangkapan layar + editor browser
+ja	スクリーンショット + ブラウザーエディター
+ko	스크린샷 + 브라우저 편집기
+
+Always included. Nothing extra to download.
+zh	始终包含，无需额外下载。
+es	Siempre incluido. No hay que descargar nada más.
+pt	Sempre incluído. Nada mais para baixar.
+fr	Toujours inclus. Rien de plus à télécharger.
+de	Immer enthalten. Kein zusätzlicher Download.
+it	Sempre incluso. Nient'altro da scaricare.
+pl	Zawsze w zestawie. Nie trzeba nic dodatkowo pobierać.
+ru	Входит всегда. Ничего докачивать не нужно.
+tr	Her zaman dahil. Ek indirme gerekmez.
+id	Selalu disertakan. Tidak perlu unduhan tambahan.
+ja	常に含まれます。追加のダウンロードはありません。
+ko	항상 포함됩니다. 추가로 다운로드할 것이 없습니다.
+
+Video recording
+zh	视频录制
+es	Grabación de video
+pt	Gravação de vídeo
+fr	Enregistrement vidéo
+de	Videoaufnahme
+it	Registrazione video
+pl	Nagrywanie wideo
+ru	Запись видео
+tr	Video kaydı
+id	Perekaman video
+ja	動画の録画
+ko	동영상 녹화
+
+Record any area with sound. Needs ffmpeg.
+zh	录制任意区域并包含声音。需要 ffmpeg。
+es	Graba cualquier área con sonido. Necesita ffmpeg.
+pt	Grave qualquer área com som. Requer o ffmpeg.
+fr	Enregistrez n'importe quelle zone avec le son. Nécessite ffmpeg.
+de	Beliebigen Bereich mit Ton aufnehmen. Benötigt ffmpeg.
+it	Registra qualsiasi area con l'audio. Richiede ffmpeg.
+pl	Nagrywa dowolny obszar z dźwiękiem. Wymaga ffmpeg.
+ru	Запись любой области со звуком. Нужен ffmpeg.
+tr	İstediğiniz alanı sesli kaydedin. ffmpeg gerekir.
+id	Rekam area mana pun dengan suara. Memerlukan ffmpeg.
+ja	好きな範囲を音声付きで録画します。ffmpeg が必要です。
+ko	원하는 영역을 소리와 함께 녹화합니다. ffmpeg가 필요합니다.
+
+Instant replay (save the last few seconds)
+zh	即时重放（保存最近几秒）
+es	Repetición instantánea (guarda los últimos segundos)
+pt	Replay instantâneo (salva os últimos segundos)
+fr	Replay instantané (sauvegarder les dernières secondes)
+de	Instant Replay (die letzten Sekunden speichern)
+it	Replay istantaneo (salva gli ultimi secondi)
+pl	Natychmiastowa powtórka (zapis ostatnich sekund)
+ru	Мгновенный повтор (сохраняет последние секунды)
+tr	Anında tekrar (son birkaç saniyeyi kaydeder)
+id	Replay instan (simpan beberapa detik terakhir)
+ja	インスタントリプレイ (直近の数秒を保存)
+ko	즉시 리플레이(최근 몇 초 저장)
+
+Light background buffer like ShadowPlay. Needs ffmpeg + a GPU video encoder.
+zh	类似 ShadowPlay 的轻量后台缓冲。需要 ffmpeg 和 GPU 视频编码器。
+es	Grabación ligera en segundo plano, como ShadowPlay. Necesita ffmpeg + un codificador de video por GPU.
+pt	Gravação leve em segundo plano, como o ShadowPlay. Requer o ffmpeg + um codificador de vídeo por GPU.
+fr	Tampon léger en arrière-plan, comme ShadowPlay. Nécessite ffmpeg + un encodeur vidéo GPU.
+de	Ressourcenschonender Hintergrundpuffer wie ShadowPlay. Benötigt ffmpeg + einen GPU-Video-Encoder.
+it	Buffer leggero in background come ShadowPlay. Richiede ffmpeg + un codificatore video GPU.
+pl	Lekki bufor w tle, jak ShadowPlay. Wymaga ffmpeg i kodera wideo GPU.
+ru	Лёгкий фоновый буфер, как в ShadowPlay. Нужны ffmpeg и видеокодировщик GPU.
+tr	ShadowPlay benzeri hafif arka plan arabelleği. ffmpeg ve GPU video kodlayıcı gerekir.
+id	Buffer latar belakang ringan seperti ShadowPlay. Memerlukan ffmpeg + encoder video GPU.
+ja	ShadowPlay のような軽量のバックグラウンド録画です。ffmpeg と GPU ビデオエンコーダーが必要です。
+ko	ShadowPlay 같은 가벼운 백그라운드 버퍼입니다. ffmpeg와 GPU 비디오 인코더가 필요합니다.
+
+Dependencies  (ticked automatically for the features you pick)
+zh	依赖项  （根据所选功能自动勾选）
+es	Dependencias  (se marcan solas según las funciones que elijas)
+pt	Dependências  (marcadas automaticamente conforme os recursos escolhidos)
+fr	Dépendances  (cochées automatiquement selon les fonctionnalités choisies)
+de	Abhängigkeiten  (werden passend zu den gewählten Funktionen automatisch angehakt)
+it	Dipendenze  (selezionate automaticamente in base alle funzionalità scelte)
+pl	Składniki  (zaznaczane automatycznie dla wybranych funkcji)
+ru	Зависимости  (отмечаются автоматически для выбранных компонентов)
+tr	Bağımlılıklar  (seçtiğiniz özelliklere göre otomatik işaretlenir)
+id	Dependensi  (dicentang otomatis sesuai fitur yang Anda pilih)
+ja	必要なもの  (選んだ機能に合わせて自動でオンになります)
+ko	필요한 구성 요소  (선택한 기능에 맞게 자동 선택)
+
+Already on this PC ✓
+zh	此电脑上已有 ✓
+es	Ya está en este PC ✓
+pt	Já está neste PC ✓
+fr	Déjà sur ce PC ✓
+de	Bereits auf diesem PC ✓
+it	Già su questo PC ✓
+pl	Już na tym komputerze ✓
+ru	Уже есть на этом компьютере ✓
+tr	Bu bilgisayarda zaten var ✓
+id	Sudah ada di PC ini ✓
+ja	この PC にあります ✓
+ko	이 PC에 이미 있음 ✓
+
+ffmpeg (video engine)
+zh	ffmpeg（视频引擎）
+es	ffmpeg (motor de video)
+pt	ffmpeg (motor de vídeo)
+fr	ffmpeg (moteur vidéo)
+de	ffmpeg (Video-Engine)
+it	ffmpeg (motore video)
+pl	ffmpeg (silnik wideo)
+ru	ffmpeg (обработка видео)
+tr	ffmpeg (video motoru)
+id	ffmpeg (mesin video)
+ja	ffmpeg (動画エンジン)
+ko	ffmpeg(비디오 엔진)
+
+GPU video encoder
+zh	GPU 视频编码器
+es	Codificador de video por GPU
+pt	Codificador de vídeo por GPU
+fr	Encodeur vidéo GPU
+de	GPU-Video-Encoder
+it	Codificatore video GPU
+pl	Koder wideo GPU
+ru	Видеокодировщик GPU
+tr	GPU video kodlayıcı
+id	Encoder video GPU
+ja	GPU ビデオエンコーダー
+ko	GPU 비디오 인코더
+
+Options
+zh	选项
+es	Opciones
+pt	Opções
+fr	Options
+de	Optionen
+it	Opzioni
+pl	Opcje
+ru	Параметры
+tr	Seçenekler
+id	Opsi
+ja	オプション
+ko	옵션
+
+Desktop shortcut (one-click launcher)
+zh	桌面快捷方式（一键启动）
+es	Acceso directo en el escritorio (abrir con un clic)
+pt	Atalho na área de trabalho (abre com um clique)
+fr	Raccourci sur le Bureau (lancement en un clic)
+de	Desktopverknüpfung (Start mit einem Klick)
+it	Collegamento sul desktop (avvio con un clic)
+pl	Skrót na pulpicie (uruchamianie jednym kliknięciem)
+ru	Ярлык на рабочем столе (запуск одним щелчком)
+tr	Masaüstü kısayolu (tek tıkla başlatma)
+id	Pintasan desktop (buka dengan satu klik)
+ja	デスクトップショートカット (ワンクリックで起動)
+ko	바탕 화면 바로 가기(클릭 한 번으로 실행)
+
+Launch Grim's Ghost when done
+zh	完成后启动 Grim's Ghost
+es	Abrir Grim's Ghost al terminar
+pt	Abrir o Grim's Ghost ao terminar
+fr	Lancer Grim's Ghost à la fin
+de	Grim's Ghost danach starten
+it	Avvia Grim's Ghost al termine
+pl	Uruchom Grim's Ghost po zakończeniu
+ru	Запустить Grim's Ghost по завершении
+tr	Bitince Grim's Ghost'u başlat
+id	Jalankan Grim's Ghost setelah selesai
+ja	完了後に Grim's Ghost を起動する
+ko	완료 후 Grim's Ghost 실행
+
+Apply
+zh	应用
+es	Aplicar
+pt	Aplicar
+fr	Appliquer
+de	Übernehmen
+it	Applica
+pl	Zastosuj
+ru	Применить
+tr	Uygula
+id	Terapkan
+ja	適用
+ko	적용
+
+Install
+zh	安装
+es	Instalar
+pt	Instalar
+fr	Installer
+de	Installieren
+it	Installa
+pl	Zainstaluj
+ru	Установить
+tr	Yükle
+id	Pasang
+ja	インストール
+ko	설치
+
+Video needs 64-bit Windows. Screenshots work as normal.
+zh	视频功能需要 64 位 Windows。截图可正常使用。
+es	El video necesita Windows de 64 bits. Las capturas funcionan con normalidad.
+pt	O vídeo requer o Windows de 64 bits. As capturas de tela funcionam normalmente.
+fr	La vidéo nécessite Windows 64 bits. Les captures d'écran fonctionnent normalement.
+de	Video benötigt 64-Bit-Windows. Screenshots funktionieren ganz normal.
+it	Il video richiede Windows a 64 bit. Gli screenshot funzionano normalmente.
+pl	Wideo wymaga 64-bitowego systemu Windows. Zrzuty ekranu działają normalnie.
+ru	Для видео нужна 64-разрядная Windows. Скриншоты работают как обычно.
+tr	Video için 64 bit Windows gerekir. Ekran görüntüleri normal çalışır.
+id	Video memerlukan Windows 64-bit. Tangkapan layar berfungsi seperti biasa.
+ja	動画には 64 ビット版 Windows が必要です。スクリーンショットは通常どおり使えます。
+ko	동영상에는 64비트 Windows가 필요합니다. 스크린샷은 정상적으로 작동합니다.
+
+already on this PC, will be copied (no download)
+zh	此电脑上已有，将直接复制（无需下载）
+es	ya está en este PC, se copiará (sin descarga)
+pt	já está neste PC, será copiado (sem download)
+fr	déjà sur ce PC, sera copié (aucun téléchargement)
+de	bereits auf diesem PC, wird kopiert (kein Download)
+it	già su questo PC, verrà copiato (nessun download)
+pl	już na tym komputerze, zostanie skopiowany (bez pobierania)
+ru	уже есть на этом компьютере, будет скопирован (без загрузки)
+tr	bu bilgisayarda zaten var, kopyalanacak (indirme yok)
+id	sudah ada di PC ini, akan disalin (tanpa mengunduh)
+ja	この PC にあるものをコピーします (ダウンロード不要)
+ko	이 PC에 이미 있어 복사합니다(다운로드 없음)
+
+≈110 MB download from gyan.dev, checksum-verified
+zh	从 gyan.dev 下载 ≈110 MB，并校验完整性
+es	descarga de ≈110 MB desde gyan.dev, con suma de comprobación verificada
+pt	download de ≈110 MB de gyan.dev, com soma de verificação conferida
+fr	≈110 Mo à télécharger depuis gyan.dev, somme de contrôle vérifiée
+de	≈110 MB Download von gyan.dev, per Prüfsumme verifiziert
+it	≈110 MB da scaricare da gyan.dev, con verifica del checksum
+pl	pobieranie ≈110 MB z gyan.dev, z weryfikacją sumy kontrolnej
+ru	загрузка ≈110 МБ с gyan.dev, с проверкой контрольной суммы
+tr	gyan.dev adresinden ≈110 MB indirme, sağlama toplamı doğrulanır
+id	unduhan ≈110 MB dari gyan.dev, checksum diverifikasi
+ja	gyan.dev から ≈110 MB をダウンロード (チェックサムで検証)
+ko	gyan.dev에서 ≈110 MB 다운로드, 체크섬 확인
+
+Required by the features above: {0}
+zh	上述功能需要：{0}
+es	Necesario para las funciones de arriba: {0}
+pt	Necessário para os recursos acima: {0}
+fr	Requis par les fonctionnalités ci-dessus : {0}
+de	Für die Funktionen oben erforderlich: {0}
+it	Richiesto dalle funzionalità sopra: {0}
+pl	Wymagane przez powyższe funkcje: {0}
+ru	Требуется для выбранных выше компонентов: {0}
+tr	Yukarıdaki özellikler için gerekli: {0}
+id	Diperlukan oleh fitur di atas: {0}
+ja	上の機能に必要: {0}
+ko	위 기능에 필요: {0}
+
+Optional: {0}
+zh	可选：{0}
+es	Opcional: {0}
+pt	Opcional: {0}
+fr	Facultatif : {0}
+de	Optional: {0}
+it	Facoltativo: {0}
+pl	Opcjonalne: {0}
+ru	Необязательно: {0}
+tr	İsteğe bağlı: {0}
+id	Opsional: {0}
+ja	任意: {0}
+ko	선택 사항: {0}
+
+Instant replay will work but is heavier without one.
+zh	没有它也能使用即时重放，但占用会更高。
+es	La repetición instantánea funcionará sin él, pero consumirá más.
+pt	O replay instantâneo funciona sem ele, mas fica mais pesado.
+fr	Sans lui, le replay instantané fonctionnera mais sera plus lourd.
+de	Instant Replay funktioniert auch ohne, belastet den PC aber stärker.
+it	Senza, il replay istantaneo funziona ma è più pesante.
+pl	Natychmiastowa powtórka zadziała i bez niego, ale mocniej obciąży komputer.
+ru	Мгновенный повтор будет работать и без него, но с большей нагрузкой.
+tr	Anında tekrar bu olmadan da çalışır ama daha ağır olur.
+id	Replay instan tetap berfungsi tanpanya, tetapi lebih berat.
+ja	なくてもインスタントリプレイは動作しますが、負荷が高くなります。
+ko	없어도 즉시 리플레이는 작동하지만 부하가 더 큽니다.
+
+Done. Grim's Ghost is installed: search "Ghost" in the Start menu any time.
+zh	完成。Grim's Ghost 已安装：随时可在“开始”菜单中搜索 "Ghost"。
+es	Listo. Grim's Ghost está instalado: busca "Ghost" en el menú Inicio cuando quieras.
+pt	Pronto. O Grim's Ghost está instalado: procure "Ghost" no menu Iniciar quando quiser.
+fr	Terminé. Grim's Ghost est installé : cherchez « Ghost » dans le menu Démarrer à tout moment.
+de	Fertig. Grim's Ghost ist installiert: Suchen Sie jederzeit im Startmenü nach "Ghost".
+it	Fatto. Grim's Ghost è installato: cerca "Ghost" nel menu Start quando vuoi.
+pl	Gotowe. Grim's Ghost jest zainstalowany: w każdej chwili wyszukaj "Ghost" w menu Start.
+ru	Готово. Grim's Ghost установлен: его всегда можно найти в меню «Пуск» по слову «Ghost».
+tr	Bitti. Grim's Ghost yüklendi: istediğiniz zaman Başlat menüsünde "Ghost" diye aratın.
+id	Selesai. Grim's Ghost sudah terpasang: cari "Ghost" di menu Mulai kapan saja.
+ja	完了しました。Grim's Ghost がインストールされました。スタートメニューで "Ghost" と検索すればいつでも開けます。
+ko	완료되었습니다. Grim's Ghost가 설치되었습니다. 언제든지 시작 메뉴에서 "Ghost"를 검색하세요.
+
+Setup failed: {0}
+zh	安装失败：{0}
+es	Error de instalación: {0}
+pt	Falha na instalação: {0}
+fr	Échec de l'installation : {0}
+de	Installation fehlgeschlagen: {0}
+it	Installazione non riuscita: {0}
+pl	Instalacja nie powiodła się: {0}
+ru	Ошибка установки: {0}
+tr	Kurulum başarısız oldu: {0}
+id	Pemasangan gagal: {0}
+ja	セットアップに失敗しました: {0}
+ko	설치 실패: {0}
+
+Closing Grim's Ghost if it's running…
+zh	正在关闭 Grim's Ghost（如果正在运行）…
+es	Cerrando Grim's Ghost si está en ejecución…
+pt	Fechando o Grim's Ghost, se estiver aberto…
+fr	Fermeture de Grim's Ghost s'il est en cours d'exécution…
+de	Grim's Ghost wird geschlossen, falls es läuft…
+it	Chiusura di Grim's Ghost se è in esecuzione…
+pl	Zamykanie Grim's Ghost, jeśli działa…
+ru	Закрываем Grim's Ghost, если он запущен…
+tr	Grim's Ghost çalışıyorsa kapatılıyor…
+id	Menutup Grim's Ghost jika sedang berjalan…
+ja	Grim's Ghost が実行中なら終了しています…
+ko	실행 중인 Grim's Ghost를 닫는 중…
+
+Installing the app…
+zh	正在安装应用…
+es	Instalando la aplicación…
+pt	Instalando o aplicativo…
+fr	Installation de l'application…
+de	App wird installiert…
+it	Installazione dell'app…
+pl	Instalowanie aplikacji…
+ru	Установка приложения…
+tr	Uygulama yükleniyor…
+id	Memasang aplikasi…
+ja	アプリをインストール中…
+ko	앱 설치 중…
+
+Copying ffmpeg from this PC…
+zh	正在从此电脑复制 ffmpeg…
+es	Copiando ffmpeg desde este PC…
+pt	Copiando o ffmpeg deste PC…
+fr	Copie de ffmpeg depuis ce PC…
+de	ffmpeg wird von diesem PC kopiert…
+it	Copia di ffmpeg da questo PC…
+pl	Kopiowanie ffmpeg z tego komputera…
+ru	Копирование ffmpeg с этого компьютера…
+tr	ffmpeg bu bilgisayardan kopyalanıyor…
+id	Menyalin ffmpeg dari PC ini…
+ja	この PC から ffmpeg をコピー中…
+ko	이 PC에서 ffmpeg 복사 중…
+
+Removing the old Grim's Gyzer install…
+zh	正在移除旧版 Grim's Gyzer…
+es	Quitando la instalación anterior de Grim's Gyzer…
+pt	Removendo a instalação antiga do Grim's Gyzer…
+fr	Suppression de l'ancienne installation de Grim's Gyzer…
+de	Alte Installation von Grim's Gyzer wird entfernt…
+it	Rimozione della vecchia installazione di Grim's Gyzer…
+pl	Usuwanie starej instalacji Grim's Gyzer…
+ru	Удаление старой версии Grim's Gyzer…
+tr	Eski Grim's Gyzer kurulumu kaldırılıyor…
+id	Menghapus instalasi lama Grim's Gyzer…
+ja	以前の Grim's Gyzer を削除中…
+ko	이전 Grim's Gyzer 제거 중…
+
+Adding shortcuts…
+zh	正在添加快捷方式…
+es	Agregando accesos directos…
+pt	Adicionando atalhos…
+fr	Ajout des raccourcis…
+de	Verknüpfungen werden hinzugefügt…
+it	Aggiunta dei collegamenti…
+pl	Dodawanie skrótów…
+ru	Добавление ярлыков…
+tr	Kısayollar ekleniyor…
+id	Menambahkan pintasan…
+ja	ショートカットを追加中…
+ko	바로 가기 추가 중…
+
+Checking the ffmpeg download…
+zh	正在检查 ffmpeg 下载…
+es	Comprobando la descarga de ffmpeg…
+pt	Verificando o download do ffmpeg…
+fr	Vérification du téléchargement de ffmpeg…
+de	ffmpeg-Download wird geprüft…
+it	Controllo del download di ffmpeg…
+pl	Sprawdzanie pobierania ffmpeg…
+ru	Проверка загрузки ffmpeg…
+tr	ffmpeg indirmesi denetleniyor…
+id	Memeriksa unduhan ffmpeg…
+ja	ffmpeg のダウンロードを確認中…
+ko	ffmpeg 다운로드 확인 중…
+
+couldn't read the ffmpeg checksum
+zh	无法读取 ffmpeg 校验和
+es	no se pudo leer la suma de comprobación de ffmpeg
+pt	não foi possível ler a soma de verificação do ffmpeg
+fr	impossible de lire la somme de contrôle de ffmpeg
+de	die ffmpeg-Prüfsumme konnte nicht gelesen werden
+it	impossibile leggere il checksum di ffmpeg
+pl	nie udało się odczytać sumy kontrolnej ffmpeg
+ru	не удалось прочитать контрольную сумму ffmpeg
+tr	ffmpeg sağlama toplamı okunamadı
+id	tidak dapat membaca checksum ffmpeg
+ja	ffmpeg のチェックサムを読み取れませんでした
+ko	ffmpeg 체크섬을 읽을 수 없습니다
+
+Downloading ffmpeg… {0} of {1} MB
+zh	正在下载 ffmpeg… {0} / {1} MB
+es	Descargando ffmpeg… {0} de {1} MB
+pt	Baixando o ffmpeg… {0} de {1} MB
+fr	Téléchargement de ffmpeg… {0} sur {1} Mo
+de	ffmpeg wird heruntergeladen… {0} von {1} MB
+it	Download di ffmpeg… {0} di {1} MB
+pl	Pobieranie ffmpeg… {0} z {1} MB
+ru	Загрузка ffmpeg… {0} из {1} МБ
+tr	ffmpeg indiriliyor… {0} / {1} MB
+id	Mengunduh ffmpeg… {0} dari {1} MB
+ja	ffmpeg をダウンロード中… {0} / {1} MB
+ko	ffmpeg 다운로드 중… {0} / {1} MB
+
+ffmpeg download was interrupted
+zh	ffmpeg 下载中断
+es	se interrumpió la descarga de ffmpeg
+pt	o download do ffmpeg foi interrompido
+fr	le téléchargement de ffmpeg a été interrompu
+de	der ffmpeg-Download wurde unterbrochen
+it	il download di ffmpeg è stato interrotto
+pl	pobieranie ffmpeg zostało przerwane
+ru	загрузка ffmpeg прервана
+tr	ffmpeg indirmesi yarıda kesildi
+id	unduhan ffmpeg terputus
+ja	ffmpeg のダウンロードが中断されました
+ko	ffmpeg 다운로드가 중단되었습니다
+
+Verifying ffmpeg…
+zh	正在校验 ffmpeg…
+es	Verificando ffmpeg…
+pt	Verificando o ffmpeg…
+fr	Vérification de ffmpeg…
+de	ffmpeg wird überprüft…
+it	Verifica di ffmpeg…
+pl	Weryfikowanie ffmpeg…
+ru	Проверка ffmpeg…
+tr	ffmpeg doğrulanıyor…
+id	Memverifikasi ffmpeg…
+ja	ffmpeg を検証中…
+ko	ffmpeg 검증 중…
+
+the ffmpeg download didn't match its checksum, so it wasn't installed
+zh	下载的 ffmpeg 与校验和不符，因此未安装
+es	la descarga de ffmpeg no coincide con su suma de comprobación, así que no se instaló
+pt	o download do ffmpeg não corresponde à soma de verificação, por isso não foi instalado
+fr	le téléchargement de ffmpeg ne correspond pas à sa somme de contrôle, il n'a donc pas été installé
+de	der ffmpeg-Download stimmt nicht mit seiner Prüfsumme überein und wurde daher nicht installiert
+it	il download di ffmpeg non corrisponde al suo checksum, quindi non è stato installato
+pl	pobrany ffmpeg nie zgadza się z sumą kontrolną, więc nie został zainstalowany
+ru	контрольная сумма загруженного ffmpeg не совпала, поэтому он не установлен
+tr	indirilen ffmpeg sağlama toplamıyla eşleşmedi, bu yüzden yüklenmedi
+id	unduhan ffmpeg tidak cocok dengan checksum-nya, jadi tidak dipasang
+ja	ダウンロードした ffmpeg のチェックサムが一致しなかったため、インストールしませんでした
+ko	다운로드한 ffmpeg의 체크섬이 일치하지 않아 설치하지 않았습니다
+
+Unpacking ffmpeg…
+zh	正在解压 ffmpeg…
+es	Descomprimiendo ffmpeg…
+pt	Descompactando o ffmpeg…
+fr	Décompression de ffmpeg…
+de	ffmpeg wird entpackt…
+it	Estrazione di ffmpeg…
+pl	Rozpakowywanie ffmpeg…
+ru	Распаковка ffmpeg…
+tr	ffmpeg paketi açılıyor…
+id	Mengekstrak ffmpeg…
+ja	ffmpeg を展開中…
+ko	ffmpeg 압축 푸는 중…
+
+ffmpeg.exe wasn't in the download
+zh	下载内容中没有 ffmpeg.exe
+es	ffmpeg.exe no estaba en la descarga
+pt	o ffmpeg.exe não estava no download
+fr	ffmpeg.exe est absent du téléchargement
+de	ffmpeg.exe war nicht im Download enthalten
+it	ffmpeg.exe non era nel download
+pl	w pobranym pliku nie było ffmpeg.exe
+ru	в загруженном архиве нет ffmpeg.exe
+tr	indirilen dosyada ffmpeg.exe yoktu
+id	ffmpeg.exe tidak ada dalam unduhan
+ja	ダウンロードしたファイルに ffmpeg.exe がありませんでした
+ko	다운로드한 파일에 ffmpeg.exe가 없습니다
+
+Remove Grim's Ghost from this PC?
+zh	要从此电脑移除 Grim's Ghost 吗？
+es	¿Quitar Grim's Ghost de este PC?
+pt	Remover o Grim's Ghost deste PC?
+fr	Supprimer Grim's Ghost de ce PC ?
+de	Grim's Ghost von diesem PC entfernen?
+it	Rimuovere Grim's Ghost da questo PC?
+pl	Usunąć Grim's Ghost z tego komputera?
+ru	Удалить Grim's Ghost с этого компьютера?
+tr	Grim's Ghost bu bilgisayardan kaldırılsın mı?
+id	Hapus Grim's Ghost dari PC ini?
+ja	この PC から Grim's Ghost を削除しますか?
+ko	이 PC에서 Grim's Ghost를 제거할까요?
+
+Your screenshots and recordings are kept.
+zh	你的截图和录像会保留。
+es	Tus capturas y grabaciones se conservan.
+pt	Suas capturas e gravações serão mantidas.
+fr	Vos captures d'écran et enregistrements sont conservés.
+de	Ihre Screenshots und Aufnahmen bleiben erhalten.
+it	I tuoi screenshot e le tue registrazioni vengono conservati.
+pl	Twoje zrzuty ekranu i nagrania zostaną zachowane.
+ru	Ваши скриншоты и записи останутся.
+tr	Ekran görüntüleriniz ve kayıtlarınız saklanır.
+id	Tangkapan layar dan rekaman Anda tetap disimpan.
+ja	スクリーンショットと録画は残ります。
+ko	스크린샷과 녹화 파일은 그대로 유지됩니다.
+
+Uninstall Grim's Ghost
+zh	卸载 Grim's Ghost
+es	Desinstalar Grim's Ghost
+pt	Desinstalar o Grim's Ghost
+fr	Désinstaller Grim's Ghost
+de	Grim's Ghost deinstallieren
+it	Disinstalla Grim's Ghost
+pl	Odinstaluj Grim's Ghost
+ru	Удаление Grim's Ghost
+tr	Grim's Ghost'u kaldır
+id	Hapus instalasi Grim's Ghost
+ja	Grim's Ghost のアンインストール
+ko	Grim's Ghost 제거
+
+Grim's Ghost was removed.
+zh	Grim's Ghost 已移除。
+es	Grim's Ghost se ha quitado.
+pt	O Grim's Ghost foi removido.
+fr	Grim's Ghost a été supprimé.
+de	Grim's Ghost wurde entfernt.
+it	Grim's Ghost è stato rimosso.
+pl	Grim's Ghost został usunięty.
+ru	Grim's Ghost удалён.
+tr	Grim's Ghost kaldırıldı.
+id	Grim's Ghost telah dihapus.
+ja	Grim's Ghost を削除しました。
+ko	Grim's Ghost가 제거되었습니다.
+
+Drag to move
+zh	拖动以移动
+es	Arrastra para mover
+pt	Arraste para mover
+fr	Glisser pour déplacer
+de	Zum Verschieben ziehen
+it	Trascina per spostare
+pl	Przeciągnij, aby przenieść
+ru	Перетащите, чтобы переместить
+tr	Taşımak için sürükleyin
+id	Seret untuk memindahkan
+ja	ドラッグして移動
+ko	끌어서 이동
+
+Tuck the toolbar into the side
+zh	将工具栏收到侧边
+es	Ocultar la barra de herramientas en el lateral
+pt	Recolher a barra de ferramentas na lateral
+fr	Ranger la barre d'outils sur le côté
+de	Symbolleiste am Rand verstauen
+it	Riponi la barra degli strumenti di lato
+pl	Schowaj pasek narzędzi z boku
+ru	Убрать панель инструментов к краю
+tr	Araç çubuğunu kenara gizle
+id	Sembunyikan bilah alat ke samping
+ja	ツールバーを端にしまう
+ko	도구 모음을 옆으로 숨기기
+
+Select / move (V)
+zh	选择/移动 (V)
+es	Seleccionar / mover (V)
+pt	Selecionar / mover (V)
+fr	Sélectionner / déplacer (V)
+de	Auswählen / verschieben (V)
+it	Seleziona / sposta (V)
+pl	Zaznacz / przenieś (V)
+ru	Выделить / переместить (V)
+tr	Seç / taşı (V)
+id	Pilih / pindahkan (V)
+ja	選択/移動 (V)
+ko	선택/이동 (V)
+
+Brush (B)
+zh	画笔 (B)
+es	Pincel (B)
+pt	Pincel (B)
+fr	Pinceau (B)
+de	Pinsel (B)
+it	Pennello (B)
+pl	Pędzel (B)
+ru	Кисть (B)
+tr	Fırça (B)
+id	Kuas (B)
+ja	ブラシ (B)
+ko	브러시 (B)
+
+Text (T)
+zh	文字 (T)
+es	Texto (T)
+pt	Texto (T)
+fr	Texte (T)
+de	Text (T)
+it	Testo (T)
+pl	Tekst (T)
+ru	Текст (T)
+tr	Metin (T)
+id	Teks (T)
+ja	テキスト (T)
+ko	텍스트 (T)
+
+Add image overlay (I) · you can also paste or drop one
+zh	添加叠加图片 (I) · 也可以粘贴或拖入图片
+es	Superponer una imagen (I) · también puedes pegarla o soltarla
+pt	Sobrepor uma imagem (I) · você também pode colar ou soltar uma
+fr	Ajouter une image par-dessus (I) · vous pouvez aussi en coller ou en déposer une
+de	Bild darüberlegen (I) · Einfügen oder Hineinziehen geht auch
+it	Sovrapponi un'immagine (I) · puoi anche incollarla o trascinarla qui
+pl	Dodaj obraz na wierzchu (I) · możesz też go wkleić lub upuścić
+ru	Наложить изображение (I) · можно также вставить или перетащить
+tr	Üzerine görüntü ekle (I) · yapıştırabilir veya sürükleyip bırakabilirsiniz
+id	Tambah gambar di atasnya (I) · bisa juga ditempel atau dijatuhkan
+ja	画像を重ねる (I) · 貼り付けやドロップでも追加できます
+ko	이미지 겹쳐 넣기 (I) · 붙여넣거나 끌어다 놓아도 됩니다
+
+Crop (C) · drag the edges, Enter when done
+zh	裁剪 (C) · 拖动边缘，完成后按 Enter
+es	Recortar (C) · arrastra los bordes y pulsa Enter al terminar
+pt	Cortar (C) · arraste as bordas e pressione Enter ao terminar
+fr	Rogner (C) · faites glisser les bords, Enter pour terminer
+de	Zuschneiden (C) · Ränder ziehen, Enter zum Abschließen
+it	Ritaglia (C) · trascina i bordi, Enter per terminare
+pl	Kadruj (C) · przeciągnij krawędzie, Enter kończy
+ru	Обрезать (C) · потяните за края, затем Enter
+tr	Kırp (C) · kenarları sürükleyin, bitince Enter
+id	Pangkas (C) · seret tepinya, Enter jika selesai
+ja	トリミング (C) · 端をドラッグし、終わったら Enter
+ko	자르기 (C) · 가장자리를 끌고 완료되면 Enter
+
+Rotate (R)
+zh	旋转 (R)
+es	Girar (R)
+pt	Girar (R)
+fr	Pivoter (R)
+de	Drehen (R)
+it	Ruota (R)
+pl	Obróć (R)
+ru	Повернуть (R)
+tr	Döndür (R)
+id	Putar (R)
+ja	回転 (R)
+ko	회전 (R)
+
+Read text from the image (O)
+zh	读取图片中的文字 (O)
+es	Leer el texto de la imagen (O)
+pt	Ler o texto da imagem (O)
+fr	Lire le texte de l'image (O)
+de	Text aus dem Bild lesen (O)
+it	Leggi il testo dall'immagine (O)
+pl	Odczytaj tekst z obrazu (O)
+ru	Распознать текст на изображении (O)
+tr	Görüntüdeki metni oku (O)
+id	Baca teks dari gambar (O)
+ja	画像の文字を読み取る (O)
+ko	이미지에서 텍스트 읽기 (O)
+
+Undo (Ctrl+Z)
+zh	撤销 (Ctrl+Z)
+es	Deshacer (Ctrl+Z)
+pt	Desfazer (Ctrl+Z)
+fr	Annuler (Ctrl+Z)
+de	Rückgängig (Ctrl+Z)
+it	Annulla (Ctrl+Z)
+pl	Cofnij (Ctrl+Z)
+ru	Отменить (Ctrl+Z)
+tr	Geri al (Ctrl+Z)
+id	Urungkan (Ctrl+Z)
+ja	元に戻す (Ctrl+Z)
+ko	실행 취소 (Ctrl+Z)
+
+Redo (Ctrl+Y)
+zh	重做 (Ctrl+Y)
+es	Rehacer (Ctrl+Y)
+pt	Refazer (Ctrl+Y)
+fr	Rétablir (Ctrl+Y)
+de	Wiederholen (Ctrl+Y)
+it	Ripeti (Ctrl+Y)
+pl	Ponów (Ctrl+Y)
+ru	Повторить (Ctrl+Y)
+tr	Yinele (Ctrl+Y)
+id	Ulangi (Ctrl+Y)
+ja	やり直し (Ctrl+Y)
+ko	다시 실행 (Ctrl+Y)
+
+Drag to resize / reshape the toolbar
+zh	拖动以调整工具栏的大小和形状
+es	Arrastra para cambiar el tamaño o la forma de la barra
+pt	Arraste para mudar o tamanho ou o formato da barra
+fr	Glisser pour redimensionner / remodeler la barre d'outils
+de	Ziehen, um Größe / Form der Symbolleiste zu ändern
+it	Trascina per ridimensionare / rimodellare la barra degli strumenti
+pl	Przeciągnij, aby zmienić rozmiar / kształt paska narzędzi
+ru	Потяните, чтобы изменить размер / форму панели
+tr	Araç çubuğunu boyutlandırmak / biçimlendirmek için sürükleyin
+id	Seret untuk mengubah ukuran / bentuk bilah alat
+ja	ドラッグしてツールバーのサイズと形を変更
+ko	끌어서 도구 모음 크기와 모양 조정
+
+Show the toolbar
+zh	显示工具栏
+es	Mostrar la barra de herramientas
+pt	Mostrar a barra de ferramentas
+fr	Afficher la barre d'outils
+de	Symbolleiste anzeigen
+it	Mostra la barra degli strumenti
+pl	Pokaż pasek narzędzi
+ru	Показать панель инструментов
+tr	Araç çubuğunu göster
+id	Tampilkan bilah alat
+ja	ツールバーを表示
+ko	도구 모음 표시
+
+Brush
+zh	画笔
+es	Pincel
+pt	Pincel
+fr	Pinceau
+de	Pinsel
+it	Pennello
+pl	Pędzel
+ru	Кисть
+tr	Fırça
+id	Kuas
+ja	ブラシ
+ko	브러시
+
+Size
+zh	大小
+es	Tamaño
+pt	Tamanho
+fr	Taille
+de	Größe
+it	Dimensione
+pl	Rozmiar
+ru	Размер
+tr	Boyut
+id	Ukuran
+ja	サイズ
+ko	크기
+
+Brush size ( [ ] )
+zh	画笔大小 ( [ ] )
+es	Tamaño del pincel ( [ ] )
+pt	Tamanho do pincel ( [ ] )
+fr	Taille du pinceau ( [ ] )
+de	Pinselgröße ( [ ] )
+it	Dimensione pennello ( [ ] )
+pl	Rozmiar pędzla ( [ ] )
+ru	Размер кисти ( [ ] )
+tr	Fırça boyutu ( [ ] )
+id	Ukuran kuas ( [ ] )
+ja	ブラシのサイズ ( [ ] )
+ko	브러시 크기 ( [ ] )
+
+Font
+zh	字体
+es	Fuente
+pt	Fonte
+fr	Police
+de	Schriftart
+it	Carattere
+pl	Czcionka
+ru	Шрифт
+tr	Yazı tipi
+id	Font
+ja	フォント
+ko	글꼴
+
+Text size ( [ ] )
+zh	文字大小 ( [ ] )
+es	Tamaño del texto ( [ ] )
+pt	Tamanho do texto ( [ ] )
+fr	Taille du texte ( [ ] )
+de	Textgröße ( [ ] )
+it	Dimensione testo ( [ ] )
+pl	Rozmiar tekstu ( [ ] )
+ru	Размер текста ( [ ] )
+tr	Metin boyutu ( [ ] )
+id	Ukuran teks ( [ ] )
+ja	文字のサイズ ( [ ] )
+ko	텍스트 크기 ( [ ] )
+
+Bold
+zh	加粗
+es	Negrita
+pt	Negrito
+fr	Gras
+de	Fett
+it	Grassetto
+pl	Pogrubienie
+ru	Полужирный
+tr	Kalın
+id	Tebal
+ja	太字
+ko	굵게
+
+Italic
+zh	倾斜
+es	Cursiva
+pt	Itálico
+fr	Italique
+de	Kursiv
+it	Corsivo
+pl	Kursywa
+ru	Курсив
+tr	İtalik
+id	Miring
+ja	斜体
+ko	기울임꼴
+
+Align left
+zh	左对齐
+es	Alinear a la izquierda
+pt	Alinhar à esquerda
+fr	Aligner à gauche
+de	Linksbündig
+it	Allinea a sinistra
+pl	Wyrównaj do lewej
+ru	По левому краю
+tr	Sola hizala
+id	Rata kiri
+ja	左揃え
+ko	왼쪽 맞춤
+
+Align centre
+zh	居中对齐
+es	Centrar
+pt	Centralizar
+fr	Centrer
+de	Zentriert
+it	Allinea al centro
+pl	Wyśrodkuj
+ru	По центру
+tr	Ortala
+id	Rata tengah
+ja	中央揃え
+ko	가운데 맞춤
+
+Align right
+zh	右对齐
+es	Alinear a la derecha
+pt	Alinhar à direita
+fr	Aligner à droite
+de	Rechtsbündig
+it	Allinea a destra
+pl	Wyrównaj do prawej
+ru	По правому краю
+tr	Sağa hizala
+id	Rata kanan
+ja	右揃え
+ko	오른쪽 맞춤
+
+A contrasting edge around the letters, readable on any background
+zh	为文字加上对比色描边，在任何背景上都清晰可读
+es	Un borde de contraste alrededor de las letras, legible sobre cualquier fondo
+pt	Uma borda contrastante ao redor das letras, legível em qualquer fundo
+fr	Un bord contrasté autour des lettres, lisible sur n'importe quel fond
+de	Ein kontrastierender Rand um die Buchstaben, auf jedem Hintergrund lesbar
+it	Un bordo a contrasto intorno alle lettere, leggibile su qualsiasi sfondo
+pl	Kontrastowa krawędź wokół liter, czytelna na każdym tle
+ru	Контрастная обводка букв, читается на любом фоне
+tr	Harflerin çevresinde her arka planda okunan kontrast bir kenar
+id	Tepi kontras di sekeliling huruf, terbaca di latar apa pun
+ja	文字のまわりに対照的な色の縁を付け、どんな背景でも読みやすくします
+ko	글자 둘레에 대비되는 테두리를 넣어 어떤 배경에서도 잘 읽히게 합니다
+
+Outline
+zh	描边
+es	Contorno
+pt	Contorno
+fr	Contour
+de	Kontur
+it	Contorno
+pl	Kontur
+ru	Контур
+tr	Dış çizgi
+id	Garis tepi
+ja	縁取り
+ko	윤곽선
+
+A solid block behind the text
+zh	在文字后面添加纯色底块
+es	Un bloque sólido detrás del texto
+pt	Um bloco sólido atrás do texto
+fr	Un bloc uni derrière le texte
+de	Eine einfarbige Fläche hinter dem Text
+it	Un blocco pieno dietro il testo
+pl	Jednolity blok za tekstem
+ru	Сплошная плашка за текстом
+tr	Metnin arkasında düz bir blok
+id	Blok warna solid di belakang teks
+ja	文字の後ろを塗りつぶします
+ko	텍스트 뒤에 단색 블록을 넣습니다
+
+Background
+zh	背景
+es	Fondo
+pt	Fundo
+fr	Arrière-plan
+de	Hintergrund
+it	Sfondo
+pl	Tło
+ru	Фон
+tr	Arka plan
+id	Latar
+ja	背景
+ko	배경
+
+Background colour
+zh	背景颜色
+es	Color de fondo
+pt	Cor de fundo
+fr	Couleur d'arrière-plan
+de	Hintergrundfarbe
+it	Colore sfondo
+pl	Kolor tła
+ru	Цвет фона
+tr	Arka plan rengi
+id	Warna latar
+ja	背景色
+ko	배경색
+
+Opacity
+zh	不透明度
+es	Opacidad
+pt	Opacidade
+fr	Opacité
+de	Deckkraft
+it	Opacità
+pl	Krycie
+ru	Непрозрачность
+tr	Opaklık
+id	Opasitas
+ja	不透明度
+ko	불투명도
+
+Turn
+zh	旋转
+es	Girar
+pt	Girar
+fr	Rotation
+de	Drehung
+it	Rotazione
+pl	Obrót
+ru	Поворот
+tr	Döndürme
+id	Putar
+ja	回転
+ko	회전
+
+Turn the selected text (or drag its round handle; Shift snaps to 15°)
+zh	旋转所选文字（或拖动其圆形手柄；按住 Shift 以 15° 为单位吸附）
+es	Girar el texto seleccionado (o arrastra su control redondo; Shift ajusta a 15°)
+pt	Girar o texto selecionado (ou arraste a alça redonda; Shift encaixa a cada 15°)
+fr	Faire pivoter le texte sélectionné (ou faites glisser sa poignée ronde ; Shift aligne par pas de 15°)
+de	Ausgewählten Text drehen (oder an seinem runden Griff ziehen; Shift rastet bei 15° ein)
+it	Ruota il testo selezionato (o trascina la sua maniglia rotonda; con Shift va a scatti di 15°)
+pl	Obróć zaznaczony tekst (lub przeciągnij okrągły uchwyt; Shift przyciąga co 15°)
+ru	Повернуть выбранный текст (или потяните за круглый маркер; Shift — шаг 15°)
+tr	Seçili metni döndürün (veya yuvarlak tutamacını sürükleyin; Shift 15° adımlara yapıştırır)
+id	Putar teks yang dipilih (atau seret pegangan bulatnya; Shift mengunci tiap 15°)
+ja	選択したテキストを回転 (丸いハンドルのドラッグでも可、Shift で 15° 刻み)
+ko	선택한 텍스트 회전(또는 둥근 핸들 끌기, Shift를 누르면 15° 단위로 맞춤)
+
+Rotate image
+zh	旋转图片
+es	Girar imagen
+pt	Girar imagem
+fr	Pivoter l'image
+de	Bild drehen
+it	Ruota immagine
+pl	Obróć obraz
+ru	Повернуть изображение
+tr	Görüntüyü döndür
+id	Putar gambar
+ja	画像を回転
+ko	이미지 회전
+
+Drag around to spin
+zh	绕圈拖动以旋转
+es	Arrastra alrededor para girar
+pt	Arraste em volta para girar
+fr	Glisser autour pour faire tourner
+de	Zum Drehen im Kreis ziehen
+it	Trascina in cerchio per ruotare
+pl	Przeciągaj wokół, aby obracać
+ru	Тяните по кругу, чтобы вращать
+tr	Döndürmek için çevresinde sürükleyin
+id	Seret melingkar untuk memutar
+ja	円を描くようにドラッグして回転
+ko	둥글게 끌어서 회전
+
+Turn image and canvas left
+zh	将图片和画布向左旋转
+es	Girar imagen y lienzo a la izquierda
+pt	Girar imagem e tela de desenho para a esquerda
+fr	Pivoter l'image et le canevas vers la gauche
+de	Bild und Leinwand nach links drehen
+it	Ruota immagine e area di lavoro a sinistra
+pl	Obróć obraz i obszar roboczy w lewo
+ru	Повернуть изображение и холст влево
+tr	Görüntüyü ve tuvali sola döndür
+id	Putar gambar dan kanvas ke kiri
+ja	画像とキャンバスを左に回転
+ko	이미지와 캔버스를 왼쪽으로 회전
+
+Turn image and canvas right
+zh	将图片和画布向右旋转
+es	Girar imagen y lienzo a la derecha
+pt	Girar imagem e tela de desenho para a direita
+fr	Pivoter l'image et le canevas vers la droite
+de	Bild und Leinwand nach rechts drehen
+it	Ruota immagine e area di lavoro a destra
+pl	Obróć obraz i obszar roboczy w prawo
+ru	Повернуть изображение и холст вправо
+tr	Görüntüyü ve tuvali sağa döndür
+id	Putar gambar dan kanvas ke kanan
+ja	画像とキャンバスを右に回転
+ko	이미지와 캔버스를 오른쪽으로 회전
+
+Drag around the dial to spin freely; drag out past its edge for finer control. Shift snaps to 15°, scrolling turns 1° (Shift 0.1°). The 90° buttons turn the canvas too.
+zh	沿转盘拖动可自由旋转；拖到转盘边缘外可更精细地控制。按住 Shift 以 15° 为单位吸附，滚动滚轮每次旋转 1°（按住 Shift 为 0.1°）。90° 按钮会同时旋转画布。
+es	Arrastra alrededor del dial para girar libremente; arrastra más allá del borde para mayor precisión. Shift ajusta a 15°, la rueda gira 1° (Shift: 0.1°). Los botones de 90° también giran el lienzo.
+pt	Arraste ao redor do disco para girar livremente; arraste além da borda para um controle mais fino. Shift encaixa a cada 15°, a roda do mouse gira 1° (Shift: 0,1°). Os botões de 90° também giram a tela de desenho.
+fr	Faites glisser autour du cadran pour tourner librement ; éloignez-vous de son bord pour plus de précision. Shift aligne par pas de 15°, la molette tourne de 1° (Shift : 0,1°). Les boutons 90° font aussi pivoter le canevas.
+de	Ziehen Sie um das Rad herum, um frei zu drehen; weiter außerhalb des Rands geht es feiner. Shift rastet bei 15° ein, Scrollen dreht um 1° (Shift 0,1°). Die 90°-Schaltflächen drehen auch die Leinwand.
+it	Trascina intorno al quadrante per ruotare liberamente; allontanati dal bordo per un controllo più fine. Con Shift va a scatti di 15°, la rotellina ruota di 1° (0,1° con Shift). I pulsanti 90° ruotano anche l'area di lavoro.
+pl	Przeciągaj wokół tarczy, aby swobodnie obracać; poza jej krawędzią sterowanie jest dokładniejsze. Shift przyciąga co 15°, przewijanie obraca o 1° (z Shift o 0,1°). Przyciski 90° obracają też obszar roboczy.
+ru	Тяните по кругу, чтобы свободно вращать; за краем круга управление точнее. Shift — шаг 15°, прокрутка — 1° (с Shift 0,1°). Кнопки 90° поворачивают и холст.
+tr	Serbestçe döndürmek için kadranın çevresinde sürükleyin; daha hassas denetim için kenarının dışına çıkın. Shift 15° adımlara yapıştırır, kaydırma 1° döndürür (Shift ile 0,1°). 90° düğmeleri tuvali de döndürür.
+id	Seret mengelilingi dial untuk memutar bebas; seret melewati tepinya untuk kontrol lebih halus. Shift mengunci tiap 15°, gulir memutar 1° (Shift 0,1°). Tombol 90° juga memutar kanvas.
+ja	ダイヤルに沿ってドラッグすると自由に回転でき、外側へ離すほど細かく調整できます。Shift で 15° 刻み、スクロールで 1° ずつ (Shift で 0.1°) 回転します。90° ボタンはキャンバスも回転します。
+ko	다이얼을 따라 끌면 자유롭게 회전하고, 가장자리 바깥으로 끌면 더 세밀하게 조절됩니다. Shift를 누르면 15° 단위로 맞춰지고, 스크롤하면 1°씩(Shift 0.1°) 회전합니다. 90° 단추는 캔버스도 함께 회전합니다.
+
+Text in this image
+zh	此图片中的文字
+es	Texto de esta imagen
+pt	Texto nesta imagem
+fr	Texte de cette image
+de	Text in diesem Bild
+it	Testo in questa immagine
+pl	Tekst na tym obrazie
+ru	Текст на этом изображении
+tr	Bu görüntüdeki metin
+id	Teks dalam gambar ini
+ja	この画像の文字
+ko	이 이미지의 텍스트
+
+Reading…
+zh	正在读取…
+es	Leyendo…
+pt	Lendo…
+fr	Lecture…
+de	Wird gelesen…
+it	Lettura…
+pl	Odczytywanie…
+ru	Распознавание…
+tr	Okunuyor…
+id	Membaca…
+ja	読み取り中…
+ko	읽는 중…
+
+Copy
+zh	复制
+es	Copiar
+pt	Copiar
+fr	Copier
+de	Kopieren
+it	Copia
+pl	Kopiuj
+ru	Копировать
+tr	Kopyala
+id	Salin
+ja	コピー
+ko	복사
+
+Save .txt…
+zh	保存 .txt…
+es	Guardar .txt…
+pt	Salvar .txt…
+fr	Enregistrer en .txt…
+de	.txt speichern…
+it	Salva .txt…
+pl	Zapisz .txt…
+ru	Сохранить .txt…
+tr	.txt kaydet…
+id	Simpan .txt…
+ja	.txt を保存…
+ko	.txt 저장…
+
+Read the canvas again (after cropping, for example)
+zh	重新读取画布（例如裁剪之后）
+es	Volver a leer el lienzo (por ejemplo, después de recortar)
+pt	Ler a tela de desenho novamente (depois de cortar, por exemplo)
+fr	Relire le canevas (après un rognage, par exemple)
+de	Leinwand erneut lesen (zum Beispiel nach dem Zuschneiden)
+it	Leggi di nuovo l'area di lavoro (ad esempio dopo un ritaglio)
+pl	Odczytaj obraz jeszcze raz (np. po kadrowaniu)
+ru	Распознать холст заново (например, после обрезки)
+tr	Tuvali yeniden oku (örneğin kırptıktan sonra)
+id	Baca kanvas lagi (misalnya setelah memangkas)
+ja	キャンバスをもう一度読み取る (トリミング後など)
+ko	캔버스 다시 읽기(예: 자른 후)
+
+Read again
+zh	重新读取
+es	Leer de nuevo
+pt	Ler de novo
+fr	Relire
+de	Erneut lesen
+it	Rileggi
+pl	Odczytaj ponownie
+ru	Распознать снова
+tr	Yeniden oku
+id	Baca lagi
+ja	再読み取り
+ko	다시 읽기
+
+Read by Windows' own text recognition, entirely on this PC. Crop first to read just one part.
+zh	由 Windows 自带的文字识别读取，全程在本机完成。如只需读取一部分，请先裁剪。
+es	Leído con el reconocimiento de texto de Windows, íntegramente en este PC. Recorta antes para leer solo una parte.
+pt	Lido pelo reconhecimento de texto do Windows, inteiramente neste PC. Corte antes para ler só uma parte.
+fr	Lu par la reconnaissance de texte de Windows, entièrement sur ce PC. Rognez d'abord pour ne lire qu'une partie.
+de	Gelesen von der Windows-eigenen Texterkennung, komplett auf diesem PC. Zuerst zuschneiden, um nur einen Teil zu lesen.
+it	Letto dal riconoscimento del testo di Windows, interamente su questo PC. Ritaglia prima per leggere solo una parte.
+pl	Odczytane przez wbudowane w Windows rozpoznawanie tekstu, w całości na tym komputerze. Aby odczytać tylko fragment, najpierw go wykadruj.
+ru	Распознано средствами самой Windows, полностью на этом компьютере. Чтобы распознать только часть, сначала обрежьте изображение.
+tr	Windows'un kendi metin tanımasıyla, tamamen bu bilgisayarda okundu. Yalnızca bir bölümü okumak için önce kırpın.
+id	Dibaca dengan pengenalan teks bawaan Windows, sepenuhnya di PC ini. Pangkas dulu untuk membaca satu bagian saja.
+ja	Windows 標準の文字認識で、すべてこの PC 上で読み取ります。一部だけ読み取るには、先にトリミングしてください。
+ko	Windows 기본 텍스트 인식으로 모두 이 PC에서 읽습니다. 일부만 읽으려면 먼저 자르세요.
+
+Open the folder it's saved in
+zh	打开保存它的文件夹
+es	Abrir la carpeta donde se guardó
+pt	Abrir a pasta onde foi salvo
+fr	Ouvrir le dossier contenant le fichier
+de	Speicherordner öffnen
+it	Apri la cartella in cui si trova il file
+pl	Otwórz folder, w którym zapisano plik
+ru	Открыть папку, где сохранён файл
+tr	Kaydedildiği klasörü aç
+id	Buka folder tempat file disimpan
+ja	保存先のフォルダーを開く
+ko	저장된 폴더 열기
+
+Output folder
+zh	输出文件夹
+es	Carpeta de salida
+pt	Pasta de saída
+fr	Dossier de sortie
+de	Ausgabeordner
+it	Cartella di output
+pl	Folder zapisu
+ru	Папка для сохранения
+tr	Çıktı klasörü
+id	Folder output
+ja	出力フォルダー
+ko	출력 폴더
+
+Copy image (Ctrl+C)
+zh	复制图片 (Ctrl+C)
+es	Copiar imagen (Ctrl+C)
+pt	Copiar imagem (Ctrl+C)
+fr	Copier l'image (Ctrl+C)
+de	Bild kopieren (Ctrl+C)
+it	Copia immagine (Ctrl+C)
+pl	Kopiuj obraz (Ctrl+C)
+ru	Копировать изображение (Ctrl+C)
+tr	Görüntüyü kopyala (Ctrl+C)
+id	Salin gambar (Ctrl+C)
+ja	画像をコピー (Ctrl+C)
+ko	이미지 복사 (Ctrl+C)
+
+Choose where to save it (Ctrl+S)
+zh	选择保存位置 (Ctrl+S)
+es	Elegir dónde guardarla (Ctrl+S)
+pt	Escolher onde salvar (Ctrl+S)
+fr	Choisir où l'enregistrer (Ctrl+S)
+de	Speicherort wählen (Ctrl+S)
+it	Scegli dove salvarla (Ctrl+S)
+pl	Wybierz miejsce zapisu (Ctrl+S)
+ru	Выбрать, куда сохранить (Ctrl+S)
+tr	Nereye kaydedileceğini seç (Ctrl+S)
+id	Pilih tempat menyimpannya (Ctrl+S)
+ja	保存先を選ぶ (Ctrl+S)
+ko	저장할 위치 선택 (Ctrl+S)
+
+Save as…
+zh	另存为…
+es	Guardar como…
+pt	Salvar como…
+fr	Enregistrer sous…
+de	Speichern unter…
+it	Salva con nome…
+pl	Zapisz jako…
+ru	Сохранить как…
+tr	Farklı kaydet…
+id	Simpan sebagai…
+ja	名前を付けて保存…
+ko	다른 이름으로 저장…
+
+Done
+zh	完成
+es	Listo
+pt	Concluir
+fr	Terminé
+de	Fertig
+it	Fatto
+pl	Gotowe
+ru	Готово
+tr	Bitti
+id	Selesai
+ja	完了
+ko	완료
+
+Back to the original size and shape
+zh	恢复原始大小和形状
+es	Volver al tamaño y la forma originales
+pt	Voltar ao tamanho e formato originais
+fr	Revenir à la taille et à la forme d'origine
+de	Zurück zur ursprünglichen Größe und Form
+it	Torna alla dimensione e forma originali
+pl	Przywróć oryginalny rozmiar i kształt
+ru	Вернуть исходный размер и форму
+tr	Özgün boyuta ve şekle dön
+id	Kembali ke ukuran dan bentuk asli
+ja	元のサイズと形に戻す
+ko	원래 크기와 모양으로 되돌리기
+
+Reset
+zh	重置
+es	Restablecer
+pt	Redefinir
+fr	Réinitialiser
+de	Zurücksetzen
+it	Reimposta
+pl	Resetuj
+ru	Сбросить
+tr	Sıfırla
+id	Reset
+ja	リセット
+ko	초기화
+
+scroll to zoom · right-drag to move around · double-click to fit
+zh	滚轮缩放 · 右键拖动平移 · 双击适应窗口
+es	rueda para zoom · arrastra con el botón derecho para moverte · doble clic para ajustar
+pt	role para zoom · arraste com o botão direito para mover · clique duplo para ajustar
+fr	molette pour zoomer · glisser avec le bouton droit pour se déplacer · double-clic pour ajuster
+de	Scrollen zum Zoomen · mit rechter Maustaste ziehen zum Bewegen · Doppelklick zum Einpassen
+it	rotellina per lo zoom · trascina con il tasto destro per spostarti · doppio clic per adattare
+pl	przewijanie: powiększenie · prawy przycisk i przeciąganie: przesuwanie · dwuklik: dopasowanie
+ru	прокрутка — масштаб · перетаскивание правой кнопкой — перемещение · двойной щелчок — вписать
+tr	yakınlaştırmak için kaydırın · gezinmek için sağ tuşla sürükleyin · sığdırmak için çift tıklayın
+id	gulir untuk zoom · seret dengan klik kanan untuk menggeser · klik ganda untuk menyesuaikan
+ja	スクロールでズーム · 右ドラッグで移動 · ダブルクリックで全体表示
+ko	스크롤하여 확대/축소 · 오른쪽 단추로 끌어 이동 · 두 번 클릭하여 화면에 맞춤
+
+Couldn't load the image.
+zh	无法加载图片。
+es	No se pudo cargar la imagen.
+pt	Não foi possível carregar a imagem.
+fr	Impossible de charger l'image.
+de	Das Bild konnte nicht geladen werden.
+it	Impossibile caricare l'immagine.
+pl	Nie udało się wczytać obrazu.
+ru	Не удалось загрузить изображение.
+tr	Görüntü yüklenemedi.
+id	Tidak dapat memuat gambar.
+ja	画像を読み込めませんでした。
+ko	이미지를 불러올 수 없습니다.
+
+Text
+zh	文字
+es	Texto
+pt	Texto
+fr	Texte
+de	Text
+it	Testo
+pl	Tekst
+ru	Текст
+tr	Metin
+id	Teks
+ja	テキスト
+ko	텍스트
+
+New text
+zh	新文字
+es	Texto nuevo
+pt	Novo texto
+fr	Nouveau texte
+de	Neuer Text
+it	Nuovo testo
+pl	Nowy tekst
+ru	Новый текст
+tr	Yeni metin
+id	Teks baru
+ja	新しいテキスト
+ko	새 텍스트
+
+Lines: {0}
+zh	行数：{0}
+es	Líneas: {0}
+pt	Linhas: {0}
+fr	Lignes : {0}
+de	Zeilen: {0}
+it	Righe: {0}
+pl	Wiersze: {0}
+ru	Строк: {0}
+tr	Satır: {0}
+id	Baris: {0}
+ja	行数: {0}
+ko	줄 수: {0}
+
+Couldn't read text: {0}. Is Grim's Ghost still running?
+zh	无法读取文字：{0}。Grim's Ghost 还在运行吗？
+es	No se pudo leer el texto: {0}. ¿Sigue Grim's Ghost en ejecución?
+pt	Não foi possível ler o texto: {0}. O Grim's Ghost ainda está aberto?
+fr	Impossible de lire le texte : {0}. Grim's Ghost est-il toujours en cours d'exécution ?
+de	Text konnte nicht gelesen werden: {0}. Läuft Grim's Ghost noch?
+it	Impossibile leggere il testo: {0}. Grim's Ghost è ancora in esecuzione?
+pl	Nie udało się odczytać tekstu: {0}. Czy Grim's Ghost nadal działa?
+ru	Не удалось распознать текст: {0}. Grim's Ghost ещё запущен?
+tr	Metin okunamadı: {0}. Grim's Ghost hâlâ çalışıyor mu?
+id	Tidak dapat membaca teks: {0}. Apakah Grim's Ghost masih berjalan?
+ja	文字を読み取れませんでした: {0}。Grim's Ghost は実行中ですか?
+ko	텍스트를 읽을 수 없습니다: {0}. Grim's Ghost가 실행 중인가요?
+
+Text copied
+zh	文字已复制
+es	Texto copiado
+pt	Texto copiado
+fr	Texte copié
+de	Text kopiert
+it	Testo copiato
+pl	Skopiowano tekst
+ru	Текст скопирован
+tr	Metin kopyalandı
+id	Teks disalin
+ja	テキストをコピーしました
+ko	텍스트 복사됨
+
+Copy failed: {0}
+zh	复制失败：{0}
+es	No se pudo copiar: {0}
+pt	Falha ao copiar: {0}
+fr	Échec de la copie : {0}
+de	Kopieren fehlgeschlagen: {0}
+it	Copia non riuscita: {0}
+pl	Nie udało się skopiować: {0}
+ru	Не удалось скопировать: {0}
+tr	Kopyalanamadı: {0}
+id	Gagal menyalin: {0}
+ja	コピーできませんでした: {0}
+ko	복사 실패: {0}
+
+There's no text to save yet.
+zh	还没有可保存的文字。
+es	Aún no hay texto que guardar.
+pt	Ainda não há texto para salvar.
+fr	Il n'y a pas encore de texte à enregistrer.
+de	Es gibt noch keinen Text zum Speichern.
+it	Non c'è ancora testo da salvare.
+pl	Nie ma jeszcze tekstu do zapisania.
+ru	Пока нет текста для сохранения.
+tr	Henüz kaydedilecek metin yok.
+id	Belum ada teks untuk disimpan.
+ja	保存するテキストがまだありません。
+ko	아직 저장할 텍스트가 없습니다.
+
+Saved as {0}
+zh	已保存为 {0}
+es	Guardado como {0}
+pt	Salvo como {0}
+fr	Enregistré sous {0}
+de	Gespeichert als {0}
+it	Salvato come {0}
+pl	Zapisano jako {0}
+ru	Сохранено как {0}
+tr	Şu adla kaydedildi: {0}
+id	Disimpan sebagai {0}
+ja	{0} として保存しました
+ko	저장됨: {0}
+
+Couldn't save: {0}
+zh	无法保存：{0}
+es	No se pudo guardar: {0}
+pt	Não foi possível salvar: {0}
+fr	Impossible d'enregistrer : {0}
+de	Speichern fehlgeschlagen: {0}
+it	Impossibile salvare: {0}
+pl	Nie udało się zapisać: {0}
+ru	Не удалось сохранить: {0}
+tr	Kaydedilemedi: {0}
+id	Tidak dapat menyimpan: {0}
+ja	保存できませんでした: {0}
+ko	저장할 수 없습니다: {0}
+
+Opening save window…
+zh	正在打开保存窗口…
+es	Abriendo la ventana de guardado…
+pt	Abrindo a janela de salvamento…
+fr	Ouverture de la fenêtre d'enregistrement…
+de	Speicherfenster wird geöffnet…
+it	Apertura della finestra di salvataggio…
+pl	Otwieranie okna zapisu…
+ru	Открываем окно сохранения…
+tr	Kaydetme penceresi açılıyor…
+id	Membuka jendela simpan…
+ja	保存ウィンドウを開いています…
+ko	저장 창 여는 중…
+
+The save window is open. If you can't see it, check your taskbar.
+zh	保存窗口已打开。如果看不到，请查看任务栏。
+es	La ventana de guardado está abierta. Si no la ves, mira en la barra de tareas.
+pt	A janela de salvamento está aberta. Se não a encontrar, veja na barra de tarefas.
+fr	La fenêtre d'enregistrement est ouverte. Si vous ne la voyez pas, regardez dans la barre des tâches.
+de	Das Speicherfenster ist offen. Falls Sie es nicht sehen, schauen Sie in der Taskleiste nach.
+it	La finestra di salvataggio è aperta. Se non la vedi, controlla la barra delle applicazioni.
+pl	Okno zapisu jest otwarte. Jeśli go nie widzisz, sprawdź pasek zadań.
+ru	Окно сохранения открыто. Если его не видно, проверьте панель задач.
+tr	Kaydetme penceresi açık. Göremiyorsanız görev çubuğuna bakın.
+id	Jendela simpan sudah terbuka. Jika tidak terlihat, periksa bilah tugas.
+ja	保存ウィンドウが開いています。見当たらない場合はタスクバーを確認してください。
+ko	저장 창이 열려 있습니다. 보이지 않으면 작업 표시줄을 확인하세요.
+
+Couldn't save: {0}. Is Grim's Ghost still running?
+zh	无法保存：{0}。Grim's Ghost 还在运行吗？
+es	No se pudo guardar: {0}. ¿Sigue Grim's Ghost en ejecución?
+pt	Não foi possível salvar: {0}. O Grim's Ghost ainda está aberto?
+fr	Impossible d'enregistrer : {0}. Grim's Ghost est-il toujours en cours d'exécution ?
+de	Speichern fehlgeschlagen: {0}. Läuft Grim's Ghost noch?
+it	Impossibile salvare: {0}. Grim's Ghost è ancora in esecuzione?
+pl	Nie udało się zapisać: {0}. Czy Grim's Ghost nadal działa?
+ru	Не удалось сохранить: {0}. Grim's Ghost ещё запущен?
+tr	Kaydedilemedi: {0}. Grim's Ghost hâlâ çalışıyor mu?
+id	Tidak dapat menyimpan: {0}. Apakah Grim's Ghost masih berjalan?
+ja	保存できませんでした: {0}。Grim's Ghost は実行中ですか?
+ko	저장할 수 없습니다: {0}. Grim's Ghost가 실행 중인가요?
+
+Copied to clipboard
+zh	已复制到剪贴板
+es	Copiado al portapapeles
+pt	Copiado para a área de transferência
+fr	Copié dans le Presse-papiers
+de	In die Zwischenablage kopiert
+it	Copiato negli Appunti
+pl	Skopiowano do schowka
+ru	Скопировано в буфер обмена
+tr	Panoya kopyalandı
+id	Disalin ke clipboard
+ja	クリップボードにコピーしました
+ko	클립보드에 복사됨
+
+Couldn't open the folder. Is Grim's Ghost still running?
+zh	无法打开文件夹。Grim's Ghost 还在运行吗？
+es	No se pudo abrir la carpeta. ¿Sigue Grim's Ghost en ejecución?
+pt	Não foi possível abrir a pasta. O Grim's Ghost ainda está aberto?
+fr	Impossible d'ouvrir le dossier. Grim's Ghost est-il toujours en cours d'exécution ?
+de	Der Ordner konnte nicht geöffnet werden. Läuft Grim's Ghost noch?
+it	Impossibile aprire la cartella. Grim's Ghost è ancora in esecuzione?
+pl	Nie udało się otworzyć folderu. Czy Grim's Ghost nadal działa?
+ru	Не удалось открыть папку. Grim's Ghost ещё запущен?
+tr	Klasör açılamadı. Grim's Ghost hâlâ çalışıyor mu?
+id	Tidak dapat membuka folder. Apakah Grim's Ghost masih berjalan?
+ja	フォルダーを開けませんでした。Grim's Ghost は実行中ですか?
+ko	폴더를 열 수 없습니다. Grim's Ghost가 실행 중인가요?
+
+Show in folder
+zh	在文件夹中显示
+es	Mostrar en la carpeta
+pt	Mostrar na pasta
+fr	Afficher dans le dossier
+de	Im Ordner anzeigen
+it	Mostra nella cartella
+pl	Pokaż w folderze
+ru	Показать в папке
+tr	Klasörde göster
+id	Tampilkan di folder
+ja	フォルダーに表示
+ko	폴더에 표시
+
+Save a copy somewhere else (Ctrl+S)
+zh	将副本保存到其他位置 (Ctrl+S)
+es	Guardar una copia en otro lugar (Ctrl+S)
+pt	Salvar uma cópia em outro lugar (Ctrl+S)
+fr	Enregistrer une copie ailleurs (Ctrl+S)
+de	Kopie woanders speichern (Ctrl+S)
+it	Salva una copia altrove (Ctrl+S)
+pl	Zapisz kopię w innym miejscu (Ctrl+S)
+ru	Сохранить копию в другое место (Ctrl+S)
+tr	Başka bir yere kopyasını kaydet (Ctrl+S)
+id	Simpan salinan di tempat lain (Ctrl+S)
+ja	別の場所にコピーを保存 (Ctrl+S)
+ko	다른 위치에 복사본 저장 (Ctrl+S)

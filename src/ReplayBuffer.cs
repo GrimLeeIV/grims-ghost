@@ -91,7 +91,7 @@ namespace GrimsGhost
                 if (!Launch())
                 {
                     failures++;
-                    Problem = "Instant replay couldn't start: " + Tail();
+                    Problem = L.F("Instant replay couldn't start: {0}", Tail());
                     Thread.Sleep(Math.Min(30000, 3000 * failures));
                     continue;
                 }
@@ -125,7 +125,7 @@ namespace GrimsGhost
                     // Died soon after starting: don't keep trusting the encoder that just failed.
                     // Start the next round from the best one again (NVIDIA first on an NVIDIA PC, etc.).
                     goodVendor = null;
-                    Problem = "Instant replay keeps stopping: " + Tail();
+                    Problem = L.F("Instant replay keeps stopping: {0}", Tail());
                     Thread.Sleep(Math.Min(30000, 3000 * ++failures));
                     continue;
                 }
@@ -175,8 +175,8 @@ namespace GrimsGhost
             foreach (bool dda in haveDda ? new[] { true, false } : new[] { false })
                 foreach (var (codec, vendor) in Encoders.Attempts(o.Quality.Codec, goodVendor))
                 {
-                    string args = "-hide_banner -y " + Encoders.Input(dda, output.Index, output.Bounds, r, fps)
-                                + Encoders.Video(o.Quality, codec, vendor, dda, fps) + segOut;
+                    string args = "-hide_banner -y " + Encoders.Input(dda, output.Adapter, output.Index, output.Bounds, r, fps, vendor)
+                                + Encoders.Video(o.Quality, codec, vendor, dda, output.Adapter, fps) + segOut;
                     if (TryLaunch(args))
                     {
                         goodVendor = vendor;
@@ -228,9 +228,9 @@ namespace GrimsGhost
         string Tail() { lock (log) return string.Join(" ", log.Skip(Math.Max(0, log.Count - 3))); }
 
         static string Ago(TimeSpan t) =>
-            t.TotalMinutes < 1 ? (int)t.TotalSeconds + " seconds" :
-            t.TotalHours < 1 ? (int)t.TotalMinutes + " minute" + ((int)t.TotalMinutes == 1 ? "" : "s") :
-            (int)t.TotalHours + " hour" + ((int)t.TotalHours == 1 ? "" : "s");
+            t.TotalMinutes < 1 ? L.F("{0} s", (int)t.TotalSeconds) :
+            t.TotalHours < 1 ? L.F("{0} min", (int)t.TotalMinutes) :
+            L.F("{0} h", (int)t.TotalHours);
 
         /// <summary>Writes the last N seconds to <paramref name="outPath"/>. Returns a note if something was missing.</summary>
         public string Save(string outPath)
@@ -239,13 +239,12 @@ namespace GrimsGhost
             {
                 var all = new DirectoryInfo(dir).GetFiles("seg*.mkv")
                     .Where(f => f.LastWriteTimeUtc >= sessionStartUtc && f.Length > 1024).ToList();
-                if (all.Count == 0) throw new InvalidOperationException("Instant replay hasn't captured anything yet.");
+                if (all.Count == 0) throw new InvalidOperationException(L.T("Instant replay hasn't captured anything yet."));
                 // Never save old footage as if it were new: if recording has stopped (and is restarting), say so.
                 var newest = all.Max(f => f.LastWriteTimeUtc);
                 if (DateTime.UtcNow - newest > Fresh)
-                    throw new InvalidOperationException("Instant replay hasn't been recording for the last "
-                        + Ago(DateTime.UtcNow - newest) + ", so there's nothing new to save. "
-                        + (Problem ?? "It's restarting by itself; try again in a few seconds."));
+                    throw new InvalidOperationException(L.F("Instant replay hasn't been recording for the last {0}, so there's nothing new to save.", Ago(DateTime.UtcNow - newest))
+                        + " " + (Problem ?? L.T("It's restarting by itself; try again in a few seconds.")));
                 // Only the last N seconds of footage, so a restart can't stitch in video from before a gap.
                 var from = newest - TimeSpan.FromSeconds(o.Seconds + SegSeconds * 3);
                 var segs = all.Where(f => f.LastWriteTimeUtc >= from).OrderBy(f => f.LastWriteTimeUtc).ToList();
@@ -277,7 +276,7 @@ namespace GrimsGhost
                         var (cap, ring) = sources[i];
                         string wav = Path.Combine(work, $"audio{i}.wav");
                         if (cap.Error == null && ring.SaveLast(dur + 0.5, 150, wav)) audio.Add((wav, cap.Source.Volume, cap.Source));
-                        else notes.Add($"{cap.Source.Describe()} wasn't captured" + (cap.Error != null ? ": " + cap.Error.Message : "."));
+                        else notes.Add(L.F("Couldn't record this sound: {0}.", cap.Source.Describe()) + (cap.Error != null ? " " + cap.Error.Message : ""));
                     }
                     string note = notes.Count > 0 ? string.Join(" ", notes) : null;
 
@@ -293,7 +292,7 @@ namespace GrimsGhost
                     }
                     sb.Append($"-movflags +faststart \"{outPath}\"");
                     Run(sb.ToString(), work);
-                    if (!File.Exists(outPath)) throw new IOException("Saving the replay failed.");
+                    if (!File.Exists(outPath)) throw new IOException(L.T("Saving the replay failed."));
                     VideoCover.Embed(o.Ffmpeg, outPath, work);
                     if (o.SplitAudio && audio.Count > 0)
                         Recorder.SaveTracks(o.Ffmpeg, outPath, audio.Select(a => (a.Wav, a.Src)).ToList(), dur, work);
@@ -318,10 +317,10 @@ namespace GrimsGhost
             {
                 try { p.Kill(); } catch { }
                 Log.Write("replay save step timed out: " + args);
-                throw new IOException("Saving the replay took too long and was cancelled.");
+                throw new IOException(L.T("Saving the replay took too long and was cancelled."));
             }
             string err = errTask.Result;
-            if (p.ExitCode != 0) { Log.Write("replay save step failed: " + args + "\n" + err); throw new IOException("Saving the replay failed (ffmpeg " + p.ExitCode + ")."); }
+            if (p.ExitCode != 0) { Log.Write("replay save step failed: " + args + "\n" + err); throw new IOException(L.T("Saving the replay failed.") + " (ffmpeg " + p.ExitCode + ")"); }
             return err;
         }
 

@@ -16,6 +16,10 @@ namespace GrimsGhost
         {
             try { Native.SetProcessDpiAwarenessContext(new IntPtr(-4)); } catch { } // manifest already does this; harmless fallback
 
+            // ffmpeg arguments and settings must read the same in every region (decimal commas, unusual minus signs…).
+            System.Globalization.CultureInfo.DefaultThreadCurrentCulture =
+                System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.ThreadException += (s, e) => Log.Write("ui error: " + e.Exception);
@@ -41,6 +45,7 @@ namespace GrimsGhost
 
         static int DevCommand(string[] args)
         {
+            L.Use(Environment.GetEnvironmentVariable("GHOST_LANG") ?? "");   // e.g. GHOST_LANG=ja
             try
             {
                 switch (args[0])
@@ -64,7 +69,7 @@ namespace GrimsGhost
                             b.Save(p, ImageFormat.Png);
                             Log.Write("test-shot ok: " + p + " " + b.Width + "x" + b.Height);
                         }
-                        foreach (var o in Dxgi.Outputs()) Log.Write($"dxgi output {o.Index}: {o.Bounds}");
+                        foreach (var o in Dxgi.Outputs()) Log.Write($"dxgi adapter {o.Adapter} output {o.Index}: {o.Bounds}");
                         Log.Write("windows for snapping: " + WindowList.Collect().Count);
                         return 0;
                     }

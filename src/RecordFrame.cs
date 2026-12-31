@@ -17,6 +17,7 @@ namespace GrimsGhost
         readonly Rectangle labelBox;   // client coords
         readonly string stopKey;
         readonly int border;
+        readonly bool labelInside;     // no room beside the area, so the label sits on it
         readonly Font labelFont, bigFont;
         readonly Timer tick = new Timer { Interval = 500 };
         int countdown, ticks;
@@ -30,6 +31,9 @@ namespace GrimsGhost
             using (var g = Graphics.FromHwnd(IntPtr.Zero)) scale = g.DpiX / 96f;
             border = Math.Max(2, (int)Math.Round(2 * scale));
             int gap = 1, lh = (int)(24 * scale), lw = (int)(300 * scale);
+            labelFont = new Font("Segoe UI", 9f, FontStyle.Bold);
+            foreach (var t in new[] { RecText(TimeSpan.Zero), CountText(10) })   // wide enough in every language
+                lw = Math.Max(lw, TextRenderer.MeasureText(t, labelFont).Width + (int)(16 * scale));
             var mon = Screen.FromRectangle(region).Bounds;
 
             var outer = Rectangle.Inflate(region, border + gap, border + gap);
@@ -39,7 +43,10 @@ namespace GrimsGhost
             else if (region.Bottom + border + gap + lh + 2 <= mon.Bottom)
                 labelAbs = new Rectangle(outer.X, outer.Bottom + 2, lw, lh);
             else
+            {
                 labelAbs = new Rectangle(region.X + 6, region.Y + 6, lw, lh);
+                labelInside = true;
+            }
             if (labelAbs.Right > mon.Right) labelAbs.X = Math.Max(mon.X, mon.Right - lw);
             if (labelAbs.X < mon.X) labelAbs.X = mon.X;
 
@@ -57,7 +64,6 @@ namespace GrimsGhost
             DoubleBuffered = true;
             Bounds = bounds;
 
-            labelFont = new Font("Segoe UI", 9f, FontStyle.Bold);
             bigFont = new Font("Segoe UI", 40f, FontStyle.Bold);
             tick.Tick += (s, e) =>
             {
@@ -82,7 +88,7 @@ namespace GrimsGhost
         {
             base.OnHandleCreated(e);
             if (!SelectionOverlay.VisibleToCaptureForTesting)
-                Native.SetWindowDisplayAffinity(Handle, Native.WDA_EXCLUDEFROMCAPTURE);
+                Native.HideFromCapture(Handle);
         }
 
         protected override void OnShown(EventArgs e)
@@ -99,6 +105,9 @@ namespace GrimsGhost
         public void SetStarting() { countdown = 0; recording = false; Invalidate(); }
         public void SetRecording() { countdown = 0; recording = true; started = DateTime.Now; Invalidate(); }
         public void SetStopping() { stopping = true; Invalidate(); }
+
+        string RecText(TimeSpan t) => $"●  REC  {(int)t.TotalMinutes:00}:{t.Seconds:00}    " + L.F("{0} to stop", stopKey);
+        string CountText(int n) => L.F("Recording in {0}…    {1} cancels", n, stopKey);
 
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -117,14 +126,14 @@ namespace GrimsGhost
             }
 
             string text;
-            if (stopping) text = "Saving…";
+            if (stopping) text = L.T("Saving…");
             else if (recording)
-            {
-                var t = DateTime.Now - started;
-                text = $"●  REC  {(int)t.TotalMinutes:00}:{t.Seconds:00}    {stopKey} to stop";
-            }
-            else if (countdown > 0) text = $"Recording in {countdown}…    {stopKey} cancels";
-            else text = "Starting…";
+                text = RecText(DateTime.Now - started);
+            else if (countdown > 0) text = CountText(countdown);
+            else text = L.T("Starting…");
+
+            // Where Windows can't hide this window from the video, don't write on top of what's being recorded.
+            if (labelInside && !Native.CanHideFromCapture && countdown == 0) return;
 
             using (var b = new SolidBrush(Color.FromArgb(18, 20, 26))) g.FillRectangle(b, labelBox);
             TextRenderer.DrawText(g, text, labelFont, labelBox, Color.White,

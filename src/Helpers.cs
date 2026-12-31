@@ -64,7 +64,7 @@ namespace GrimsGhost
         }
     }
 
-    /// <summary>Maps desktop rectangles to DXGI output indices of the default adapter (what ffmpeg's ddagrab uses).</summary>
+    /// <summary>Maps desktop rectangles to DXGI adapter + output numbers (what ffmpeg's ddagrab uses).</summary>
     static class Dxgi
     {
         [DllImport("dxgi.dll")] static extern int CreateDXGIFactory1(ref Guid riid, out IntPtr factory);
@@ -87,30 +87,33 @@ namespace GrimsGhost
             return Marshal.GetDelegateForFunctionPointer<T>(Marshal.ReadIntPtr(vtbl, slot * IntPtr.Size));
         }
 
-        public static List<(int Index, Rectangle Bounds)> Outputs()
+        public static List<(int Adapter, int Index, Rectangle Bounds)> Outputs()
         {
-            var list = new List<(int, Rectangle)>();
+            var list = new List<(int, int, Rectangle)>();
             try
             {
                 var iid = new Guid("770aae78-f26f-4dba-a829-253c83d1b387"); // IDXGIFactory1
                 if (CreateDXGIFactory1(ref iid, out IntPtr factory) < 0) return list;
                 try
                 {
-                    if (Slot<EnumFn>(factory, 12)(factory, 0, out IntPtr adapter) < 0) return list; // EnumAdapters1(0)
-                    try
+                    for (uint a = 0; a < 16; a++)
                     {
-                        for (uint i = 0; ; i++)
+                        if (Slot<EnumFn>(factory, 12)(factory, a, out IntPtr adapter) < 0) break; // EnumAdapters1
+                        try
                         {
-                            if (Slot<EnumFn>(adapter, 7)(adapter, i, out IntPtr output) < 0) break; // EnumOutputs
-                            try
+                            for (uint i = 0; ; i++)
                             {
-                                if (Slot<OutputDescFn>(output, 7)(output, out var d) >= 0 && d.AttachedToDesktop != 0)
-                                    list.Add(((int)i, d.DesktopCoordinates.ToRectangle()));
+                                if (Slot<EnumFn>(adapter, 7)(adapter, i, out IntPtr output) < 0) break; // EnumOutputs
+                                try
+                                {
+                                    if (Slot<OutputDescFn>(output, 7)(output, out var d) >= 0 && d.AttachedToDesktop != 0)
+                                        list.Add(((int)a, (int)i, d.DesktopCoordinates.ToRectangle()));
+                                }
+                                finally { Marshal.Release(output); }
                             }
-                            finally { Marshal.Release(output); }
                         }
+                        finally { Marshal.Release(adapter); }
                     }
-                    finally { Marshal.Release(adapter); }
                 }
                 finally { Marshal.Release(factory); }
             }
@@ -196,13 +199,18 @@ namespace GrimsGhost
             if ((k & Keys.Alt) == Keys.Alt) parts.Add("Alt");
             var code = k & Keys.KeyCode;
             if (code != Keys.None && !IsModifierKey(code)) parts.Add(Name(code));
-            return parts.Count == 0 ? "(none)" : string.Join(sep, parts);
+            return parts.Count == 0 ? L.T("(none)") : string.Join(sep, parts);
         }
 
         static string Name(Keys c)
         {
             if (c >= Keys.D0 && c <= Keys.D9) return ((int)(c - Keys.D0)).ToString();
             if (c >= Keys.NumPad0 && c <= Keys.NumPad9) return "Num " + (int)(c - Keys.NumPad0);
+            if (c >= Keys.Oem1 && c <= Keys.Oem102)   // punctuation and accented letters sit on different keys per keyboard layout
+            {
+                uint ch = Native.MapVirtualKey((uint)c, 2 /*MAPVK_VK_TO_CHAR*/) & 0xFFFF;
+                if (ch > 32) return char.ToUpperInvariant((char)ch).ToString();
+            }
             switch (c)
             {
                 case Keys.Snapshot: return "PrintScreen";

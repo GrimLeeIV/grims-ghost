@@ -47,7 +47,7 @@ namespace GrimsGhost
             base.OnHandleCreated(e);
             if (clickThrough) Native.SetLayeredWindowAttributes(Handle, 0, 255, 2 /*LWA_ALPHA*/);
             if (!SelectionOverlay.VisibleToCaptureForTesting)
-                Native.SetWindowDisplayAffinity(Handle, Native.WDA_EXCLUDEFROMCAPTURE);
+                Native.HideFromCapture(Handle);
         }
 
         protected override void WndProc(ref Message m)
@@ -247,8 +247,11 @@ namespace GrimsGhost
         }
 
         void SetHint() =>
-            hintText = "F display  ·  A all" + (prev.IsEmpty ? "" : "  ·  Enter last area") + "  ·  Alt no snap"
-                     + (canFreeze ? (frozen != null ? "  ·  Z live" : "  ·  Z freeze") : "") + "  ·  Esc cancel";
+            hintText = string.Join("  ·  ", new[]
+            {
+                "F " + L.T("display"), "A " + L.T("all"), prev.IsEmpty ? null : "Enter " + L.T("last area"), "Alt " + L.T("no snap"),
+                canFreeze ? "Z " + L.T(frozen != null ? "live" : "freeze") : null, "Esc " + L.T("cancel"),
+            }.Where(x => x != null));
 
         /// <summary>Puts the still under the dim layer (just below it, above everything else).</summary>
         void ShowBackdrop()
@@ -267,7 +270,12 @@ namespace GrimsGhost
             if (!canFreeze) return;
             if (frozen == null)
             {
-                frozen = ScreenGrab.Grab(vs);   // the selector's own windows are hidden from capture, so this is the clean screen
+                // The selector's own windows are hidden from capture, so this is the clean screen. Where Windows
+                // can't do that (before 10 2004), take them off the screen for a moment instead.
+                if (!Native.CanHideFromCapture) HideAll();
+                frozen = ScreenGrab.Grab(vs);
+                if (!Native.CanHideFromCapture)
+                    Native.SetWindowPos(Handle, Native.HWND_TOPMOST, vs.X, vs.Y, W, H, Native.SWP_NOACTIVATE | Native.SWP_SHOWWINDOW);
                 ShowBackdrop();
             }
             else

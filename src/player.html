@@ -36,27 +36,35 @@ video{max-width:100%;max-height:100%;border-radius:8px;background:#000;box-shado
 <div id="toast"></div>
 <script>
 "use strict";
+const TR = {{I18N}};   // {lang, t: {English: translation}} or null
+const T = (s, ...a) => ((TR && TR.t[s]) || s).replace(/\{(\d)\}/g, (_, i) => a[i]);
+if (TR) {
+  document.documentElement.lang = TR.lang;   // also picks the right Chinese / Japanese / Korean letter shapes
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) { const k = n.nodeValue.trim(); if (TR.t[k] && !n.parentNode.closest("#name,#tracks,script")) n.nodeValue = n.nodeValue.replace(k, () => TR.t[k]); }
+  for (const e of document.querySelectorAll("[title],[placeholder]")) for (const a of ["title", "placeholder"]) if (e[a]) e[a] = T(e[a]);
+}
 const TOKEN = "{{TOKEN}}", $ = id => document.getElementById(id);
 let toastTimer, saving = false;
 function toast(msg, withReveal) {
   const t = $("toast"); t.textContent = msg;
-  if (withReveal) { const a = document.createElement("a"); a.textContent = "Show in folder"; a.onclick = reveal; t.appendChild(a); }
+  if (withReveal) { const a = document.createElement("a"); a.textContent = T("Show in folder"); a.onclick = reveal; t.appendChild(a); }
   t.style.display = "block"; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = "none", 5000);
 }
-const reveal = () => fetch("/reveal/" + TOKEN, { method: "POST" }).catch(() => toast("Couldn't open the folder. Is Grim's Ghost still running?"));
+const reveal = () => fetch("/reveal/" + TOKEN, { method: "POST" }).catch(() => toast(T("Couldn't open the folder. Is Grim's Ghost still running?")));
 async function saveAs() {
   if (saving) return;
-  saving = true; $("save").disabled = true; $("save").textContent = "Opening save window…";
-  const slow = setTimeout(() => { if (saving) toast("The save window is open. If you can't see it, check your taskbar."); }, 2500);
+  saving = true; $("save").disabled = true; $("save").textContent = T("Opening save window…");
+  const slow = setTimeout(() => { if (saving) toast(T("The save window is open. If you can't see it, check your taskbar.")); }, 2500);
   try {
     const j = await (await fetch("/savecopy/" + TOKEN, { method: "POST" })).json();
-    if (!j.cancelled) toast("Saved as " + j.name, true);
-  } catch (e) { toast("Couldn't save: " + e.message + ". Is Grim's Ghost still running?"); }
-  finally { clearTimeout(slow); saving = false; $("save").disabled = false; $("save").textContent = "Save as…"; }
+    if (!j.cancelled) toast(T("Saved as {0}", j.name), true);
+  } catch (e) { toast(T("Couldn't save: {0}. Is Grim's Ghost still running?", e.message)); }
+  finally { clearTimeout(slow); saving = false; $("save").disabled = false; $("save").textContent = T("Save as…"); }
 }
 $("out").onclick = reveal;
 $("save").onclick = saveAs;
-document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); saveAs(); } });
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "s" || e.code === "KeyS" && e.key > "~")) { e.preventDefault(); saveAs(); } });
 </script>
 </body>
 </html>

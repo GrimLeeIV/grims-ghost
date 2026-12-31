@@ -104,6 +104,7 @@ namespace GrimsGhost
         public string VideoFolder = Path.Combine(DefaultRoot, "Videos");
 
         public bool StartWithWindows = false;
+        public string Language = "";         // "" = same as Windows, else a code from L.Languages
         public string FfmpegPath = "";
         public Rectangle LastRegion = Rectangle.Empty;
 
@@ -227,6 +228,7 @@ namespace GrimsGhost
                 if (d.TryGetValue("VideoFolder", out v) && v.Length > 0) s.VideoFolder = v;
                 s.StartWithWindows = B(d, "StartWithWindows", s.StartWithWindows);
                 if (d.TryGetValue("FfmpegPath", out v)) s.FfmpegPath = v;
+                if (d.TryGetValue("Language", out v)) s.Language = v;
                 if (d.TryGetValue("LastRegion", out v))
                 {
                     var p = v.Split(',');
@@ -290,6 +292,7 @@ namespace GrimsGhost
                     "VideoFolder=" + VideoFolder,
                     "StartWithWindows=" + StartWithWindows,
                     "FfmpegPath=" + FfmpegPath,
+                    "Language=" + Language,
                     "LastRegion=" + string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3}",
                         LastRegion.X, LastRegion.Y, LastRegion.Width, LastRegion.Height),
                 };

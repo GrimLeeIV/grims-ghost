@@ -25,6 +25,10 @@ namespace GrimsGhost
         static readonly ConcurrentDictionary<string, string> lastSaved = new ConcurrentDictionary<string, string>();
         static string html;
 
+        /// <summary>The page's words in the current language, or null for English.</summary>
+        static string I18n() => L.All == null ? "null"
+            : "{\"lang\":" + Json(L.Current) + ",\"t\":{" + string.Join(",", L.All.Select(p => Json(p.Key) + ":" + Json(p.Value))) + "}}";
+
         public static string UrlFor(string imagePath)
         {
             EnsureStarted();
@@ -99,8 +103,8 @@ namespace GrimsGhost
             {
                 string name = WebUtility.HtmlEncode(Path.GetFileName(file));
                 string page = IsVideo(file)
-                    ? playerHtml.Replace("{{TOKEN}}", token).Replace("{{NAME}}", name).Replace("{{TRACKS}}", TracksNote(file))
-                    : html.Replace("{{TOKEN}}", token).Replace("{{NAME}}", name);
+                    ? playerHtml.Replace("{{I18N}}", I18n()).Replace("{{TOKEN}}", token).Replace("{{NAME}}", name).Replace("{{TRACKS}}", TracksNote(file))
+                    : html.Replace("{{I18N}}", I18n()).Replace("{{TOKEN}}", token).Replace("{{NAME}}", name);
                 Send(ns, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(page));
             }
             else if (method == "GET" && parts[0] == "media")
@@ -108,7 +112,7 @@ namespace GrimsGhost
             else if (method == "POST" && parts[0] == "savecopy")
             {
                 string ext = Path.GetExtension(file).TrimStart('.').ToLowerInvariant();
-                string outPath = AskSavePath(file, "Save video as", Path.GetFileName(file), $"{ext.ToUpperInvariant()} video (*.{ext})|*.{ext}", ext);
+                string outPath = AskSavePath(file, L.T("Save video as"), Path.GetFileName(file), $"{ext.ToUpperInvariant()} (*.{ext})|*.{ext}", ext);
                 if (outPath == null) { Send(ns, 200, "application/json", Encoding.UTF8.GetBytes("{\"cancelled\":true}")); return; }
                 if (!string.Equals(Path.GetFullPath(outPath), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase))
                     File.Copy(file, outPath, true);
@@ -126,8 +130,8 @@ namespace GrimsGhost
                 while (read < length) { int n = ns.Read(body, read, (int)Math.Min(65536, length - read)); if (n <= 0) break; read += n; }
                 if (read != length || body.Length < 8 || body[0] != 0x89 || body[1] != (byte)'P') { Send(ns, 400, "text/plain", Encoding.UTF8.GetBytes("bad image")); return; }
 
-                string outPath = AskSavePath(file, "Save edited image as", Path.GetFileName(EditedPath(file)),
-                                             "PNG image (*.png)|*.png|JPEG image (*.jpg)|*.jpg", "png");
+                string outPath = AskSavePath(file, L.T("Save edited image as"), Path.GetFileName(EditedPath(file)),
+                                             "PNG (*.png)|*.png|JPEG (*.jpg)|*.jpg", "png");
                 if (outPath == null) { Send(ns, 200, "application/json", Encoding.UTF8.GetBytes("{\"cancelled\":true}")); return; }
                 if (outPath.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase) || outPath.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase))
                     SaveJpeg(body, outPath);
@@ -144,7 +148,7 @@ namespace GrimsGhost
                 string json;
                 try
                 {
-                    var r = Ocr.ReadAsync(body).GetAwaiter().GetResult();
+                    var r = Ocr.Read(body);
                     json = "{\"text\":" + Json(r.Text) + ",\"lines\":" + r.Lines + ",\"lang\":" + Json(r.Language) + "}";
                     Log.Write($"ocr: {r.Lines} lines ({r.Language})");
                 }
@@ -155,7 +159,7 @@ namespace GrimsGhost
             {
                 var body = ReadBody(ns, length, 20L * 1024 * 1024);
                 if (body == null) { Send(ns, 400, "text/plain", Encoding.UTF8.GetBytes("bad text")); return; }
-                string outPath = AskSavePath(file, "Save text as", Path.GetFileNameWithoutExtension(file) + ".txt", "Text file (*.txt)|*.txt", "txt");
+                string outPath = AskSavePath(file, L.T("Save text as"), Path.GetFileNameWithoutExtension(file) + ".txt", "TXT (*.txt)|*.txt", "txt");
                 if (outPath == null) { Send(ns, 200, "application/json", Encoding.UTF8.GetBytes("{\"cancelled\":true}")); return; }
                 File.WriteAllText(outPath, Encoding.UTF8.GetString(body), new UTF8Encoding(false));
                 lastSaved[token] = outPath;
@@ -207,7 +211,7 @@ namespace GrimsGhost
                 string prefix = Path.GetFileNameWithoutExtension(video) + " - ";
                 var names = Directory.GetFiles(Path.GetDirectoryName(video), prefix + "*.wav")
                     .Select(f => WebUtility.HtmlEncode(Path.GetFileNameWithoutExtension(f).Substring(prefix.Length))).ToList();
-                return names.Count == 0 ? "" : "Separate sound tracks saved beside it: <b>" + string.Join("</b> · <b>", names) + "</b>";
+                return names.Count == 0 ? "" : WebUtility.HtmlEncode(L.T("Separate sound tracks saved beside it:")) + " <b>" + string.Join("</b> · <b>", names) + "</b>";
             }
             catch { return ""; }
         }
@@ -276,7 +280,7 @@ namespace GrimsGhost
                 else if (c == '\n') sb.Append("\\n");
                 else if (c == '\r') sb.Append("\\r");
                 else if (c == '\t') sb.Append("\\t");
-                else if (c < 0x20) sb.Append("\\u").Append(((int)c).ToString("x4"));
+                else if (c < 0x20 || c == '<') sb.Append("\\u").Append(((int)c).ToString("x4"));
                 else sb.Append(c);
             }
             return sb.Append('"').ToString();

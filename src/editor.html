@@ -155,6 +155,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px sy
 
 <script>
 "use strict";
+const TR = {{I18N}};   // {lang, t: {English: translation}} or null
+const T = (s, ...a) => ((TR && TR.t[s]) || s).replace(/\{(\d)\}/g, (_, i) => a[i]);
+if (TR) {
+  document.documentElement.lang = TR.lang;   // also picks the right Chinese / Japanese / Korean letter shapes
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) { const k = n.nodeValue.trim(); if (TR.t[k] && !n.parentNode.closest("#name,#tracks,script")) n.nodeValue = n.nodeValue.replace(k, () => TR.t[k]); }
+  for (const e of document.querySelectorAll("[title],[placeholder]")) for (const a of ["title", "placeholder"]) if (e[a]) e[a] = T(e[a]);
+}
 const TOKEN = "{{TOKEN}}";
 const $ = id => document.getElementById(id);
 const cv = $("view"), ctx = cv.getContext("2d");
@@ -190,7 +198,7 @@ src.onload = () => {
   textOpts.s = Math.max(14, Math.min(160, Math.round(Math.max(base.width, base.height) / 45)));   // readable on this image
   fit(); draw();
 };
-src.onerror = () => toast("Couldn't load the image.");
+src.onerror = () => toast(T("Couldn't load the image."));
 src.src = "/img/" + TOKEN;
 
 function toCanvas(im) {
@@ -597,6 +605,7 @@ function autosize() {
 ta.addEventListener("input", () => { if (editing) { const it = editing; keepTL(it, () => it.v = ta.value); placeText(); } });
 ta.addEventListener("keydown", e => {
   e.stopPropagation();
+  if (e.isComposing || e.keyCode === 229) return;   // Enter / Esc belong to the Chinese / Japanese / Korean input window
   if (e.key === "Escape" || (e.key === "Enter" && !e.shiftKey)) { e.preventDefault(); finishText(); }
 });
 // Leaving the text box for the options panel (font, size…) keeps editing; anywhere else finishes it.
@@ -797,7 +806,7 @@ function syncOpts() {
   opts.style.display = mode ? "block" : "none";
   if (!mode) return;
   const set = (id, v, prop = "value") => { const el = $(id); if (document.activeElement !== el && el[prop] !== v) el[prop] = v; };
-  $("ohead").textContent = mode === "brush" ? "Brush" : tt ? "Text" : "New text";
+  $("ohead").textContent = T(mode === "brush" ? "Brush" : tt ? "Text" : "New text");
   $("brushopts").style.display = mode === "brush" ? "" : "none";
   $("textopts").style.display = mode === "text" ? "" : "none";
   const cur = mode === "text" && tt ? tt.c : color;
@@ -853,28 +862,28 @@ async function readText() {
   if (!base || ocrBusy) return;
   finishText();
   ocrBusy = true; ocrDone = true;
-  ocrtext.value = ""; ocrtext.placeholder = "Reading…"; ocrstatus.textContent = "reading…";
+  ocrtext.value = ""; ocrtext.placeholder = T("Reading…"); ocrstatus.textContent = "";
   try {
     const res = await fetch("/ocr/" + TOKEN, { method: "POST", body: await pngBlob() });
     const j = await res.json();
-    if (j.error) { ocrtext.placeholder = j.error; ocrstatus.textContent = "couldn't read"; return; }
+    if (j.error) { ocrtext.placeholder = j.error; ocrstatus.textContent = ""; return; }
     ocrtext.value = j.text;
-    ocrtext.placeholder = "No text found.";
-    ocrstatus.textContent = `${j.lines} line${j.lines === 1 ? "" : "s"} · ${j.lang}`;
-  } catch (e) { ocrtext.placeholder = "Couldn't read text: " + e.message + ". Is Grim's Ghost still running?"; ocrstatus.textContent = ""; }
+    ocrtext.placeholder = T("No text found");
+    ocrstatus.textContent = T("Lines: {0}", j.lines) + " · " + j.lang;
+  } catch (e) { ocrtext.placeholder = T("Couldn't read text: {0}. Is Grim's Ghost still running?", e.message); ocrstatus.textContent = ""; }
   finally { ocrBusy = false; }
 }
 $("ocragain").onclick = readText;
 $("ocrcopy").onclick = async () => {
-  try { await navigator.clipboard.writeText(ocrtext.value); toast("Text copied"); } catch (e) { toast("Copy failed: " + e.message); }
+  try { await navigator.clipboard.writeText(ocrtext.value); toast(T("Text copied")); } catch (e) { toast(T("Copy failed: {0}", e.message)); }
 };
 $("ocrsave").onclick = async () => {
-  if (!ocrtext.value.trim()) { toast("There's no text to save yet."); return; }
+  if (!ocrtext.value.trim()) { toast(T("There's no text to save yet.")); return; }
   try {
     const res = await fetch("/savetext/" + TOKEN, { method: "POST", body: new Blob([ocrtext.value], { type: "text/plain;charset=utf-8" }) });
     const j = await res.json();
-    if (!j.cancelled) toast("Saved as " + j.name, true);
-  } catch (e) { toast("Couldn't save: " + e.message); }
+    if (!j.cancelled) toast(T("Saved as {0}", j.name), true);
+  } catch (e) { toast(T("Couldn't save: {0}", e.message)); }
 };
 ocrtext.addEventListener("keydown", e => e.stopPropagation());
 $("rotbtn").onclick = e => { e.stopPropagation(); togglePop(rotpop, $("rotbtn")); };
@@ -962,23 +971,23 @@ async function saveAs() {
   if (!base || saving) return;
   finishText();
   if (cropping()) cropDone();
-  saving = true; $("save").disabled = true; $("save").textContent = "Opening save window…";
-  const slow = setTimeout(() => { if (saving) toast("The save window is open. If you can't see it, check your taskbar."); }, 2500);
+  saving = true; $("save").disabled = true; $("save").textContent = T("Opening save window…");
+  const slow = setTimeout(() => { if (saving) toast(T("The save window is open. If you can't see it, check your taskbar.")); }, 2500);
   try {
     const res = await fetch("/saveas/" + TOKEN, { method: "POST", body: await pngBlob() });
     if (!res.ok) throw new Error("error " + res.status);
     const j = await res.json();
-    if (!j.cancelled) toast("Saved as " + j.name, true);
-  } catch (e) { toast("Couldn't save: " + e.message + ". Is Grim's Ghost still running?"); }
-  finally { clearTimeout(slow); saving = false; $("save").disabled = false; $("save").textContent = "Save as…"; }
+    if (!j.cancelled) toast(T("Saved as {0}", j.name), true);
+  } catch (e) { toast(T("Couldn't save: {0}. Is Grim's Ghost still running?", e.message)); }
+  finally { clearTimeout(slow); saving = false; $("save").disabled = false; $("save").textContent = T("Save as…"); }
 }
 async function copy() {
   if (!base) return;
   finishText();
-  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": await pngBlob() })]); toast("Copied to clipboard"); }
-  catch (e) { toast("Copy failed: " + e.message); }
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": await pngBlob() })]); toast(T("Copied to clipboard")); }
+  catch (e) { toast(T("Copy failed: {0}", e.message)); }
 }
-const reveal = () => fetch("/reveal/" + TOKEN, { method: "POST" }).catch(() => toast("Couldn't open the folder. Is Grim's Ghost still running?"));
+const reveal = () => fetch("/reveal/" + TOKEN, { method: "POST" }).catch(() => toast(T("Couldn't open the folder. Is Grim's Ghost still running?")));
 $("save").onclick = saveAs;
 $("copy").onclick = copy;
 $("out").onclick = reveal;
@@ -987,7 +996,7 @@ let toastTimer;
 function toast(msg, withReveal) {
   const t = $("toast");
   t.textContent = msg;
-  if (withReveal) { const a = document.createElement("a"); a.textContent = "Show in folder"; a.onclick = reveal; t.appendChild(a); }
+  if (withReveal) { const a = document.createElement("a"); a.textContent = T("Show in folder"); a.onclick = reveal; t.appendChild(a); }
   t.style.display = "block"; $("hint").style.display = "none";
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = "none", 5000);
 }
@@ -995,7 +1004,9 @@ function toast(msg, withReveal) {
 // ------------------------------------------------------------ keyboard
 document.addEventListener("keydown", e => {
   if (editing || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-  const k = e.key.toLowerCase();
+  let k = e.key.toLowerCase();
+  // Keyboards that type another alphabet (Russian, Greek…): go by the key's position, so Ctrl+Z, B, T… still work.
+  if (k.length === 1 && k > "~") { if (/^Key[A-Z]$/.test(e.code)) k = e.code[3].toLowerCase(); else if (e.code === "BracketLeft") k = "["; else if (e.code === "BracketRight") k = "]"; }
   if (e.ctrlKey || e.metaKey) {
     if (k === "z" && !e.shiftKey) undo();
     else if (k === "y" || (k === "z" && e.shiftKey)) redo();

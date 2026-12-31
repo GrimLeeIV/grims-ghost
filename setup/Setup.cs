@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using GrimsGhost;
 using Microsoft.Win32;
 
 namespace GrimsGhostSetup
@@ -22,6 +23,7 @@ namespace GrimsGhostSetup
         [STAThread]
         static void Main(string[] args)
         {
+            L.Use(SavedLanguage());
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             if (args.Contains("--uninstall")) { Uninstaller.Run(); return; }
@@ -51,6 +53,17 @@ namespace GrimsGhostSetup
                 try { File.AppendAllText(Path.Combine(Path.GetTempPath(), "GrimsGhostSetup.log"), DateTime.Now + " " + ex + Environment.NewLine); } catch { }
                 return 1;
             }
+        }
+
+        /// <summary>The language picked in the app's settings, "" (same as Windows) if there's none.</summary>
+        static string SavedLanguage()
+        {
+            try
+            {
+                var ini = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GrimsGhost", "settings.ini");
+                return File.Exists(ini) ? File.ReadLines(ini).FirstOrDefault(l => l.StartsWith("Language="))?.Substring(9).Trim() ?? "" : "";
+            }
+            catch { return ""; }
         }
 
         public static string InstalledDir()
@@ -94,19 +107,7 @@ namespace GrimsGhostSetup
             try { Directory.Delete(Path.Combine(Path.GetTempPath(), OldName), true); } catch { }
         }
 
-        public static void Shortcut(string lnk, string target, string args = "")
-        {
-            var t = Type.GetTypeFromProgID("WScript.Shell");
-            object shell = Activator.CreateInstance(t);
-            object sc = t.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell, new object[] { lnk });
-            var st = sc.GetType();
-            st.InvokeMember("TargetPath", BindingFlags.SetProperty, null, sc, new object[] { target });
-            st.InvokeMember("Arguments", BindingFlags.SetProperty, null, sc, new object[] { args });
-            st.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, sc, new object[] { Path.GetDirectoryName(target) });
-            st.InvokeMember("Description", BindingFlags.SetProperty, null, sc, new object[] { "Private screenshots and screen recording" });
-            st.InvokeMember("IconLocation", BindingFlags.SetProperty, null, sc, new object[] { target + ",0" });
-            st.InvokeMember("Save", BindingFlags.InvokeMethod, null, sc, null);
-        }
+        public static void Shortcut(string lnk, string target) => ShellLink.Create(lnk, target, L.T("Private screenshots and screen recording"));
 
         public static string StartMenuLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), AppName + ".lnk");
         public static string DesktopLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), AppName + ".lnk");
@@ -195,7 +196,7 @@ namespace GrimsGhostSetup
                     }
             }
             catch { }
-            return ("No hardware video encoder found: video will use the CPU", false, false);
+            return (L.T("No hardware video encoder found: video will use the CPU"), false, false);
         }
     }
 
@@ -215,7 +216,7 @@ namespace GrimsGhostSetup
         public SetupForm(bool modify)
         {
             this.modify = modify;
-            Text = modify ? "Grim's Ghost: add or remove features" : "Install Grim's Ghost";
+            Text = L.T(modify ? "Grim's Ghost: add or remove features" : "Install Grim's Ghost");
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = MinimizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
@@ -236,9 +237,9 @@ namespace GrimsGhostSetup
             Controls.Add(t);
             int row = 0;
             void Add(Control c, int col = 0, int span = 2) { c.Anchor = AnchorStyles.Left; t.Controls.Add(c, col, row); t.SetColumnSpan(c, span); if (col + span >= 2) row++; }
-            Label H(string s) => new Label { Text = s, AutoSize = true, Font = new Font(Font.FontFamily, Font.Size + 1.5f, FontStyle.Bold), ForeColor = Color.FromArgb(200, 40, 40), Margin = new Padding(0, Px(row == 0 ? 0 : 12), 0, Px(4)) };
-            Label N(string s) => new Label { Text = s, AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(Px(26), 0, 0, Px(4)) };
-            CheckBox C(string s, bool on) => new CheckBox { Text = s, Checked = on, AutoSize = true, Margin = new Padding(Px(6), Px(3), Px(3), Px(1)) };
+            Label H(string s) => new Label { Text = L.T(s), AutoSize = true, Font = new Font(Font.FontFamily, Font.Size + 1.5f, FontStyle.Bold), ForeColor = Color.FromArgb(200, 40, 40), Margin = new Padding(0, Px(row == 0 ? 0 : 12), 0, Px(4)) };
+            Label N(string s) => new Label { Text = L.Wrap(L.T(s), Font, Px(640)), AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(Px(26), 0, 0, Px(4)) };
+            CheckBox C(string s, bool on) => new CheckBox { Text = L.Wrap(L.T(s), Font, Px(640)), Checked = on, AutoSize = true, Margin = new Padding(Px(6), Px(3), Px(3), Px(1)) };
 
             Add(H("Features"));
             fCore = C("Screenshots + browser editor", true); fCore.Enabled = false; Add(fCore);
@@ -249,8 +250,8 @@ namespace GrimsGhostSetup
             Add(N("Light background buffer like ShadowPlay. Needs ffmpeg + a GPU video encoder."));
 
             Add(H("Dependencies  (ticked automatically for the features you pick)"));
-            dNet = C(".NET Framework 4.8", true); dNet.Enabled = false; Add(dNet);
-            Add(N("Built into Windows 10/11 ✓"));
+            dNet = C(".NET Framework 4.7.2+", true); dNet.Enabled = false; Add(dNet);
+            Add(N("Already on this PC ✓"));
             dFfmpeg = C("ffmpeg (video engine)", false); Add(dFfmpeg);
             lFfmpeg = N(""); Add(lFfmpeg);
             var dGpu = C("GPU video encoder", gpu.Encoder); dGpu.Enabled = false; Add(dGpu);
@@ -258,7 +259,7 @@ namespace GrimsGhostSetup
 
             Add(H("Options"));
             folder = new TextBox { Text = defaultDir, Width = Px(360), Enabled = !modify };
-            var browse = new Button { Text = "Browse…", AutoSize = true, Enabled = !modify };
+            var browse = new Button { Text = L.T("Browse…"), AutoSize = true, Enabled = !modify };
             browse.Click += (a, b) => { using (var d = new FolderBrowserDialog { SelectedPath = folder.Text }) if (d.ShowDialog(this) == DialogResult.OK) folder.Text = Path.Combine(d.SelectedPath, Program.AppName); };
             var fl = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(Px(6), Px(3), 0, Px(3)) };
             fl.Controls.Add(folder); fl.Controls.Add(browse);
@@ -273,8 +274,8 @@ namespace GrimsGhostSetup
             Add(status);
 
             var buttons = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0, Px(12), 0, 0) };
-            go = new Button { Text = modify ? "Apply" : "Install", AutoSize = true, MinimumSize = new Size(Px(96), 0) };
-            cancel = new Button { Text = "Cancel", AutoSize = true, MinimumSize = new Size(Px(96), 0) };
+            go = new Button { Text = L.T(modify ? "Apply" : "Install"), AutoSize = true, MinimumSize = new Size(Px(96), 0) };
+            cancel = new Button { Text = L.T("Cancel"), AutoSize = true, MinimumSize = new Size(Px(96), 0) };
             cancel.Click += (a, b) => Close();
             go.Click += async (a, b) => await RunInstall();
             buttons.Controls.Add(cancel); buttons.Controls.Add(go);
@@ -283,7 +284,24 @@ namespace GrimsGhostSetup
 
             fVideo.CheckedChanged += (a, b) => Sync();
             fReplay.CheckedChanged += (a, b) => Sync();
-            Sync();
+            if (!Environment.Is64BitOperatingSystem)   // ffmpeg only comes in 64-bit
+            {
+                fVideo.Checked = fReplay.Checked = fVideo.Enabled = fReplay.Enabled = false;
+                Sync();
+                dFfmpeg.Enabled = false;
+                lFfmpeg.Text = L.T("Video needs 64-bit Windows. Screenshots work as normal.");
+            }
+            else Sync();
+
+            // Taller than a small or heavily scaled screen: scroll, so Install stays in reach.
+            Load += (o, e) =>
+            {
+                var room = Screen.FromControl(this).WorkingArea;
+                if (Height <= room.Height) return;
+                AutoSize = false; AutoScroll = true;
+                Size = new Size(Math.Min(Width + SystemInformation.VerticalScrollBarWidth, room.Width), room.Height);
+                Top = room.Top;
+            };
         }
 
         int Px(int v) => (int)Math.Round(v * DeviceDpi / 96.0);
@@ -295,9 +313,9 @@ namespace GrimsGhostSetup
         {
             if (NeedsFfmpeg) { dFfmpeg.Checked = true; dFfmpeg.Enabled = false; }
             else { dFfmpeg.Enabled = true; dFfmpeg.Checked = false; }
-            string src = existingFfmpeg != null ? "already on this PC, will be copied (no download)" : "≈110 MB download from gyan.dev, checksum-verified";
-            lFfmpeg.Text = (NeedsFfmpeg ? "Required by the features above: " : "Optional: ") + src;
-            lGpu.Text = gpu.Text + (fReplay.Checked && !gpu.Encoder ? "\nInstant replay will work but is heavier without one." : "");
+            string src = L.T(existingFfmpeg != null ? "already on this PC, will be copied (no download)" : "≈110 MB download from gyan.dev, checksum-verified");
+            lFfmpeg.Text = (NeedsFfmpeg ? L.F("Required by the features above: {0}", src) : L.F("Optional: {0}", src));
+            lGpu.Text = gpu.Text + (fReplay.Checked && !gpu.Encoder ? "\n" + L.T("Instant replay will work but is heavier without one.") : "");
         }
 
         void Status(string s, int pct = -1)
@@ -319,25 +337,26 @@ namespace GrimsGhostSetup
             try
             {
                 await Task.Run(() => Install(dir, wantFfmpeg, desktop, startup));
-                Status("Done. Grim's Ghost is installed: search \"Ghost\" in the Start menu any time.", 100);
+                Status(L.T("Done. Grim's Ghost is installed: search \"Ghost\" in the Start menu any time."), 100);
                 if (launch) Process.Start(Path.Combine(dir, "GrimsGhost.exe"));
-                cancel.Text = "Close"; cancel.Enabled = true; AcceptButton = cancel;
+                cancel.Text = L.T("Close"); cancel.Enabled = true; AcceptButton = cancel;
             }
             catch (Exception ex)
             {
-                Status("Setup failed: " + ex.Message, 0);
-                cancel.Text = "Close"; cancel.Enabled = true;
+                Status(L.F("Setup failed: {0}", ex.Message), 0);
+                cancel.Text = L.T("Close"); cancel.Enabled = true;
             }
         }
 
         internal void Install(string dir, bool wantFfmpeg, bool desktop, bool startup)
         {
-            Status("Closing Grim's Ghost if it's running…");
+            wantFfmpeg &= Environment.Is64BitOperatingSystem;
+            Status(L.T("Closing Grim's Ghost if it's running…"));
             bool upgrading = Program.OldInstallDir() != null;
             Program.StopApp();
             Directory.CreateDirectory(dir);
 
-            Status("Installing the app…");
+            Status(L.T("Installing the app…"));
             string exe = Path.Combine(dir, "GrimsGhost.exe");
             using (var res = Assembly.GetExecutingAssembly().GetManifestResourceStream("payload.GrimsGhost.exe"))
             using (var f = File.Create(exe)) res.CopyTo(f);
@@ -350,7 +369,7 @@ namespace GrimsGhostSetup
             {
                 if (existingFfmpeg != null && File.Exists(existingFfmpeg))
                 {
-                    Status("Copying ffmpeg from this PC…");
+                    Status(L.T("Copying ffmpeg from this PC…"));
                     File.Copy(existingFfmpeg, ffTarget, true);
                     var lic = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(existingFfmpeg)) ?? "", "LICENSE");
                     if (File.Exists(lic)) File.Copy(lic, Path.Combine(dir, "ffmpeg-LICENSE.txt"), true);
@@ -363,8 +382,8 @@ namespace GrimsGhostSetup
                     try { File.Delete(Path.Combine(dir, f)); } catch { }
             }
 
-            if (upgrading) { Status("Removing the old Grim's Gyzer install…"); Program.RemoveOldVersion(); }
-            Status("Adding shortcuts…");
+            if (upgrading) { Status(L.T("Removing the old Grim's Gyzer install…")); Program.RemoveOldVersion(); }
+            Status(L.T("Adding shortcuts…"));
             Program.Shortcut(Program.StartMenuLink, exe);
             if (desktop) Program.Shortcut(Program.DesktopLink, exe);
             else if (File.Exists(Program.DesktopLink)) File.Delete(Program.DesktopLink);
@@ -399,9 +418,9 @@ namespace GrimsGhostSetup
                 using (var wc = new WebClient())
                 {
                     wc.Headers[HttpRequestHeader.UserAgent] = "GrimsGhostSetup";
-                    Status("Checking the ffmpeg download…");
+                    Status(L.T("Checking the ffmpeg download…"));
                     string expected = wc.DownloadString(FfmpegZip + ".sha256").Trim().Split(' ', '\t', '\r', '\n')[0].ToLowerInvariant();
-                    if (expected.Length != 64) throw new Exception("couldn't read the ffmpeg checksum");
+                    if (expected.Length != 64) throw new Exception(L.T("couldn't read the ffmpeg checksum"));
 
                     // Plain streaming download: works on any thread (no event marshalling, so no deadlocks in --quiet mode).
                     var req = (HttpWebRequest)WebRequest.Create(FfmpegZip);
@@ -422,24 +441,24 @@ namespace GrimsGhostSetup
                             if (mb != lastShown)
                             {
                                 lastShown = mb;
-                                Status($"Downloading ffmpeg… {mb} of {Math.Max(1, total / 1048576)} MB", total > 0 ? (int)(got * 100 / total) : -1);
+                                Status(L.F("Downloading ffmpeg… {0} of {1} MB", mb, Math.Max(1, total / 1048576)), total > 0 ? (int)(got * 100 / total) : -1);
                             }
                         }
-                        if (total > 0 && got != total) throw new Exception("ffmpeg download was interrupted");
+                        if (total > 0 && got != total) throw new Exception(L.T("ffmpeg download was interrupted"));
                     }
 
-                    Status("Verifying ffmpeg…");
+                    Status(L.T("Verifying ffmpeg…"));
                     string actual;
                     using (var sha = SHA256.Create()) using (var f = File.OpenRead(tmp))
                         actual = BitConverter.ToString(sha.ComputeHash(f)).Replace("-", "").ToLowerInvariant();
-                    if (actual != expected) throw new Exception("the ffmpeg download didn't match its checksum, so it wasn't installed");
+                    if (actual != expected) throw new Exception(L.T("the ffmpeg download didn't match its checksum, so it wasn't installed"));
                 }
 
-                Status("Unpacking ffmpeg…");
+                Status(L.T("Unpacking ffmpeg…"));
                 using (var zip = ZipFile.OpenRead(tmp))
                 {
                     var ff = zip.Entries.FirstOrDefault(e => e.FullName.EndsWith("/bin/ffmpeg.exe", StringComparison.OrdinalIgnoreCase))
-                             ?? throw new Exception("ffmpeg.exe wasn't in the download");
+                             ?? throw new Exception(L.T("ffmpeg.exe wasn't in the download"));
                     ff.ExtractToFile(Path.Combine(dir, "ffmpeg.exe"), true);
                     zip.Entries.FirstOrDefault(e => e.FullName.EndsWith("/LICENSE", StringComparison.OrdinalIgnoreCase))
                        ?.ExtractToFile(Path.Combine(dir, "ffmpeg-LICENSE.txt"), true);
@@ -454,8 +473,8 @@ namespace GrimsGhostSetup
         public static void Run()
         {
             string dir = Program.InstalledDir() ?? AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
-            if (MessageBox.Show("Remove Grim's Ghost from this PC?\n\nYour screenshots and recordings are kept.",
-                    "Uninstall Grim's Ghost", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            if (MessageBox.Show(L.T("Remove Grim's Ghost from this PC?") + "\n\n" + L.T("Your screenshots and recordings are kept."),
+                    L.T("Uninstall Grim's Ghost"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
 
             Program.StopApp();
             foreach (var l in new[] { Program.StartMenuLink, Program.DesktopLink }) try { File.Delete(l); } catch { }
@@ -467,7 +486,7 @@ namespace GrimsGhostSetup
             if (Directory.Exists(dir) && File.Exists(Path.Combine(dir, "GrimsGhost.exe")))
                 Process.Start(new ProcessStartInfo("cmd.exe", $"/c timeout /t 2 /nobreak >nul & rmdir /s /q \"{dir}\"")
                 { CreateNoWindow = true, UseShellExecute = false });
-            MessageBox.Show("Grim's Ghost was removed.", "Uninstall Grim's Ghost");
+            MessageBox.Show(L.T("Grim's Ghost was removed."), L.T("Uninstall Grim's Ghost"));
         }
     }
 }

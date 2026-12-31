@@ -6,11 +6,11 @@ Free and open source (MIT). Made by Grim Lee with Claude.
 
 ## Install
 
-Download **GrimsGhostSetup.exe** (≈300 KB) from the [Releases](../../releases) page and run it. Pick the features you want, and the installer ticks the dependencies each one needs:
+Download **GrimsGhostSetup.exe** (≈460 KB) from the [Releases](../../releases) page and run it. Pick the features you want, and the installer ticks the dependencies each one needs:
 
 | Feature level | Needs | Download |
 |---|---|---|
-| Screenshots + browser editor | .NET Framework 4.8 (built into Windows) | none |
+| Screenshots + browser editor | .NET Framework 4.7.2 or newer (built into Windows 10 since version 1803) | none |
 | + Video recording | ffmpeg | ≈110 MB, or copied if it's already on the PC |
 | + Instant replay | ffmpeg + a GPU video encoder (NVIDIA / AMD / Intel) | same ffmpeg |
 
@@ -23,6 +23,18 @@ GrimsGhostSetup.exe --quiet [--video | --screenshots-only] [--desktop | --no-des
 ```
 
 Anything you leave out keeps what's already installed. A first install gets video, a desktop shortcut and no start with Windows.
+
+## Languages
+
+English, 简体中文, Español, Português (Brasil), Français, Deutsch, Italiano, Polski, Русский, Türkçe, Bahasa Indonesia, 日本語 and 한국어. Grim's Ghost and its installer follow the language Windows is shown in; pick another in Settings → Output & general. File and folder names stay in English.
+
+The translations are machine-made and haven't been checked by native speakers yet, so corrections are welcome: they're all in `lang/strings.txt`, and `python lang/check.py` checks the file.
+
+## What it runs on
+
+- **Windows 10 version 1803 or newer, and Windows 11.** Developed and tested on 64-bit Windows 10 with an NVIDIA card.
+- **Windows 7 and 8.1** aren't blocked but are untested. They need .NET Framework 4.7.2 installed, and capturing text needs Windows 10.
+- **Video** needs 64-bit Windows. It uses the NVIDIA, AMD or Intel video encoder, or another GPU's through Windows itself, and falls back to the CPU.
 
 ## Use
 

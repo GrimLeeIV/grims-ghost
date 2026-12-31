@@ -18,7 +18,7 @@ namespace GrimsGhost
 
         readonly NotifyIcon tray;
         readonly ContextMenuStrip menu;
-        readonly ToolStripMenuItem miShot, miRec, miReplay;
+        readonly ToolStripMenuItem miShot, miRec, miReplay, miOut, miSet, miClose;
         readonly HotkeyWindow hotkeys;
         readonly Control ui;
         readonly Icon iconIdle, iconRec, iconReplay;
@@ -43,6 +43,7 @@ namespace GrimsGhost
         public TrayApp(System.Threading.EventWaitHandle showMenuSignal, bool silentStart)
         {
             s = Settings.Load();
+            L.Use(s.Language);
             ApplySoundSettings();
             ui = new Control();
             _ = ui.Handle; // create handle for BeginInvoke
@@ -51,20 +52,22 @@ namespace GrimsGhost
             iconRec = IconFactory.Make(true);
             iconReplay = IconFactory.Make(false, true);
 
-            miShot = new ToolStripMenuItem("Capture image", null, (a, b) => Later(() => CaptureImage()));
-            miRec = new ToolStripMenuItem("Record video", null, (a, b) => Later(() => ToggleRecord()));
-            miFullShot = new ToolStripMenuItem("Capture whole screen", null, (a, b) => Later(() => CaptureImage(true)));
-            miFullRec = new ToolStripMenuItem("Record whole screen", null, (a, b) => Later(() => ToggleRecord(true)));
-            miReplay = new ToolStripMenuItem("Instant replay", null, (a, b) => SetReplay(replay == null, true));
-            miText = new ToolStripMenuItem("Capture text", null, (a, b) => Later(CaptureText));
-            var miOut = new ToolStripMenuItem("Output folders", null, (a, b) => OpenOutput());
-            var miSet = new ToolStripMenuItem("Settings", null, (a, b) => OpenSettings());
-            var miClose = new ToolStripMenuItem("Close", null, (a, b) => Quit());
+            miShot = new ToolStripMenuItem("", null, (a, b) => Later(() => CaptureImage()));
+            miRec = new ToolStripMenuItem("", null, (a, b) => Later(() => ToggleRecord()));
+            miFullShot = new ToolStripMenuItem("", null, (a, b) => Later(() => CaptureImage(true)));
+            miFullRec = new ToolStripMenuItem("", null, (a, b) => Later(() => ToggleRecord(true)));
+            miReplay = new ToolStripMenuItem("", null, (a, b) => SetReplay(replay == null, true));
+            miText = new ToolStripMenuItem("", null, (a, b) => Later(CaptureText));
+            miOut = new ToolStripMenuItem("", null, (a, b) => OpenOutput());
+            miSet = new ToolStripMenuItem("", null, (a, b) => OpenSettings());
+            miClose = new ToolStripMenuItem("", null, (a, b) => Quit());
             menu = new ContextMenuStrip { ShowImageMargin = false };
             menu.Items.AddRange(new ToolStripItem[] { miShot, miFullShot, miText, miRec, miFullRec, miReplay, new ToolStripSeparator(), miOut, miSet, new ToolStripSeparator(), miClose });
 
             tray = new NotifyIcon { Icon = iconIdle, Text = "Grim's Ghost", ContextMenuStrip = menu, Visible = true };
             tray.MouseUp += (a, e) => { if (e.Button == MouseButtons.Left) Shell.ShowTrayMenu(tray); };
+
+            ApplyLanguage();
 
             hotkeys = new HotkeyWindow();
             hotkeys.Pressed += id =>
@@ -88,8 +91,8 @@ namespace GrimsGhost
 
             Shell.EnsureShortcuts(s);
             if (!silentStart)
-                Balloon("Grim's Ghost is running",
-                    $"{Hotkey.Format(s.CaptureHotkey, "+")} screenshot  ·  {Hotkey.Format(s.RecordHotkey, "+")} record.  Click the tray icon for the menu.",
+                Balloon(L.T("Grim's Ghost is running"),
+                    L.F("{0} screenshot  ·  {1} record.  Click the tray icon for the menu.", Hotkey.Format(s.CaptureHotkey, "+"), Hotkey.Format(s.RecordHotkey, "+")),
                     ToolTipIcon.None);
             ScreenGrab.TrimMemory();
         }
@@ -108,6 +111,23 @@ namespace GrimsGhost
         {
             try { ui.BeginInvoke(a); } catch { }
         }
+
+        /// <summary>Menu wording in the current language (also after switching it in Settings).</summary>
+        void ApplyLanguage()
+        {
+            miShot.Text = L.T("Capture image");
+            miFullShot.Text = L.T("Capture whole screen");
+            miFullRec.Text = L.T("Record whole screen");
+            miReplay.Text = L.T("Instant replay");
+            miText.Text = L.T("Capture text");
+            miOut.Text = L.T("Output folders");
+            miSet.Text = L.T("Settings");
+            miClose.Text = L.T("Close");
+            UpdateTray();
+        }
+
+        /// <summary>Windows refuses (throws) tray tooltips of 64 characters or more.</summary>
+        void SetTip(string t) => tray.Text = t.Length > 63 ? t.Substring(0, 62) + "…" : t;
 
         void ApplyHotkeys()
         {
@@ -129,9 +149,9 @@ namespace GrimsGhost
             miText.ShortcutKeyDisplayString = Hotkey.Format(s.TextHotkey, "+");
             miShot.ShortcutKeyDisplayString = Hotkey.Format(s.CaptureHotkey, "+");
             miRec.ShortcutKeyDisplayString = Hotkey.Format(s.RecordHotkey, "+");
-            miReplay.ShortcutKeyDisplayString = "save: " + Hotkey.Format(s.ReplayHotkey, "+");
+            miReplay.ShortcutKeyDisplayString = L.F("save: {0}", Hotkey.Format(s.ReplayHotkey, "+"));
             if (failed.Count > 0)
-                Balloon("Hotkey already in use", string.Join(", ", failed) + " is taken by another app. Pick a different one in Settings.", ToolTipIcon.Warning);
+                Balloon(L.T("Hotkey already in use"), L.F("{0} is taken by another app. Pick a different one in Settings.", string.Join(", ", failed)), ToolTipIcon.Warning);
         }
 
         void Balloon(string title, string text, ToolTipIcon icon)
@@ -165,7 +185,7 @@ namespace GrimsGhost
                 s.Save();
                 SaveImage(img, Output.ImagePath(s, DateTime.Now, ""), s.CopyToClipboard);
             }
-            catch (Exception ex) { Fail("Screenshot failed", ex); }
+            catch (Exception ex) { Fail(L.T("Screenshot failed"), ex); }
         }
 
         void FullScreenShot(DateTime now)
@@ -204,7 +224,7 @@ namespace GrimsGhost
             Bitmap img = null;
             Rectangle? rect;
             try { rect = SelectRegion("TEXT", (r, still) => img = Pixels(r, still), freezable: true); }
-            catch (Exception ex) { Fail("Text capture failed", ex); return; }
+            catch (Exception ex) { Fail(L.T("Text capture failed"), ex); return; }
             if (rect == null || img == null) { ScreenGrab.TrimMemory(); return; }
             SoundFx.Play(SoundFx.Kind.Shutter);
             s.LastRegion = rect.Value;
@@ -231,8 +251,8 @@ namespace GrimsGhost
 
                 OnUi(() =>
                 {
-                    if (error != null) { Balloon("Couldn't read text", error, ToolTipIcon.Warning); return; }
-                    if (string.IsNullOrWhiteSpace(text)) { Balloon("No text found", "Try a slightly bigger area, or zoom in on small text first.", ToolTipIcon.Info); return; }
+                    if (error != null) { Balloon(L.T("Couldn't read text"), error, ToolTipIcon.Warning); return; }
+                    if (string.IsNullOrWhiteSpace(text)) { Balloon(L.T("No text found"), L.T("Try a slightly bigger area, or zoom in on small text first."), ToolTipIcon.Info); return; }
                     if (copy)
                     {
                         try { Clipboard.SetDataObject(text, true, 5, 60); }
@@ -272,7 +292,7 @@ namespace GrimsGhost
                         catch (Exception ex) { Log.Write("screenshot text: " + ex.Message); }
                     }
                 }
-                catch (Exception ex) { OnUi(() => Fail("Could not save screenshot", ex)); }
+                catch (Exception ex) { OnUi(() => Fail(L.T("Could not save screenshot"), ex)); }
                 finally
                 {
                     img.Dispose();
@@ -341,13 +361,13 @@ namespace GrimsGhost
             recFfmpeg = Ffmpeg.Find(s.FfmpegPath);
             if (recFfmpeg == null)
             {
-                Balloon("ffmpeg.exe not found", "Video recording needs ffmpeg. Put ffmpeg.exe next to GrimsGhost.exe, or set its path in Settings.", ToolTipIcon.Warning);
+                Balloon(L.T("ffmpeg.exe not found"), L.T("Video recording needs ffmpeg. Put ffmpeg.exe next to GrimsGhost.exe, or set its path in Settings."), ToolTipIcon.Warning);
                 return;
             }
 
             Rectangle? rect;
             try { rect = whole ? FocusedScreen().Bounds : SelectRegion("RECORD"); }
-            catch (Exception ex) { Fail("Selection failed", ex); return; }
+            catch (Exception ex) { Fail(L.T("Selection failed"), ex); return; }
             ScreenGrab.TrimMemory();
             if (rect == null) return;
 
@@ -402,7 +422,7 @@ namespace GrimsGhost
                 if (path != null) SoundFx.Play(SoundFx.Kind.RecordStop);
                 if (path != null && s.OpenInBrowser) Shell.OpenInBrowser(path);
                 if (problem != null)
-                    Balloon(path != null ? "Recording saved, with a note" : "Recording failed", problem, path != null ? ToolTipIcon.Info : ToolTipIcon.Error);
+                    Balloon(path != null ? L.T("Recording saved, with a note") : L.T("Recording failed"), problem, path != null ? ToolTipIcon.Info : ToolTipIcon.Error);
             });
 
             Task.Run(() => rcd.Start()).ContinueWith(t => OnUi(() =>
@@ -413,7 +433,7 @@ namespace GrimsGhost
                     var ex = t.Exception.GetBaseException();
                     Log.Write("record start: " + ex.Message);
                     EndRecording();
-                    Balloon("Recording failed", ex.Message, ToolTipIcon.Error);
+                    Balloon(L.T("Recording failed"), ex.Message, ToolTipIcon.Error);
                     return;
                 }
                 if (rec == RecState.Starting) { rec = RecState.Recording; frame?.SetRecording(); }
@@ -437,10 +457,10 @@ namespace GrimsGhost
         {
             bool live = rec == RecState.Starting || rec == RecState.Recording || rec == RecState.Stopping;
             tray.Icon = live ? iconRec : replay != null ? iconReplay : iconIdle;
-            tray.Text = live ? "Grim's Ghost — recording"
-                      : replay != null && replayStuck ? "Grim's Ghost — instant replay paused, retrying…"
-                      : replay != null ? "Grim's Ghost — instant replay on" : "Grim's Ghost";
-            miRec.Text = rec == RecState.Idle ? "Record video" : rec == RecState.Countdown ? "Cancel countdown" : "Stop recording";
+            SetTip(live ? L.T("Grim's Ghost — recording")
+                      : replay != null && replayStuck ? L.T("Grim's Ghost — instant replay paused, retrying…")
+                      : replay != null ? L.T("Grim's Ghost — instant replay on") : "Grim's Ghost");
+            miRec.Text = rec == RecState.Idle ? L.T("Record video") : rec == RecState.Countdown ? L.T("Cancel countdown") : L.T("Stop recording");
             miFullRec.Enabled = rec == RecState.Idle;
             miReplay.Checked = replay != null;
         }
@@ -459,7 +479,7 @@ namespace GrimsGhost
                 var ff = Ffmpeg.Find(s.FfmpegPath);
                 if (ff == null)
                 {
-                    Balloon("Instant replay needs ffmpeg", "Add it with Settings → General → Add or remove features.", ToolTipIcon.Warning);
+                    Balloon(L.T("Instant replay needs ffmpeg"), L.T("Add it with Settings → Output & general → Add or remove features."), ToolTipIcon.Warning);
                     on = false;
                 }
                 else
@@ -504,8 +524,7 @@ namespace GrimsGhost
                 && now - replayWarnedUtc > TimeSpan.FromHours(1))
             {
                 replayWarnedUtc = now;
-                Balloon("Instant replay paused", "It hasn't had new video for a minute and keeps retrying by itself. "
-                        + "Some games block screen capture while they run.", ToolTipIcon.Warning);
+                Balloon(L.T("Instant replay paused"), L.T("It hasn't had new video for a minute and keeps retrying by itself. Some games block screen capture while they run."), ToolTipIcon.Warning);
             }
         }
 
@@ -514,19 +533,19 @@ namespace GrimsGhost
             var r = replay;
             if (r == null)
             {
-                Balloon("Instant replay is off", "Turn it on from the tray menu, then this hotkey saves the last " + s.ReplaySeconds + " seconds.", ToolTipIcon.Info);
+                Balloon(L.T("Instant replay is off"), L.F("Turn it on from the tray menu, then this hotkey saves the last {0} seconds.", s.ReplaySeconds), ToolTipIcon.Info);
                 return;
             }
             if (replaySaving)
             {
                 Log.Write("replay save ignored: the previous save is still running");
-                Balloon("Still saving the last replay", "You'll hear the chime when it's done.", ToolTipIcon.Info);
+                Balloon(L.T("Still saving the last replay"), L.T("You'll hear the chime when it's done."), ToolTipIcon.Info);
                 return;
             }
             replaySaving = true;
             SoundFx.Play(SoundFx.Kind.RecordStart);          // "got it"
             tray.Icon = iconRec;
-            tray.Text = "Grim's Ghost — saving replay…";
+            SetTip(L.T("Grim's Ghost — saving replay…"));
             string path = Output.VideoPath(s, DateTime.Now).Replace("Recording ", "Replay ");
             var started = DateTime.Now;
 
@@ -538,11 +557,11 @@ namespace GrimsGhost
                 slow.Stop();
                 if (!replaySaving) return;
                 announced = true;
-                Balloon("Saving replay…", $"Writing the last {s.ReplaySeconds} seconds. You'll hear a chime when it's ready.", ToolTipIcon.None);
+                Balloon(L.T("Saving replay…"), L.F("Writing the last {0} seconds. You'll hear a chime when it's ready.", s.ReplaySeconds), ToolTipIcon.None);
             };
             slow.Start();
             var tick = new Timer { Interval = 1000 };
-            tick.Tick += (a, b) => { if (replaySaving) tray.Text = $"Grim's Ghost — saving replay… {(int)(DateTime.Now - started).TotalSeconds} s"; };
+            tick.Tick += (a, b) => { if (replaySaving) SetTip(L.T("Grim's Ghost — saving replay…") + $" {(int)(DateTime.Now - started).TotalSeconds} s"); };
             tick.Start();
 
             System.Threading.Tasks.Task.Run(() =>
@@ -555,12 +574,12 @@ namespace GrimsGhost
                     replaySaving = false;
                     slow.Stop(); slow.Dispose(); tick.Stop(); tick.Dispose();
                     UpdateTray();
-                    if (error != null) Balloon("Couldn't save replay", r.Problem ?? error, ToolTipIcon.Error);
+                    if (error != null) Balloon(L.T("Couldn't save replay"), r.Problem ?? error, ToolTipIcon.Error);
                     else
                     {
                         SoundFx.Play(SoundFx.Kind.RecordStop);  // "saved"
-                        if (note != null) Balloon("Replay saved, with a note", note, ToolTipIcon.Info);
-                        else if (announced) Balloon("Replay saved", Path.GetFileName(path), ToolTipIcon.None);
+                        if (note != null) Balloon(L.T("Replay saved, with a note"), note, ToolTipIcon.Info);
+                        else if (announced) Balloon(L.T("Replay saved"), Path.GetFileName(path), ToolTipIcon.None);
                         if (s.OpenInBrowser) Shell.OpenInBrowser(path);
                     }
                 });
@@ -584,7 +603,7 @@ namespace GrimsGhost
                     if (!string.Equals(s.ImageFolder, s.VideoFolder, StringComparison.OrdinalIgnoreCase)) Explore(s.VideoFolder);
                 }
             }
-            catch (Exception ex) { Fail("Could not open output folder", ex); }
+            catch (Exception ex) { Fail(L.T("Could not open output folder"), ex); }
         }
 
         static void Explore(string dir) => Process.Start("explorer.exe", "\"" + dir + "\"");
@@ -609,6 +628,7 @@ namespace GrimsGhost
                         s.Save();
                         s.ApplyStartup();
                         ApplySoundSettings();
+                        if (old.Language != s.Language) { L.Use(s.Language); ApplyLanguage(); }
                         bool replayChanged = old.ReplayEnabled != s.ReplayEnabled || old.ReplaySeconds != s.ReplaySeconds
                             || old.ReplayDisplay != s.ReplayDisplay || old.Video.Describe() != s.Video.Describe()
                             || old.Video.Speed != s.Video.Speed || old.AudioSignature() != s.AudioSignature() || old.SplitAudio != s.SplitAudio

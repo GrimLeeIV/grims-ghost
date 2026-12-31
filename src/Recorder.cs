@@ -57,10 +57,10 @@ namespace GrimsGhost
             {
                 foreach (var (codec, vendor) in Encoders.Attempts(o.Quality.Codec, goodVendor))
                 {
-                    if (!TryLaunch(BuildArgs(dda, output.Index, output.Bounds, codec, vendor))) continue;
+                    if (!TryLaunch(BuildArgs(dda, output.Adapter, output.Index, output.Bounds, codec, vendor))) continue;
                     goodVendor = vendor;
                     Method = (dda ? "ddagrab/" : "gdigrab/") + Encoders.Name(codec, vendor);
-                    if (codec != o.Quality.Codec) codecNote = $"{o.Quality.Codec} isn't supported on this PC, so this was recorded as {codec}.";
+                    if (codec != o.Quality.Codec) codecNote = L.F("{0} isn't supported on this PC, so this was recorded as {1}.", o.Quality.Codec, codec);
                     ok = true;
                     break;
                 }
@@ -69,7 +69,7 @@ namespace GrimsGhost
             if (!ok)
             {
                 Cleanup();
-                throw new InvalidOperationException("ffmpeg could not start recording.\n" + lastFailure);
+                throw new InvalidOperationException(L.T("ffmpeg could not start recording.") + "\n" + lastFailure);
             }
             Log.Write($"recording {o.Region} via {Method}");
 
@@ -107,12 +107,12 @@ namespace GrimsGhost
 
         string codecNote;
 
-        string BuildArgs(bool dda, int outputIndex, Rectangle ob, VideoCodec codec, string vendor)
+        string BuildArgs(bool dda, int adapter, int outputIndex, Rectangle ob, VideoCodec codec, string vendor)
         {
             var q = o.Quality;
             var sb = new StringBuilder("-hide_banner -y ");
-            sb.Append(Encoders.Input(dda, outputIndex, ob, o.Region, q.Fps));
-            sb.Append(Encoders.Video(q, codec, vendor, dda, q.Fps * 2));
+            sb.Append(Encoders.Input(dda, adapter, outputIndex, ob, o.Region, q.Fps, vendor));
+            sb.Append(Encoders.Video(q, codec, vendor, dda, adapter, q.Fps * 2));
             if (o.MaxSeconds > 0) sb.Append($"-t {o.MaxSeconds} ");
             sb.Append($"-f matroska \"{vid}\"");
             return sb.ToString();
@@ -149,7 +149,7 @@ namespace GrimsGhost
             }
             catch (Exception ex)
             {
-                lastFailure = "Could not run ffmpeg: " + ex.Message;
+                lastFailure = L.F("Could not run ffmpeg: {0}", ex.Message);
                 return false;
             }
             Native.KillWithUs(p);
@@ -201,11 +201,11 @@ namespace GrimsGhost
             problem = null;
             var fi = new FileInfo(vid);
             if (!fi.Exists || fi.Length < 1024)
-                throw new IOException("The recording produced no video.\n" + Tail());
+                throw new IOException(L.T("The recording produced no video.") + "\n" + Tail());
 
             Directory.CreateDirectory(Path.GetDirectoryName(o.OutputPath));
             var ok = captures.Where(c => c.Cap.Error == null && c.Cap.FramesWritten > 0 && File.Exists(c.Wav)).ToList();
-            var notes = captures.Except(ok).Select(c => $"{c.Cap.Source.Describe()} couldn't be recorded" + (c.Cap.Error != null ? ": " + c.Cap.Error.Message : ".")).ToList();
+            var notes = captures.Except(ok).Select(c => L.F("Couldn't record this sound: {0}.", c.Cap.Source.Describe()) + (c.Cap.Error != null ? " " + c.Cap.Error.Message : "")).ToList();
             if (codecNote != null) notes.Insert(0, codecNote);
             if (notes.Count > 0) problem = string.Join(" ", notes);
 
@@ -245,7 +245,7 @@ namespace GrimsGhost
             var fallback = Path.ChangeExtension(o.OutputPath, ".mkv");
             File.Move(vid, fallback);
             if (o.SplitAudio) SaveTracks(o.Ffmpeg, fallback, ok.Select(a => (a.Wav, a.Cap.Source)).ToList(), null, tmp);
-            problem = "Finalizing to MP4 failed, the raw recording was kept as .mkv.";
+            problem = L.T("Finalizing to MP4 failed, the raw recording was kept as .mkv.");
             return fallback;
         }
 

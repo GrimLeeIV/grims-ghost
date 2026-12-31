@@ -25,7 +25,7 @@ namespace GrimsGhost
                 foreach (var folder in new[] { Environment.SpecialFolder.Programs, Environment.SpecialFolder.DesktopDirectory })
                 {
                     var old = Path.Combine(Environment.GetFolderPath(folder), "Grim's Gyzer.lnk");
-                    if (File.Exists(old) && !File.Exists(ShortcutTarget(old))) try { File.Delete(old); } catch { }
+                    if (File.Exists(old) && !File.Exists(ShellLink.Target(old))) try { File.Delete(old); } catch { }
                 }
                 bool installed = File.Exists(Path.Combine(Path.GetDirectoryName(exe), "Setup.exe")); // installer owns the desktop icon
                 if (!s.DesktopShortcutCreated && !installed)
@@ -38,31 +38,10 @@ namespace GrimsGhost
             catch (Exception ex) { Log.Write("shortcuts: " + ex.Message); }
         }
 
-        static string ShortcutTarget(string lnk)
-        {
-            try
-            {
-                var shellType = Type.GetTypeFromProgID("WScript.Shell");
-                object shell = Activator.CreateInstance(shellType);
-                object sc = shellType.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell, new object[] { lnk });
-                return (string)sc.GetType().InvokeMember("TargetPath", BindingFlags.GetProperty, null, sc, null) ?? "";
-            }
-            catch { return ""; }
-        }
-
         static void MakeShortcut(string lnk, string exe, bool force)
         {
-            var shellType = Type.GetTypeFromProgID("WScript.Shell");
-            object shell = Activator.CreateInstance(shellType);
-            object sc = shellType.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell, new object[] { lnk });
-            var t = sc.GetType();
-            string current = (string)t.InvokeMember("TargetPath", BindingFlags.GetProperty, null, sc, null);
-            if (!force && File.Exists(lnk) && string.Equals(current, exe, StringComparison.OrdinalIgnoreCase)) return;
-            t.InvokeMember("TargetPath", BindingFlags.SetProperty, null, sc, new object[] { exe });
-            t.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, sc, new object[] { Path.GetDirectoryName(exe) });
-            t.InvokeMember("Description", BindingFlags.SetProperty, null, sc, new object[] { "Private screenshots and screen recording" });
-            t.InvokeMember("IconLocation", BindingFlags.SetProperty, null, sc, new object[] { exe + ",0" });
-            t.InvokeMember("Save", BindingFlags.InvokeMethod, null, sc, null);
+            if (!force && string.Equals(ShellLink.Target(lnk), exe, StringComparison.OrdinalIgnoreCase)) return;
+            ShellLink.Create(lnk, exe, L.T("Private screenshots and screen recording"));
         }
 
         /// <summary>Images open in the built-in browser editor; videos open directly in the browser's player.</summary>

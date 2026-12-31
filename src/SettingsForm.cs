@@ -16,7 +16,7 @@ namespace GrimsGhost
         readonly Settings s;
 
         // capture
-        ComboBox cbShotMode, cbFullMode;
+        ComboBox cbShotMode, cbFullMode, cbLanguage;
         CheckBox chkClip;
         HotkeyBox hkShot, hkRec, hkReplay, hkText;
         CheckBox chkShotText, chkTextClip, chkTextFiles, chkSplit, chkFreeze, chkSplitKeys;
@@ -38,12 +38,12 @@ namespace GrimsGhost
         Label lblReplayCost;
         Label lblFfStatus;
 
-        static readonly ConcurrentDictionary<VideoCodec, string> hwCache = new ConcurrentDictionary<VideoCodec, string>();
+        static readonly ConcurrentDictionary<string, string> hwCache = new ConcurrentDictionary<string, string>();
 
         public SettingsForm(Settings settings)
         {
             s = settings;
-            Text = "Grim's Ghost — Settings";
+            Text = L.T("Grim's Ghost — Settings");
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = MinimizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
@@ -110,8 +110,8 @@ namespace GrimsGhost
             {
                 bool split = chkSplitKeys.Checked;
                 foreach (var c in new Control[] { lblFullShot, hkFullShot, nFullShot, lblFullRec, hkFullRec, nFullRec }) c.Visible = split;
-                lblShot.Text = split ? "Area image" : "Capture image";
-                lblRec.Text = split ? "Area video" : "Record / stop video";
+                lblShot.Text = L.T(split ? "Area image" : "Capture image");
+                lblRec.Text = L.T(split ? "Area video" : "Record / stop video");
                 cbShotMode.Enabled = !split;     // the hotkeys decide instead
                 cbFullMode.Enabled = split || cbShotMode.SelectedIndex == 1;
             }
@@ -163,13 +163,12 @@ namespace GrimsGhost
 
             // ---------------- Instant replay
             pReplay.Header("Instant replay");
-            pReplay.Row("", Note("Keeps the last few seconds of a display recording quietly in the background (GPU-encoded,\n" +
-                                 "so it's much lighter than a full recording). Press the save hotkey to keep them."));
+            pReplay.Row("", Note("Keeps the last few seconds of a display recording quietly in the background (GPU-encoded, so it's much lighter than a full recording). Press the save hotkey to keep them."));
             chkReplay = Check("Instant replay on", s.ReplayEnabled);
             pReplay.Row("", chkReplay);
             numReplay = Num(5, ReplayBuffer.MaxSeconds, s.ReplaySeconds);
-            pReplay.Row("Keep the last", numReplay, Note($"seconds  (5 – {ReplayBuffer.MaxSeconds}, 30 is plenty for most clips)"));
-            cbDisplay = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(340) };
+            pReplay.Row("Keep the last", numReplay, Note(L.F("seconds  (5 – {0}, 30 is plenty for most clips)", ReplayBuffer.MaxSeconds)));
+            cbDisplay = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(440) };
             var screens = Screen.AllScreens.OrderBy(x => x.Bounds.X).ToList();
             for (int i = 0; i < screens.Count; i++)
                 cbDisplay.Items.Add(new DisplayItem(screens[i], i + 1));
@@ -195,6 +194,9 @@ namespace GrimsGhost
             pOut.Row("", Note("Files are sorted into a folder per day and named with the date and time."));
 
             pOut.Header("General");
+            cbLanguage = Combo(new[] { "Same as Windows" }.Concat(L.Languages.Select(l => l.Name)).ToArray());
+            cbLanguage.SelectedIndex = 1 + Array.FindIndex(L.Languages, l => l.Code == s.Language);
+            pOut.Row(L.Current == "en" ? "Language" : L.T("Language") + " (Language)", cbLanguage);   // findable in any language
             chkStartup = Check("Start with Windows", s.StartWithWindows);
             pOut.Row("", chkStartup);
             chkSounds = Check("Play soft sounds for screenshots, recordings and replays  (replays use the record chimes)", s.PlaySounds);
@@ -202,9 +204,9 @@ namespace GrimsGhost
             var soundRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0) };
             soundRow.Controls.Add(Volume(s.SoundVolume, out tbSound));
             tbSound.Maximum = 100;
-            foreach (var (label, kind) in new[] { ("▶ Screenshot", SoundFx.Kind.Shutter), ("▶ Start", SoundFx.Kind.RecordStart), ("▶ Saved", SoundFx.Kind.RecordStop) })
+            foreach (var (label, kind) in new[] { ("Screenshot", SoundFx.Kind.Shutter), ("Start", SoundFx.Kind.RecordStart), ("Saved", SoundFx.Kind.RecordStop) })
             {
-                var b = new Button { Text = label, AutoSize = true };
+                var b = new Button { Text = "▶ " + L.T(label), AutoSize = true };
                 b.Click += (a, e) =>
                 {
                     bool en = SoundFx.Enabled; int v = SoundFx.Volume;
@@ -224,7 +226,7 @@ namespace GrimsGhost
             txtFf.TextChanged += (a, b) => UpdateFfStatus();
             UpdateFfStatus();
             var setup = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Setup.exe");
-            var features = new Button { Text = "Add or remove features…", AutoSize = true, Enabled = File.Exists(setup) };
+            var features = new Button { Text = L.T("Add or remove features…"), AutoSize = true, Enabled = File.Exists(setup) };
             features.Click += (a, b) => { try { Process.Start(setup, "--modify"); } catch (Exception ex) { MessageBox.Show(this, ex.Message, Text); } };
             pOut.Row("", features, Note(File.Exists(setup) ? "" : "available after installing with GrimsGhostSetup.exe"));
 
@@ -233,8 +235,8 @@ namespace GrimsGhost
             SizeTabs();
 
             var buttons = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0, Px(8), 0, 0) };
-            var save = new Button { Text = "Save", AutoSize = true, MinimumSize = new Size(Px(88), 0) };
-            var cancel = new Button { Text = "Cancel", AutoSize = true, MinimumSize = new Size(Px(88), 0), DialogResult = DialogResult.Cancel };
+            var save = new Button { Text = L.T("Save"), AutoSize = true, MinimumSize = new Size(Px(88), 0) };
+            var cancel = new Button { Text = L.T("Cancel"), AutoSize = true, MinimumSize = new Size(Px(88), 0), DialogResult = DialogResult.Cancel };
             save.Click += (a, b) => SaveAndClose();
             buttons.Controls.Add(cancel);
             buttons.Controls.Add(save);
@@ -265,9 +267,9 @@ namespace GrimsGhost
             double diskMb = mbps * (secs + 8) / 8;
             int sources = (chkSys?.Checked == true ? 1 : 0) + (chkMic?.Checked == true ? 1 : 0) + (extras?.Count(x => x.Enabled) ?? 0);
             double ramMb = sources * (secs + 10) * 0.19;
-            lblReplayCost.Text = $"about {diskMb:0} MB of temporary disk space ({mbps:0.#} Mbps)" +
-                                 (sources > 0 ? $" and {ramMb:0} MB of RAM for sound" : "") +
-                                 ".\nSaving takes a few seconds; longer buffers just take a little longer.";
+            lblReplayCost.Text = Fit((sources > 0 ? L.F("about {0:0} MB of temporary disk space ({1:0.#} Mbps) and {2:0} MB of RAM for sound.", diskMb, mbps, ramMb)
+                                               : L.F("about {0:0} MB of temporary disk space ({1:0.#} Mbps).", diskMb, mbps))
+                                 + "\n" + L.T("Saving takes a few seconds; longer buffers just take a little longer."));
         }
 
         // ------------------------------------------------------------------ audio page
@@ -282,7 +284,7 @@ namespace GrimsGhost
         {
             if (micTrying) return;
             string ff = Ffmpeg.Find(txtFf.Text.Trim());
-            if (ff == null) { MessageBox.Show(this, "ffmpeg is needed for this. Set it on the General tab.", "Grim's Ghost"); return; }
+            if (ff == null) { MessageBox.Show(this, L.T("ffmpeg is needed for this. Set it on the Output & general tab."), "Grim's Ghost"); return; }
             var preset = AudioMix.Presets[cbMicClean.SelectedIndex].Preset;
             string dev = (cbMicDev.SelectedItem as CoreAudio.Endpoint)?.Id ?? "";
             string dir = Path.Combine(Path.GetTempPath(), "GrimsGhost", "mictest-" + Guid.NewGuid().ToString("N").Substring(0, 8));
@@ -297,17 +299,17 @@ namespace GrimsGhost
                     string raw = Path.Combine(dir, "raw.wav"), before = Path.Combine(dir, "before.wav"), after = Path.Combine(dir, "after.wav");
                     var tap = new AudioTap(new AudioSource { Kind = AudioKind.Input, Device = dev }, new WavFileSink(raw));
                     tap.Start();
-                    for (int i = 6; i > 0; i--) { Status($"Talk now… {i}"); System.Threading.Thread.Sleep(1000); }
+                    for (int i = 6; i > 0; i--) { Status(L.F("Talk now… {0}", i)); System.Threading.Thread.Sleep(1000); }
                     tap.Stop();
-                    if (tap.Error != null || tap.FramesWritten == 0) throw new IOException("The microphone didn't record: " + (tap.Error?.Message ?? "no sound came through."));
-                    Status("Processing…");
+                    if (tap.Error != null || tap.FramesWritten == 0) throw new IOException(L.F("The microphone didn't record: {0}", tap.Error?.Message ?? L.T("no sound came through.")));
+                    Status(L.T("Processing…"));
                     string chain = AudioMix.Chain(preset);
                     RenderMicTest(ff, raw, before, "");
                     RenderMicTest(ff, raw, after, chain);
-                    Status("▶ As recorded");
+                    Status("▶ " + L.T("As recorded"));
                     using (var sp = new System.Media.SoundPlayer(before)) sp.PlaySync();
                     System.Threading.Thread.Sleep(400);
-                    Status("▶ Cleaned up");
+                    Status("▶ " + L.T("Cleaned up"));
                     using (var sp = new System.Media.SoundPlayer(after)) sp.PlaySync();
                 }
                 catch (Exception ex)
@@ -318,7 +320,7 @@ namespace GrimsGhost
                 finally
                 {
                     micTrying = false;
-                    Status("Try it…");
+                    Status(L.T("Try it…"));
                     try { Directory.Delete(dir, true); } catch { }
                 }
             });
@@ -332,7 +334,7 @@ namespace GrimsGhost
             Native.KillWithUs(p);
             string err = p.StandardError.ReadToEnd();
             p.WaitForExit();
-            if (p.ExitCode != 0) throw new IOException("ffmpeg couldn't process the test: " + err.Split('\n').LastOrDefault(l => l.Trim().Length > 0));
+            if (p.ExitCode != 0) throw new IOException(L.T("ffmpeg couldn't process the test:") + " " + err.Split('\n').LastOrDefault(l => l.Trim().Length > 0));
         }
         TrackBar tbSysVol, tbMicVol;
         TableLayoutPanel extrasTable;
@@ -352,17 +354,17 @@ namespace GrimsGhost
             cbMicDev = DeviceCombo(false, s.MicDevice);
             p.Row("Microphone", cbMicDev, Volume(s.MicVolume, out tbMicVol));
             cbMicClean = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(340) };
-            foreach (var pr in AudioMix.Presets) cbMicClean.Items.Add(pr.Name);
+            foreach (var pr in AudioMix.Presets) cbMicClean.Items.Add(L.T(pr.Name));
             cbMicClean.SelectedIndex = Math.Max(0, Array.FindIndex(AudioMix.Presets, x => x.Preset == s.MicCleanup));
-            btnMicTry = new Button { Text = "Try it…", AutoSize = true };
+            btnMicTry = new Button { Text = L.T("Try it…"), AutoSize = true };
             btnMicTry.Click += (a, b) => TryMicCleanup();
             p.Row("Clean-up", cbMicClean, btnMicTry);
             lblMicClean = Note("");
             lblMicClean.MaximumSize = new Size(Px(470), 0);
-            cbMicClean.SelectedIndexChanged += (a, b) => lblMicClean.Text = AudioMix.Presets[cbMicClean.SelectedIndex].Help
-                + "  Applies to every mic in the video; separate .wav tracks stay untouched.";
+            void SyncHelp() => lblMicClean.Text = L.T(AudioMix.Presets[cbMicClean.SelectedIndex].Help) + "  " + L.T("Applies to every mic in the video; separate .wav tracks stay untouched.");
+            cbMicClean.SelectedIndexChanged += (a, b) => SyncHelp();
             p.Row("", lblMicClean);
-            lblMicClean.Text = AudioMix.Presets[cbMicClean.SelectedIndex].Help + "  Applies to every mic in the video; separate .wav tracks stay untouched.";
+            SyncHelp();
             void Sync() { cbSysDev.Enabled = tbSysVol.Enabled = chkSys.Checked; cbMicDev.Enabled = tbMicVol.Enabled = chkMic.Checked; }
             chkSys.CheckedChanged += (a, b) => Sync();
             chkMic.CheckedChanged += (a, b) => Sync();
@@ -371,7 +373,7 @@ namespace GrimsGhost
             p.Header("Extra sources  (optional, mixed into the same track)");
             extrasTable = new TableLayoutPanel { ColumnCount = 3, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
             p.Row("", extrasTable);
-            var add = new Button { Text = "+ Add source…", AutoSize = true };
+            var add = new Button { Text = "+ " + L.T("Add source…"), AutoSize = true };
             add.Click += (a, b) => AddSourceMenu().Show(add, new Point(0, add.Height));
             p.Row("", add, Note(CoreAudio.AppCaptureSupported
                 ? "Another speaker or mic, a single app, or everything except an app."
@@ -388,7 +390,7 @@ namespace GrimsGhost
         {
             var c = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(340) };
             string def = CoreAudio.DefaultName(render);
-            c.Items.Add(new CoreAudio.Endpoint { Id = "", Name = "Windows default" + (def != null ? $"  ({def})" : "") });
+            c.Items.Add(new CoreAudio.Endpoint { Id = "", Name = L.T("Windows default") + (def != null ? $"  ({def})" : "") });
             foreach (var e in CoreAudio.Endpoints(render)) c.Items.Add(e);
             c.SelectedItem = c.Items.Cast<CoreAudio.Endpoint>().FirstOrDefault(e => e.Id == selectedId) ?? c.Items[0];
             return c;
@@ -399,7 +401,7 @@ namespace GrimsGhost
             var panel = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0) };
             var tb = new TrackBar { Minimum = 0, Maximum = 200, Value = Math.Max(0, Math.Min(200, value)), TickStyle = TickStyle.None, AutoSize = false, Width = Px(130), Height = Px(26), SmallChange = 5, LargeChange = 10 };
             var lbl = Note(tb.Value + "%");
-            lbl.Width = Px(42); lbl.AutoSize = false;
+            lbl.MinimumSize = new Size(TextRenderer.MeasureText("200%", Font).Width, 0);   // no jumping as it changes
             tb.ValueChanged += (a, b) => lbl.Text = tb.Value + "%";
             panel.Controls.Add(tb); panel.Controls.Add(lbl);
             bar = tb;
@@ -422,7 +424,7 @@ namespace GrimsGhost
                 chk.CheckedChanged += (a, b) => item.Enabled = chk.Checked;
                 var vol = Volume(item.Volume, out var tb);
                 tb.ValueChanged += (a, b) => item.Volume = tb.Value;
-                var remove = new Button { Text = "Remove", AutoSize = true };
+                var remove = new Button { Text = L.T("Remove"), AutoSize = true };
                 remove.Click += (a, b) => { extras.Remove(item); BeginInvoke(new Action(() => { RebuildExtras(); SizeTabs(); })); };
                 extrasTable.Controls.Add(chk, 0, row);
                 extrasTable.Controls.Add(vol, 1, row);
@@ -438,14 +440,14 @@ namespace GrimsGhost
             void AddItem(ToolStripMenuItem parent, string text, AudioSource src) =>
                 parent.DropDownItems.Add(text, null, (a, b) => { extras.Add(src); RebuildExtras(); SizeTabs(); });
 
-            var outs = new ToolStripMenuItem("Another speaker / output");
+            var outs = new ToolStripMenuItem(L.T("Another speaker / output"));
             foreach (var e in CoreAudio.Endpoints(true)) AddItem(outs, e.Name, new AudioSource { Kind = AudioKind.Output, Device = e.Id, Label = e.Name });
-            var ins = new ToolStripMenuItem("Another microphone / input");
+            var ins = new ToolStripMenuItem(L.T("Another microphone / input"));
             foreach (var e in CoreAudio.Endpoints(false)) AddItem(ins, e.Name, new AudioSource { Kind = AudioKind.Input, Device = e.Id, Label = e.Name });
             m.Items.Add(outs); m.Items.Add(ins);
 
-            var only = new ToolStripMenuItem("Only one app's sound");
-            var except = new ToolStripMenuItem("Everything except one app");
+            var only = new ToolStripMenuItem(L.T("Only one app's sound"));
+            var except = new ToolStripMenuItem(L.T("Everything except one app"));
             if (CoreAudio.AppCaptureSupported)
             {
                 var apps = CoreAudio.Apps();
@@ -457,12 +459,12 @@ namespace GrimsGhost
                 if (apps.Count == 0) { only.Enabled = except.Enabled = false; }
                 m.Items.Add(new ToolStripSeparator());
                 m.Items.Add(only); m.Items.Add(except);
-                m.Items.Add(new ToolStripLabel("♪ = has sound in the volume mixer right now") { ForeColor = SystemColors.GrayText });
+                m.Items.Add(new ToolStripLabel("♪ = " + L.T("has sound in the volume mixer right now")) { ForeColor = SystemColors.GrayText });
             }
             else
             {
                 m.Items.Add(new ToolStripSeparator());
-                m.Items.Add(new ToolStripMenuItem("Per-app sound needs Windows 10 2004+") { Enabled = false });
+                m.Items.Add(new ToolStripMenuItem(L.T("Per-app sound needs Windows 10 version 2004 or newer.")) { Enabled = false });
             }
             return m;
         }
@@ -477,7 +479,11 @@ namespace GrimsGhost
                 var sz = t.GetPreferredSize(new Size(4000, 4000));
                 w = Math.Max(w, sz.Width); h = Math.Max(h, sz.Height);
             }
-            tabs.Size = new Size(w + Px(40), h + Px(40) + tabs.ItemSize.Height);
+            // Never bigger than the screen (small laptops, high scaling): the pages scroll instead, and Save stays in reach.
+            var room = Screen.FromPoint(Cursor.Position).WorkingArea;
+            int fullH = h + Px(40) + tabs.ItemSize.Height, maxH = room.Height - Px(120);
+            int fullW = w + Px(40) + (fullH > maxH ? SystemInformation.VerticalScrollBarWidth : 0);
+            tabs.Size = new Size(Math.Min(fullW, room.Width - Px(50)), Math.Min(fullH, maxH));
         }
 
         /// <summary>Dev check: draws every tab to a PNG without the window ever appearing on screen.</summary>
@@ -493,7 +499,7 @@ namespace GrimsGhost
                 using (var b = new Bitmap(Width, Height))
                 {
                     DrawToBitmap(b, new Rectangle(Point.Empty, Size));
-                    b.Save(Path.Combine(dir, $"tab{i}{(splitKeys ? "-split" : "")}.png"));
+                    b.Save(Path.Combine(dir, $"{L.Current}-tab{i}{(splitKeys ? "-split" : "")}.png"));
                 }
             }
             Close();
@@ -509,7 +515,7 @@ namespace GrimsGhost
         {
             public readonly Screen Screen; readonly int n;
             public DisplayItem(Screen s, int n) { Screen = s; this.n = n; }
-            public override string ToString() => $"Display {n}  —  {Screen.Bounds.Width} × {Screen.Bounds.Height}" + (Screen.Primary ? "  (main)" : "");
+            public override string ToString() => L.F("Display {0}", n) + $"  —  {Screen.Bounds.Width} × {Screen.Bounds.Height}" + (Screen.Primary ? "  (" + L.T("main") + ")" : "");
         }
 
         // ------------------------------------------------------------------ quality helpers
@@ -557,18 +563,19 @@ namespace GrimsGhost
         void ProbeHardware()
         {
             var codec = (VideoCodec)cbCodec.SelectedIndex;
+            string cacheKey = codec + "|" + L.Current; // the text is translated, so each language gets its own
             var ff = Ffmpeg.Find(s.FfmpegPath);
-            if (ff == null) { lblHw.Text = "ffmpeg not found, so video is unavailable (see Output & general)."; return; }
-            if (hwCache.TryGetValue(codec, out var cached)) { lblHw.Text = cached; return; }
-            lblHw.Text = "Checking your GPU…";
+            if (ff == null) { lblHw.Text = L.T("ffmpeg not found, so video is unavailable (see Output & general)."); return; }
+            if (hwCache.TryGetValue(cacheKey, out var cached)) { lblHw.Text = cached; return; }
+            lblHw.Text = L.T("Checking your GPU…");
             Task.Run(() =>
             {
                 string found = null;
-                foreach (var v in new[] { "nvenc", "amf", "qsv" })
+                foreach (var v in Encoders.Vendors.Where(x => x != "sw"))
                 {
                     try
                     {
-                        var p = Process.Start(new ProcessStartInfo(ff, $"-hide_banner -v error -f lavfi -i color=s=256x256:d=0.1 -c:v {Encoders.Name(codec, v)} -f null -")
+                        var p = Process.Start(new ProcessStartInfo(ff, $"-hide_banner -v error -f lavfi -i color=s=256x256:d=0.1 -c:v {Encoders.Name(codec, v)} {(v == "mf" ? "-hw_encoding 1 " : "")}-f null -")
                         { UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true });
                         p.StandardError.ReadToEnd();
                         p.WaitForExit(8000);
@@ -576,12 +583,12 @@ namespace GrimsGhost
                     }
                     catch { }
                 }
-                string vendor = found == "nvenc" ? "NVIDIA" : found == "amf" ? "AMD" : found == "qsv" ? "Intel" : null;
+                string vendor = found == "nvenc" ? "NVIDIA" : found == "amf" ? "AMD" : found == "qsv" ? "Intel" : found == "mf" ? "Media Foundation" : null;
                 string text = vendor != null
-                    ? $"✓ Hardware {codec} encoding available ({vendor})"
-                    : codec == VideoCodec.AV1 ? "✗ No hardware AV1 on this PC, so H.264 will be used instead"
-                    : $"✗ No hardware {codec} encoder found, so the CPU will be used (heavier)";
-                hwCache[codec] = text;
+                    ? "✓ " + L.F("Hardware {0} encoding available ({1})", codec, vendor)
+                    : codec == VideoCodec.AV1 ? "✗ " + L.T("No hardware AV1 on this PC, so H.264 will be used instead")
+                    : "✗ " + L.F("No hardware {0} encoder found, so the CPU will be used (heavier)", codec);
+                hwCache[cacheKey] = text;
                 try { BeginInvoke(new Action(() => { if (cbCodec.SelectedIndex == (int)codec) lblHw.Text = text; })); } catch { }
             });
         }
@@ -601,7 +608,7 @@ namespace GrimsGhost
             {
                 var l = new Label
                 {
-                    Text = text, AutoSize = true,
+                    Text = L.T(text), AutoSize = true,
                     Font = new Font(f.Font.FontFamily, f.Font.Size + 1.5f, FontStyle.Bold),
                     ForeColor = Color.FromArgb(200, 40, 40),
                     Margin = new Padding(0, f.Px(row == 0 ? 2 : 14), 0, f.Px(4)),
@@ -615,7 +622,7 @@ namespace GrimsGhost
             {
                 Label l = null;
                 if (label.Length > 0)
-                    T.Controls.Add(l = new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(f.Px(8), f.Px(5), f.Px(12), f.Px(5)) }, 0, row);
+                    T.Controls.Add(l = new Label { Text = L.T(label), AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(f.Px(8), f.Px(5), f.Px(12), f.Px(5)) }, 0, row);
                 c.Anchor = AnchorStyles.Left;
                 c.Margin = new Padding(label.Length > 0 ? f.Px(3) : f.Px(8), f.Px(3), f.Px(3), f.Px(3));
                 T.Controls.Add(c, label.Length > 0 ? 1 : 0, row);
@@ -629,7 +636,7 @@ namespace GrimsGhost
 
         Page NewPage(TabControl tabs, string title)
         {
-            var tp = new TabPage(title) { Padding = new Padding(Px(8)), UseVisualStyleBackColor = true, AutoScroll = true };
+            var tp = new TabPage(L.T(title)) { Padding = new Padding(Px(8)), UseVisualStyleBackColor = true, AutoScroll = true };
             var t = new TableLayoutPanel { ColumnCount = 3, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Location = new Point(Px(8), Px(8)) };
             for (int i = 0; i < 3; i++) t.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             tp.Controls.Add(t);
@@ -640,29 +647,34 @@ namespace GrimsGhost
         ComboBox Combo(params string[] items)
         {
             var c = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Px(340) };
-            c.Items.AddRange(items);
+            c.Items.AddRange(items.Select(L.T).ToArray());
+            // Longer languages get a wider box rather than cut-off choices.
+            c.Width = Math.Min(Px(560), Math.Max(c.Width, c.Items.Cast<string>().Max(i => TextRenderer.MeasureText(i, Font).Width) + Px(28)));
             return c;
         }
 
-        CheckBox Check(string text, bool value) => new CheckBox { Text = text, Checked = value, AutoSize = true };
+        /// <summary>Long sentences wrap, sooner on small screens.</summary>
+        string Fit(string s) => L.Wrap(s, Font, Math.Min(Px(850), Screen.FromPoint(Cursor.Position).WorkingArea.Width - Px(140)));
+
+        CheckBox Check(string text, bool value) => new CheckBox { Text = Fit(L.T(text)), Checked = value, AutoSize = true };
 
         NumericUpDown Num(int min, int max, int value) =>
             new NumericUpDown { Minimum = min, Maximum = max, Value = Math.Max(min, Math.Min(max, value)), Width = Px(80) };
 
-        Label Note(string text) => new Label { Text = text, AutoSize = true, UseMnemonic = false, ForeColor = SystemColors.GrayText, Margin = new Padding(Px(3), Px(5), Px(3), Px(5)) };
+        Label Note(string text) => new Label { Text = Fit(L.T(text)), AutoSize = true, UseMnemonic = false, ForeColor = SystemColors.GrayText, Margin = new Padding(Px(3), Px(5), Px(3), Px(5)) };
 
         TextBox PathBox(string value) => new TextBox { Text = value, Width = Px(340) };
 
         Button Browse(TextBox target, bool folder)
         {
-            var b = new Button { Text = "Browse…", AutoSize = true };
+            var b = new Button { Text = L.T("Browse…"), AutoSize = true };
             b.Click += (a, e) =>
             {
                 if (folder)
                     using (var d = new FolderBrowserDialog { SelectedPath = target.Text, ShowNewFolderButton = true })
                     { if (d.ShowDialog(this) == DialogResult.OK) target.Text = d.SelectedPath; }
                 else
-                    using (var d = new OpenFileDialog { Filter = "ffmpeg.exe|ffmpeg.exe|Programs|*.exe", FileName = target.Text })
+                    using (var d = new OpenFileDialog { Filter = "ffmpeg.exe|ffmpeg.exe|*.exe|*.exe", FileName = target.Text })
                     { if (d.ShowDialog(this) == DialogResult.OK) target.Text = d.FileName; }
             };
             return b;
@@ -671,7 +683,7 @@ namespace GrimsGhost
         void UpdateFfStatus()
         {
             var found = Ffmpeg.Find(txtFf.Text.Trim());
-            lblFfStatus.Text = found != null ? "Using: " + found : "Not found. Video and instant replay need it (use \"Add or remove features\").";
+            lblFfStatus.Text = found != null ? L.F("Using: {0}", found) : L.T("Not found. Video and instant replay need it (use \"Add or remove features\").");
             lblFfStatus.ForeColor = found != null ? SystemColors.GrayText : Color.Firebrick;
         }
 
@@ -681,14 +693,14 @@ namespace GrimsGhost
             if (chkSplitKeys.Checked) keys.AddRange(new[] { hkFullShot.Value, hkFullRec.Value }.Where(k => k != Keys.None));
             if (keys.Distinct().Count() != keys.Count)
             {
-                MessageBox.Show(this, "Each hotkey must be different.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, L.T("Each hotkey must be different."), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             string img = txtImg.Text.Trim(), vid = txtVid.Text.Trim();
             try { Directory.CreateDirectory(img); Directory.CreateDirectory(vid); }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "That output folder can't be used:\n" + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, L.T("That output folder can't be used:") + "\n" + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -729,6 +741,7 @@ namespace GrimsGhost
             r.PlaySounds = chkSounds.Checked;
             r.SoundVolume = tbSound.Value;
             r.StartWithWindows = chkStartup.Checked;
+            r.Language = cbLanguage.SelectedIndex > 0 ? L.Languages[cbLanguage.SelectedIndex - 1].Code : "";
             r.FfmpegPath = txtFf.Text.Trim();
             Result = r;
             DialogResult = DialogResult.OK;
@@ -764,7 +777,7 @@ namespace GrimsGhost
             if (key == Keys.Escape && e.Modifiers == Keys.None) { Text = Hotkey.Format(value); return; }
             if (Optional && e.Modifiers == Keys.None && (key == Keys.Back || key == Keys.Delete)) { Value = Keys.None; return; }
             bool standalone = (key >= Keys.F1 && key <= Keys.F24) || key == Keys.Snapshot || key == Keys.Pause || key == Keys.Scroll;
-            if (e.Modifiers == Keys.None && !standalone) { Text = "Add Ctrl, Shift or Alt"; return; }
+            if (e.Modifiers == Keys.None && !standalone) { Text = L.T("Add Ctrl, Shift or Alt"); return; }
             Value = key | e.Modifiers;
         }
 

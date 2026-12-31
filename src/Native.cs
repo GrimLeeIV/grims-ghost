@@ -63,6 +63,12 @@ namespace GrimsGhost
         [DllImport("gdi32.dll")] public static extern bool DeleteObject(IntPtr obj);
         [DllImport("gdi32.dll")] public static extern bool BitBlt(IntPtr dst, int x, int y, int w, int h, IntPtr src, int sx, int sy, int rop);
 
+        [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint code, uint type);
+
+        /// <summary>Windows 10 2004+ can hide our own windows from captures. Earlier versions would show a black box instead, so it's not asked for there.</summary>
+        public static readonly bool CanHideFromCapture = Environment.OSVersion.Version >= new Version(10, 0, 19041);
+        public static void HideFromCapture(IntPtr h) { if (CanHideFromCapture) SetWindowDisplayAffinity(h, WDA_EXCLUDEFROMCAPTURE); }
+
         // ---- layered / regions / dwm ----
         public const uint SWP_HIDEWINDOW = 0x80;
         public const int WM_MOUSEACTIVATE = 0x21, MA_NOACTIVATE = 3;

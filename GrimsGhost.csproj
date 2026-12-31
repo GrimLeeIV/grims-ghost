@@ -2,7 +2,8 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net48</TargetFramework>
+    <!-- 4.7.2 is what Windows 10 has had built in since version 1803, so older and LTSC installs work too -->
+    <TargetFramework>net472</TargetFramework>
     <LangVersion>latest</LangVersion>
     <AssemblyName>GrimsGhost</AssemblyName>
     <RootNamespace>GrimsGhost</RootNamespace>
@@ -14,7 +15,7 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <Product>Grim's Ghost</Product>
     <AssemblyTitle>Grim's Ghost</AssemblyTitle>
-    <Version>1.71.1</Version>
+    <Version>1.72.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
@@ -29,6 +30,26 @@
   <ItemGroup>
     <None Include="deps\ffmpeg.exe" Link="ffmpeg.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('deps\ffmpeg.exe')" />
     <None Include="deps\ffmpeg-LICENSE.txt" Link="ffmpeg-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" Condition="Exists('deps\ffmpeg-LICENSE.txt')" />
+  </ItemGroup>
+
+  <!-- Translations: packed small, embedded in the app and (from obj\) in the installer -->
+  <UsingTask TaskName="GzipFile" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup><From Required="true" /><To Required="true" /></ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        using (var i = File.OpenRead(From))
+        using (var o = new GZipStream(File.Create(To), CompressionLevel.Optimal)) i.CopyTo(o);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="PackStrings" BeforeTargets="AssignTargetPaths" Inputs="lang\strings.txt" Outputs="obj\strings.gz">
+    <MakeDir Directories="obj" />
+    <GzipFile From="$(MSBuildProjectDirectory)\lang\strings.txt" To="$(MSBuildProjectDirectory)\obj\strings.gz" />
+  </Target>
+  <ItemGroup>
+    <EmbeddedResource Include="obj\strings.gz" LogicalName="strings.gz" />
   </ItemGroup>
 
   <!-- The installer lives in setup\ and is built separately -->

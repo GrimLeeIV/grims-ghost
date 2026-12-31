@@ -71,13 +71,13 @@ namespace GrimsGhost
 
         public string Describe()
         {
-            string name = Label.Length > 0 ? Label : Device.Length > 0 ? Device : "default";
+            string name = Label.Length > 0 ? Label : Device.Length > 0 ? Device : L.T("Windows default");
             switch (Kind)
             {
-                case AudioKind.Output: return Device.Length == 0 ? "System sound" : "Output: " + name;
-                case AudioKind.Input: return Device.Length == 0 ? "Microphone" : "Input: " + name;
-                case AudioKind.App: return "App: " + name;
-                default: return "Everything except " + name;
+                case AudioKind.Output: return Device.Length == 0 ? L.T("System sound") : L.F("Output: {0}", name);
+                case AudioKind.Input: return Device.Length == 0 ? L.T("Microphone") : L.F("Input: {0}", name);
+                case AudioKind.App: return L.F("App: {0}", name);
+                default: return L.F("Everything except {0}", name);
             }
         }
     }
@@ -457,7 +457,7 @@ namespace GrimsGhost
                     bool include = src.Kind == AudioKind.App;
                     if (pid == 0)
                     {
-                        if (include) throw new InvalidOperationException($"{src.Device} isn't running");
+                        if (include) throw new InvalidOperationException(L.F("{0} isn't running", src.Device));
                         pid = Process.GetCurrentProcess().Id; // "everything except X" with X closed = everything
                     }
                     ac = CoreAudio.ActivateProcessLoopback(pid, include);
