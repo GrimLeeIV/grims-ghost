@@ -206,7 +206,7 @@ namespace GrimsGhostSetup
 
         readonly bool modify;
         readonly CheckBox fCore, fVideo, fReplay, dNet, dFfmpeg, oDesktop, oStartup, oLaunch;
-        readonly Label lFfmpeg, lGpu, status;
+        readonly Label lFfmpeg, lGpu, done, status;
         readonly TextBox folder;
         readonly ProgressBar bar;
         readonly Button go, cancel;
@@ -270,6 +270,8 @@ namespace GrimsGhostSetup
 
             bar = new ProgressBar { Width = Px(440), Height = Px(14), Visible = false, Margin = new Padding(Px(6), Px(12), 0, 0) };
             Add(bar);
+            done = new Label { Text = L.T("All done! You can close this window now."), AutoSize = true, Visible = false, Font = new Font(Font.FontFamily, Font.Size + 1.5f, FontStyle.Bold), Margin = new Padding(Px(6), Px(8), 0, 0), MaximumSize = new Size(Px(460), 0) };
+            Add(done);
             status = new Label { AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(Px(6), Px(4), 0, 0), MaximumSize = new Size(Px(460), 0) };
             Add(status);
 
@@ -327,6 +329,16 @@ namespace GrimsGhostSetup
             else bar.Style = ProgressBarStyle.Marquee;
         }
 
+        /// <summary>Says plainly that nothing is left to do, with Close as the only button.</summary>
+        void Finished()
+        {
+            Status(L.T("Grim's Ghost is installed: search \"Ghost\" in the Start menu any time."), 100);
+            done.Visible = true;
+            go.Visible = false;
+            cancel.Text = L.T("Close"); cancel.Enabled = true; AcceptButton = cancel;
+            cancel.Focus();
+        }
+
         async Task RunInstall()
         {
             go.Enabled = cancel.Enabled = false;
@@ -337,9 +349,8 @@ namespace GrimsGhostSetup
             try
             {
                 await Task.Run(() => Install(dir, wantFfmpeg, desktop, startup));
-                Status(L.T("Done. Grim's Ghost is installed: search \"Ghost\" in the Start menu any time."), 100);
                 if (launch) Process.Start(Path.Combine(dir, "GrimsGhost.exe"));
-                cancel.Text = L.T("Close"); cancel.Enabled = true; AcceptButton = cancel;
+                Finished();
             }
             catch (Exception ex)
             {

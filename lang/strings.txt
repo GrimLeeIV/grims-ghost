@@ -3540,19 +3540,33 @@ id	Replay instan tetap berfungsi tanpanya, tetapi lebih berat.
 ja	なくてもインスタントリプレイは動作しますが、負荷が高くなります。
 ko	없어도 즉시 리플레이는 작동하지만 부하가 더 큽니다.
 
-Done. Grim's Ghost is installed: search "Ghost" in the Start menu any time.
-zh	完成。Grim's Ghost 已安装：随时可在“开始”菜单中搜索 "Ghost"。
-es	Listo. Grim's Ghost está instalado: busca "Ghost" en el menú Inicio cuando quieras.
-pt	Pronto. O Grim's Ghost está instalado: procure "Ghost" no menu Iniciar quando quiser.
-fr	Terminé. Grim's Ghost est installé : cherchez « Ghost » dans le menu Démarrer à tout moment.
-de	Fertig. Grim's Ghost ist installiert: Suchen Sie jederzeit im Startmenü nach "Ghost".
-it	Fatto. Grim's Ghost è installato: cerca "Ghost" nel menu Start quando vuoi.
-pl	Gotowe. Grim's Ghost jest zainstalowany: w każdej chwili wyszukaj "Ghost" w menu Start.
-ru	Готово. Grim's Ghost установлен: его всегда можно найти в меню «Пуск» по слову «Ghost».
-tr	Bitti. Grim's Ghost yüklendi: istediğiniz zaman Başlat menüsünde "Ghost" diye aratın.
-id	Selesai. Grim's Ghost sudah terpasang: cari "Ghost" di menu Mulai kapan saja.
-ja	完了しました。Grim's Ghost がインストールされました。スタートメニューで "Ghost" と検索すればいつでも開けます。
-ko	완료되었습니다. Grim's Ghost가 설치되었습니다. 언제든지 시작 메뉴에서 "Ghost"를 검색하세요.
+All done! You can close this window now.
+zh	全部完成！现在可以关闭此窗口了。
+es	¡Todo listo! Ya puedes cerrar esta ventana.
+pt	Tudo pronto! Você já pode fechar esta janela.
+fr	C'est terminé ! Vous pouvez maintenant fermer cette fenêtre.
+de	Alles fertig! Sie können dieses Fenster jetzt schließen.
+it	Tutto fatto! Ora puoi chiudere questa finestra.
+pl	Wszystko gotowe! Możesz już zamknąć to okno.
+ru	Всё готово! Теперь это окно можно закрыть.
+tr	Her şey tamam! Artık bu pencereyi kapatabilirsiniz.
+id	Semua selesai! Anda bisa menutup jendela ini sekarang.
+ja	すべて完了しました！このウィンドウは閉じてかまいません。
+ko	모두 완료되었습니다! 이제 이 창을 닫아도 됩니다.
+
+Grim's Ghost is installed: search "Ghost" in the Start menu any time.
+zh	Grim's Ghost 已安装：随时可在“开始”菜单中搜索 "Ghost"。
+es	Grim's Ghost está instalado: busca "Ghost" en el menú Inicio cuando quieras.
+pt	O Grim's Ghost está instalado: procure "Ghost" no menu Iniciar quando quiser.
+fr	Grim's Ghost est installé : cherchez « Ghost » dans le menu Démarrer à tout moment.
+de	Grim's Ghost ist installiert: Suchen Sie jederzeit im Startmenü nach "Ghost".
+it	Grim's Ghost è installato: cerca "Ghost" nel menu Start quando vuoi.
+pl	Grim's Ghost jest zainstalowany: w każdej chwili wyszukaj "Ghost" w menu Start.
+ru	Grim's Ghost установлен: его всегда можно найти в меню «Пуск» по слову «Ghost».
+tr	Grim's Ghost yüklendi: istediğiniz zaman Başlat menüsünde "Ghost" diye aratın.
+id	Grim's Ghost sudah terpasang: cari "Ghost" di menu Mulai kapan saja.
+ja	Grim's Ghost がインストールされました。スタートメニューで "Ghost" と検索すればいつでも開けます。
+ko	Grim's Ghost가 설치되었습니다. 언제든지 시작 메뉴에서 "Ghost"를 검색하세요.
 
 Setup failed: {0}
 zh	安装失败：{0}
